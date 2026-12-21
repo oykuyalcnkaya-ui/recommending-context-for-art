@@ -1,0 +1,2300 @@
+{
+ "artworks": [
+  {
+   "qid": "Q45585",
+   "title": "Yıldızlı Gece",
+   "title_en": "The Starry Night",
+   "artist": "Vincent van Gogh",
+   "year": "1889",
+   "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Van_Gogh_-_Starry_Night_-_Google_Art_Project.jpg?width=960",
+   "local": true,
+   "n_context": 19,
+   "cards": [
+    {
+     "code": "C10",
+     "context_qid": "Q166713",
+     "label": "Post-empresyonizm",
+     "label_en": "Post-impressionism",
+     "type": "ArtMovement",
+     "layer": 2,
+     "hop": 1,
+     "prior": 0.4761,
+     "hub": false,
+     "relation": "Bu eser, Post-empresyonizm akımı içinde yer alır.",
+     "summary": "Post-empresyonizm, kabaca 1886 ile 1905 arasında, son İzlenimci sergiden Fovizmin doğuşuna kadar gelişen, ağırlıklı olarak Fransız bir sanat akımıdır. Post-empresyonizm, İzlenimcilerin ışık ve rengi doğal biçimde tasvir etme kaygısına bir tepki olarak ortaya çıkmıştır."
+    },
+    {
+     "code": "C61",
+     "context_qid": "Q591907",
+     "label": "Anton Mauve",
+     "label_en": "Anton Mauve",
+     "type": "CulturalInfluence",
+     "layer": 3,
+     "hop": 2,
+     "prior": 0.1269,
+     "hub": false,
+     "relation": "Bu eserin ressamı Vincent van Gogh, Wikidata'ya göre Anton Mauve adlı sanatçıdan etkilenmiştir.",
+     "summary": "Anthonij \"Anton\" Rudolf Mauve, Lahey Okulu'nun önde gelen üyelerinden olan Hollandalı realist bir ressamdır. Resimlerini 'A. Mauve' ya da 'A.M.' monogramıyla imzalardı."
+    },
+    {
+     "code": "C30",
+     "context_qid": "Q5582",
+     "label": "Vincent van Gogh",
+     "label_en": "Vincent van Gogh",
+     "type": "Artist",
+     "layer": 1,
+     "hop": 1,
+     "prior": 1.0,
+     "hub": false,
+     "relation": "Bu eseri yapan sanatçı: Vincent van Gogh.",
+     "summary": "Vincent Willem van Gogh, Batı sanat tarihinin en ünlü ve en etkili isimlerinden biri olan Hollandalı post-empresyonist bir ressamdır. On yıldan biraz fazla bir sürede, çoğu hayatının son iki yılında olmak üzere, yaklaşık 860'ı yağlı boya resim olan 2.100 kadar eser üretmiştir."
+    },
+    {
+     "code": "C62",
+     "context_qid": "Q80113",
+     "label": "Dışavurumculuk (Ekspresyonizm)",
+     "label_en": "Expressionism",
+     "type": "Genre",
+     "layer": 1,
+     "hop": 2,
+     "prior": 0.0,
+     "hub": false,
+     "relation": "Bu eser, kendisinden yaklaşık 15 yıl sonra ortaya çıkan Dışavurumculuk akımıyla ilişkilendirilir: Van Gogh'un duyguyu öne çıkaran renk ve fırça kullanımı, bu akımın öncüleri arasında sayılır.",
+     "summary": "Dışavurumculuk, 20. yüzyılın başlarında Kuzey Avrupa'da önce şiir ve resimde ortaya çıkan modernist bir akımdır. Temel özelliği, dünyayı yalnızca öznel bir bakış açısından sunmak ve duygu ya da fikir uyandırmak için onu duygusal etki uğruna köklü biçimde çarpıtmaktır."
+    },
+    {
+     "code": "C20",
+     "context_qid": "Q191163",
+     "label": "Manzara resmi",
+     "label_en": "landscape painting",
+     "type": "Genre",
+     "layer": 1,
+     "hop": 1,
+     "prior": 0.4682,
+     "hub": false,
+     "relation": "Bu eserin türü: Manzara resmi.",
+     "summary": "Manzara resmi ya da manzara sanatı, dağlar, vadiler, nehirler, ağaçlar ve ormanlar gibi doğal manzaraların resimde tasviridir; özellikle ana konunun, öğeleri tutarlı bir kompozisyon içinde düzenlenmiş geniş bir görünüm olduğu durumlarda kullanılır. Başka eserlerde de figürlerin arkasındaki manzara arka planları eserin önemli bir parçası olabilir."
+    }
+   ],
+   "graph": [
+    {
+     "id": "Q5582",
+     "label": "Vincent van Gogh",
+     "type": "Artist",
+     "layer": 1,
+     "hop": 1,
+     "prior": 1.0,
+     "is_card": true
+    },
+    {
+     "id": "Q166713",
+     "label": "Post-impressionism",
+     "type": "ArtMovement",
+     "layer": 2,
+     "hop": 1,
+     "prior": 0.4761,
+     "is_card": true
+    },
+    {
+     "id": "Q191163",
+     "label": "landscape painting",
+     "type": "Genre",
+     "layer": 1,
+     "hop": 1,
+     "prior": 0.4682,
+     "is_card": true
+    },
+    {
+     "id": "Q12321255",
+     "label": "canvas",
+     "type": "MaterialTechnique",
+     "layer": 3,
+     "hop": 1,
+     "prior": 0.2808,
+     "is_card": false
+    },
+    {
+     "id": "Q296955",
+     "label": "oil paint",
+     "type": "MaterialTechnique",
+     "layer": 3,
+     "hop": 1,
+     "prior": 0.2164,
+     "is_card": false
+    },
+    {
+     "id": "Q591907",
+     "label": "Anton Mauve",
+     "type": "CulturalInfluence",
+     "layer": 3,
+     "hop": 2,
+     "prior": 0.1269,
+     "is_card": true
+    },
+    {
+     "id": "Q466887",
+     "label": "Belle Époque",
+     "type": "HistoricalContext",
+     "layer": 2,
+     "hop": 1,
+     "prior": 0.1226,
+     "is_card": false
+    },
+    {
+     "id": "Q34013",
+     "label": "Georges Seurat",
+     "type": "CulturalInfluence",
+     "layer": 3,
+     "hop": 2,
+     "prior": 0.1041,
+     "is_card": false
+    },
+    {
+     "id": "Q37693",
+     "label": "Paul Gauguin",
+     "type": "CulturalInfluence",
+     "layer": 3,
+     "hop": 2,
+     "prior": 0.0615,
+     "is_card": false
+    },
+    {
+     "id": "Q35548",
+     "label": "Paul Cézanne",
+     "type": "CulturalInfluence",
+     "layer": 3,
+     "hop": 2,
+     "prior": 0.059,
+     "is_card": false
+    },
+    {
+     "id": "Q1372280",
+     "label": "Willem Roelofs",
+     "type": "CulturalInfluence",
+     "layer": 3,
+     "hop": 2,
+     "prior": 0.049,
+     "is_card": false
+    },
+    {
+     "id": "Q156889",
+     "label": "Suzanne Valadon",
+     "type": "CulturalInfluence",
+     "layer": 3,
+     "hop": 2,
+     "prior": 0.0272,
+     "is_card": false
+    },
+    {
+     "id": "Q82445",
+     "label": "Henri de Toulouse-Lautrec",
+     "type": "CulturalInfluence",
+     "layer": 3,
+     "hop": 2,
+     "prior": 0.0271,
+     "is_card": false
+    },
+    {
+     "id": "Q5589",
+     "label": "Henri Matisse",
+     "type": "CulturalInfluence",
+     "layer": 3,
+     "hop": 2,
+     "prior": 0.0235,
+     "is_card": false
+    },
+    {
+     "id": "Q151803",
+     "label": "Piet Mondrian",
+     "type": "CulturalInfluence",
+     "layer": 3,
+     "hop": 2,
+     "prior": 0.0189,
+     "is_card": false
+    },
+    {
+     "id": "Q5599",
+     "label": "Peter Paul Rubens",
+     "type": "CulturalInfluence",
+     "layer": 3,
+     "hop": 2,
+     "prior": 0.0018,
+     "is_card": false
+    },
+    {
+     "id": "Q5593",
+     "label": "Pablo Picasso",
+     "type": "CulturalInfluence",
+     "layer": 3,
+     "hop": 2,
+     "prior": 0.0008,
+     "is_card": false
+    },
+    {
+     "id": "Q711903",
+     "label": "Albert Gleizes",
+     "type": "CulturalInfluence",
+     "layer": 3,
+     "hop": 2,
+     "prior": 0.0004,
+     "is_card": false
+    },
+    {
+     "id": "Q80113",
+     "label": "Expressionism",
+     "type": "Genre",
+     "layer": 1,
+     "hop": 2,
+     "prior": 0.0,
+     "is_card": true
+    }
+   ]
+  },
+  {
+   "qid": "Q151047",
+   "title": "Venüs'ün Doğuşu",
+   "title_en": "The Birth of Venus",
+   "artist": "Sandro Botticelli",
+   "year": "1480",
+   "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Sandro_Botticelli_-_La_nascita_di_Venere_-_Google_Art_Project_-_edited.jpg?width=960",
+   "local": true,
+   "n_context": 18,
+   "cards": [
+    {
+     "code": "C06",
+     "context_qid": "Q1379683",
+     "label": "Lorenzo di Pierfrancesco de' Medici",
+     "label_en": "Lorenzo di Pierfrancesco de' Medici",
+     "type": "HistoricalContext",
+     "layer": 2,
+     "hop": 1,
+     "prior": 0.2138,
+     "hub": false,
+     "relation": "Bu eserin tarihsel bağlamı: Lorenzo di Pierfrancesco de' Medici.",
+     "summary": "\"Popolano\" lakaplı Lorenzo di Pierfrancesco de' Medici, Giovanni il Popolano'nun kardeşi olan İtalyan bir bankacı ve politikacıdır. Floransa'daki Medici ailesinin küçük koluna mensuptur."
+    },
+    {
+     "code": "C24",
+     "context_qid": "Q175166",
+     "label": "Tempera",
+     "label_en": "tempera",
+     "type": "MaterialTechnique",
+     "layer": 3,
+     "hop": 1,
+     "prior": 0.0529,
+     "hub": false,
+     "relation": "Bu eserde kullanılan malzeme / teknik: Tempera.",
+     "summary": "Tempera, pigmentlerin suda çözünen, genellikle yumurta sarısı gibi yapışkan bir bağlayıcıyla karıştırılmasıyla elde edilen, kalıcı ve hızlı kuruyan bir boya ortamıdır. Birkaç tür tempera boya vardır; yumurta sarısı içeren türe yumurta temperası denir."
+    },
+    {
+     "code": "C21",
+     "context_qid": "Q5669",
+     "label": "Sandro Botticelli",
+     "label_en": "Sandro Botticelli",
+     "type": "Artist",
+     "layer": 1,
+     "hop": 1,
+     "prior": 0.2559,
+     "hub": false,
+     "relation": "Bu eseri yapan sanatçı: Sandro Botticelli.",
+     "summary": "Asıl adı Alessandro di Mariano di Vanni Filipepi olan ve Sandro Botticelli ya da kısaca Botticelli olarak bilinen sanatçı, Erken Rönesans dönemi İtalyan ressamıdır. Botticelli'nin ölümünden sonraki ünü 19. yüzyılın sonlarına kadar sönük kalmış; o dönemde onu yeniden keşfeden Prerafaelitler eserlerinin yeniden değerlendirilmesini sağlamıştır."
+    },
+    {
+     "code": "C63",
+     "context_qid": "Q3357314",
+     "label": "Floransa Okulu",
+     "label_en": "Florentine School",
+     "type": "ArtMovement",
+     "layer": 2,
+     "hop": 2,
+     "prior": 0.0389,
+     "hub": false,
+     "relation": "Bu eser, Floransa Okulu akımı içinde yer alır.",
+     "summary": "Floransa resmi ya da Floransa okulu, 14. yüzyılda büyük ölçüde Giotto di Bondone'nin çabalarıyla Floransa'da gelişen ve 15. yüzyılda Batı resminin önde gelen okulu olan natüralist üsluptaki, bu üsluptan gelen ya da ondan etkilenen sanatçıları ifade eder. Erken Floransa Okulu'nun en bilinen ressamları arasında Fra Angelico, Botticelli, Filippo Lippi, Ghirlandaio ailesi, Masolino ve Masaccio vardır."
+    },
+    {
+     "code": "C40",
+     "context_qid": "Q483760",
+     "label": "Venus Anadyomene",
+     "label_en": "Venus Anadyomene",
+     "type": "MainSubject",
+     "layer": 1,
+     "hop": 1,
+     "prior": 1.0,
+     "hub": false,
+     "relation": "Bu eserin konusuyla ilgili: Venus Anadyomene.",
+     "summary": "Venus Anadyomene, tanrıça Venüs'ün simgeleşmiş tasvirlerinden biridir. Bugün kayıp olan ama Plinius'un Doğa Tarihi'nde anlatılan, Apelles'in çok beğenilen bir resmiyle ünlenmiştir; anlatıya göre büyük ressam Apelles, model olarak Büyük İskender'in metresi Kampaspe'yi kullanmıştır."
+    }
+   ],
+   "graph": [
+    {
+     "id": "Q483760",
+     "label": "Venus Anadyomene",
+     "type": "MainSubject",
+     "layer": 1,
+     "hop": 1,
+     "prior": 1.0,
+     "is_card": true
+    },
+    {
+     "id": "Q5669",
+     "label": "Sandro Botticelli",
+     "type": "Artist",
+     "layer": 1,
+     "hop": 1,
+     "prior": 0.2559,
+     "is_card": true
+    },
+    {
+     "id": "Q201411",
+     "label": "Horae",
+     "type": "MainSubject",
+     "layer": 1,
+     "hop": 1,
+     "prior": 0.2158,
+     "is_card": false
+    },
+    {
+     "id": "Q1379683",
+     "label": "Lorenzo di Pierfrancesco de' Medici",
+     "type": "HistoricalContext",
+     "layer": 2,
+     "hop": 1,
+     "prior": 0.2138,
+     "is_card": true
+    },
+    {
+     "id": "Q177854",
+     "label": "Lorenzo de' Medici",
+     "type": "HistoricalContext",
+     "layer": 2,
+     "hop": 1,
+     "prior": 0.1655,
+     "is_card": false
+    },
+    {
+     "id": "Q40446",
+     "label": "nude",
+     "type": "Genre",
+     "layer": 1,
+     "hop": 1,
+     "prior": 0.1509,
+     "is_card": false
+    },
+    {
+     "id": "Q3374376",
+     "label": "mythological painting",
+     "type": "Genre",
+     "layer": 1,
+     "hop": 1,
+     "prior": 0.1013,
+     "is_card": false
+    },
+    {
+     "id": "Q1472236",
+     "label": "Early Renaissance",
+     "type": "ArtMovement",
+     "layer": 2,
+     "hop": 1,
+     "prior": 0.1004,
+     "is_card": false
+    },
+    {
+     "id": "Q175166",
+     "label": "tempera",
+     "type": "MaterialTechnique",
+     "layer": 3,
+     "hop": 1,
+     "prior": 0.0529,
+     "is_card": true
+    },
+    {
+     "id": "Q12321255",
+     "label": "canvas",
+     "type": "MaterialTechnique",
+     "layer": 3,
+     "hop": 1,
+     "prior": 0.0489,
+     "is_card": false
+    },
+    {
+     "id": "Q3357314",
+     "label": "Florentine School",
+     "type": "ArtMovement",
+     "layer": 2,
+     "hop": 2,
+     "prior": 0.0389,
+     "is_card": true
+    },
+    {
+     "id": "Q5822",
+     "label": "Piero della Francesca",
+     "type": "CulturalInfluence",
+     "layer": 3,
+     "hop": 2,
+     "prior": 0.0313,
+     "is_card": false
+    },
+    {
+     "id": "Q192488",
+     "label": "Paolo Uccello",
+     "type": "CulturalInfluence",
+     "layer": 3,
+     "hop": 2,
+     "prior": 0.0311,
+     "is_card": false
+    },
+    {
+     "id": "Q5594",
+     "label": "Antonello da Messina",
+     "type": "CulturalInfluence",
+     "layer": 3,
+     "hop": 2,
+     "prior": 0.0298,
+     "is_card": false
+    },
+    {
+     "id": "Q707046",
+     "label": "Piero del Pollaiuolo",
+     "type": "CulturalInfluence",
+     "layer": 3,
+     "hop": 2,
+     "prior": 0.0253,
+     "is_card": false
+    },
+    {
+     "id": "Q208125",
+     "label": "Lorenzo Ghiberti",
+     "type": "CulturalInfluence",
+     "layer": 3,
+     "hop": 2,
+     "prior": 0.021,
+     "is_card": false
+    },
+    {
+     "id": "Q5664",
+     "label": "Fra Angelico",
+     "type": "CulturalInfluence",
+     "layer": 3,
+     "hop": 2,
+     "prior": 0.0188,
+     "is_card": false
+    },
+    {
+     "id": "Q296265",
+     "label": "Filippino Lippi",
+     "type": "CulturalInfluence",
+     "layer": 3,
+     "hop": 2,
+     "prior": 0.0,
+     "is_card": false
+    }
+   ]
+  },
+  {
+   "qid": "Q1091086",
+   "title": "3 Mayıs 1808",
+   "title_en": "The Third of May 1808",
+   "artist": "Francisco Goya",
+   "year": "1814",
+   "image": "https://commons.wikimedia.org/wiki/Special:FilePath/El_Tres_de_Mayo%2C_by_Francisco_de_Goya%2C_from_Prado_in_Google_Earth.jpg?width=960",
+   "local": true,
+   "n_context": 22,
+   "cards": [
+    {
+     "code": "C64",
+     "context_qid": "Q130531",
+     "label": "Hieronymus Bosch",
+     "label_en": "Hieronymus Bosch",
+     "type": "CulturalInfluence",
+     "layer": 3,
+     "hop": 2,
+     "prior": 0.0059,
+     "hub": false,
+     "relation": "Bu eserin ressamı Francisco Goya, Wikidata'ya göre Hieronymus Bosch adlı sanatçıdan etkilenmiştir.",
+     "summary": "Hieronymus Bosch, Brabant bölgesinden Hollandalı bir ressamdır ve Erken Hollanda resim okulunun en önemli temsilcilerinden biridir. Genellikle meşe ahşap üzerine yağlı boya olan eserleri, ağırlıklı olarak dinî kavram ve anlatıların fantastik tasvirlerini içerir."
+    },
+    {
+     "code": "C16",
+     "context_qid": "Q181146",
+     "label": "2 Mayıs Ayaklanması (Dos de Mayo)",
+     "label_en": "Dos de Mayo Uprising",
+     "type": "MainSubject",
+     "layer": 1,
+     "hop": 1,
+     "prior": 1.0,
+     "hub": false,
+     "relation": "Bu eserin konusuyla ilgili: 2 Mayıs Ayaklanması (Dos de Mayo).",
+     "summary": "Dos de Mayo ya da 2 Mayıs Ayaklanması, 2–3 Mayıs 1808'de İspanya'nın Madrid kentinde yaşanmıştır. Çoğunlukla sivillerin katıldığı ve bazı genç subayların münferit askeri eylemlerinin de görüldüğü bu isyan, kentin Fransız birlikleri tarafından işgaline karşıydı ve Fransız İmparatorluk kuvvetlerince yüzlerce kişinin herkesin önünde idam edilmesiyle şiddetle bastırıldı."
+    },
+    {
+     "code": "C65",
+     "context_qid": "Q37068",
+     "label": "Romantizm",
+     "label_en": "Romanticism",
+     "type": "HistoricalContext",
+     "layer": 2,
+     "hop": 1,
+     "prior": 0.0985,
+     "hub": false,
+     "relation": "Bu eserin tarihsel bağlamı: Romantizm.",
+     "summary": "Romantizm, 18. yüzyılın sonlarına doğru Avrupa'da ortaya çıkan sanatsal ve düşünsel bir akımdır. Akımın amacı, Aydınlanma Çağı'na ve Sanayi Devrimi'ne tepki olarak toplumda ve kültürde öznelliğin, hayal gücünün ve doğa sevgisinin önemini savunmaktı."
+    },
+    {
+     "code": "C34",
+     "context_qid": "Q5432",
+     "label": "Francisco Goya",
+     "label_en": "Francisco Goya",
+     "type": "Artist",
+     "layer": 1,
+     "hop": 1,
+     "prior": 0.3357,
+     "hub": false,
+     "relation": "Bu eseri yapan sanatçı: Francisco Goya.",
+     "summary": "Francisco José de Goya y Lucientes, İspanyol romantik ressam ve baskı sanatçısıdır. 18. yüzyılın sonu ile 19. yüzyılın başının en önemli İspanyol sanatçısı kabul edilir."
+    },
+    {
+     "code": "C17",
+     "context_qid": "Q152499",
+     "label": "Yarımada Savaşı",
+     "label_en": "Peninsular War",
+     "type": "HistoricalContext",
+     "layer": 2,
+     "hop": 1,
+     "prior": 0.3162,
+     "hub": false,
+     "relation": "Bu eserin tarihsel bağlamı: Yarımada Savaşı.",
+     "summary": "Yarımada Savaşı, Napolyon Savaşları sırasında İber Yarımadası'nda, İber ülkeleri İspanya ve Portekiz ile Birleşik Krallık'ın, Birinci Fransız İmparatorluğu'nun işgalci kuvvetlerine karşı verdiği savaştır. İspanya'da bu savaşın İspanyol Bağımsızlık Savaşı ile örtüştüğü kabul edilir."
+    }
+   ],
+   "graph": [
+    {
+     "id": "Q181146",
+     "label": "Dos de Mayo Uprising",
+     "type": "MainSubject",
+     "layer": 1,
+     "hop": 1,
+     "prior": 1.0,
+     "is_card": true
+    },
+    {
+     "id": "Q5432",
+     "label": "Francisco Goya",
+     "type": "Artist",
+     "layer": 1,
+     "hop": 1,
+     "prior": 0.3357,
+     "is_card": true
+    },
+    {
+     "id": "Q152499",
+     "label": "Peninsular War",
+     "type": "HistoricalContext",
+     "layer": 2,
+     "hop": 1,
+     "prior": 0.3162,
+     "is_card": true
+    },
+    {
+     "id": "Q742333",
+     "label": "history painting",
+     "type": "Genre",
+     "layer": 1,
+     "hop": 1,
+     "prior": 0.1283,
+     "is_card": false
+    },
+    {
+     "id": "Q37068",
+     "label": "Romanticism",
+     "type": "HistoricalContext",
+     "layer": 2,
+     "hop": 1,
+     "prior": 0.0985,
+     "is_card": true
+    },
+    {
+     "id": "Q296955",
+     "label": "oil paint",
+     "type": "MaterialTechnique",
+     "layer": 3,
+     "hop": 1,
+     "prior": 0.0651,
+     "is_card": false
+    },
+    {
+     "id": "Q12321255",
+     "label": "canvas",
+     "type": "MaterialTechnique",
+     "layer": 3,
+     "hop": 1,
+     "prior": 0.06,
+     "is_card": false
+    },
+    {
+     "id": "Q937096",
+     "label": "John Martin",
+     "type": "CulturalInfluence",
+     "layer": 3,
+     "hop": 2,
+     "prior": 0.0354,
+     "is_card": false
+    },
+    {
+     "id": "Q328369",
+     "label": "Edwin Landseer",
+     "type": "CulturalInfluence",
+     "layer": 3,
+     "hop": 2,
+     "prior": 0.0309,
+     "is_card": false
+    },
+    {
+     "id": "Q452321",
+     "label": "Emanuel Leutze",
+     "type": "CulturalInfluence",
+     "layer": 3,
+     "hop": 2,
+     "prior": 0.0217,
+     "is_card": false
+    },
+    {
+     "id": "Q381728",
+     "label": "George Stubbs",
+     "type": "CulturalInfluence",
+     "layer": 3,
+     "hop": 2,
+     "prior": 0.0189,
+     "is_card": false
+    },
+    {
+     "id": "Q369263",
+     "label": "John Trumbull",
+     "type": "CulturalInfluence",
+     "layer": 3,
+     "hop": 2,
+     "prior": 0.0188,
+     "is_card": false
+    },
+    {
+     "id": "Q342467",
+     "label": "Théodore Chassériau",
+     "type": "CulturalInfluence",
+     "layer": 3,
+     "hop": 2,
+     "prior": 0.0168,
+     "is_card": false
+    },
+    {
+     "id": "Q159297",
+     "label": "John Constable",
+     "type": "CulturalInfluence",
+     "layer": 3,
+     "hop": 2,
+     "prior": 0.0114,
+     "is_card": false
+    },
+    {
+     "id": "Q159758",
+     "label": "J. M. W. Turner",
+     "type": "CulturalInfluence",
+     "layer": 3,
+     "hop": 2,
+     "prior": 0.0106,
+     "is_card": false
+    },
+    {
+     "id": "Q561916",
+     "label": "Henry Raeburn",
+     "type": "CulturalInfluence",
+     "layer": 3,
+     "hop": 2,
+     "prior": 0.0102,
+     "is_card": false
+    },
+    {
+     "id": "Q223725",
+     "label": "Francesco Hayez",
+     "type": "CulturalInfluence",
+     "layer": 3,
+     "hop": 2,
+     "prior": 0.0067,
+     "is_card": false
+    },
+    {
+     "id": "Q313498",
+     "label": "Benjamin West",
+     "type": "CulturalInfluence",
+     "layer": 3,
+     "hop": 2,
+     "prior": 0.0065,
+     "is_card": false
+    },
+    {
+     "id": "Q130531",
+     "label": "Hieronymus Bosch",
+     "type": "CulturalInfluence",
+     "layer": 3,
+     "hop": 2,
+     "prior": 0.0059,
+     "is_card": true
+    },
+    {
+     "id": "Q23380",
+     "label": "Jean-Auguste-Dominique Ingres",
+     "type": "CulturalInfluence",
+     "layer": 3,
+     "hop": 2,
+     "prior": 0.0033,
+     "is_card": false
+    },
+    {
+     "id": "Q122960",
+     "label": "Rococo",
+     "type": "ArtMovement",
+     "layer": 2,
+     "hop": 2,
+     "prior": 0.001,
+     "is_card": false
+    },
+    {
+     "id": "Q41513",
+     "label": "William Blake",
+     "type": "CulturalInfluence",
+     "layer": 3,
+     "hop": 2,
+     "prior": 0.0,
+     "is_card": false
+    }
+   ]
+  },
+  {
+   "qid": "Q167605",
+   "title": "Sütçü Kız",
+   "title_en": "The Milkmaid",
+   "artist": "Johannes Vermeer",
+   "year": "1660",
+   "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Johannes_Vermeer_-_Het_melkmeisje_-_Google_Art_Project.jpg?width=960",
+   "local": true,
+   "n_context": 38,
+   "cards": [
+    {
+     "code": "C66",
+     "context_qid": "Q808561",
+     "label": "Barok resim",
+     "label_en": "Baroque painting",
+     "type": "ArtMovement",
+     "layer": 2,
+     "hop": 2,
+     "prior": 0.0505,
+     "hub": false,
+     "relation": "Bu eser, Barok resim akımı içinde yer alır.",
+     "summary": "Barok resim, Barok kültürel akımıyla ilişkilendirilen resim sanatıdır. Akım çoğunlukla Mutlakiyetçilik, Karşı Reform ve Katolik canlanmayla özdeşleştirilir; ancak Batı Avrupa'daki mutlakiyetçi olmayan ve Protestan devletlerde de önemli Barok sanat ve mimarinin bulunması, akımın ne kadar yaygın olduğunu gösterir."
+    },
+    {
+     "code": "C76",
+     "context_qid": "Q12321255",
+     "label": "Tuval",
+     "label_en": "canvas",
+     "type": "MaterialTechnique",
+     "layer": 3,
+     "hop": 1,
+     "prior": 0.2845,
+     "hub": true,
+     "relation": "Bu eserde kullanılan malzeme / teknik: Tuval.",
+     "summary": "Tuval, son derece dayanıklı, düz dokunmuş kalın bir kumaştan yapılan bir resim yüzeyidir."
+    },
+    {
+     "code": "C67",
+     "context_qid": "Q352954",
+     "label": "Carel Fabritius",
+     "label_en": "Carel Fabritius",
+     "type": "CulturalInfluence",
+     "layer": 3,
+     "hop": 2,
+     "prior": 0.2565,
+     "hub": false,
+     "relation": "Bu eserin ressamı Johannes Vermeer, Wikidata'ya göre Carel Fabritius adlı sanatçıdan etkilenmiştir.",
+     "summary": "Carel Pieterszoon Fabritius, Hollandalı bir ressamdır. Rembrandt'ın öğrencisi olmuş, Delft'te çalışmış ve 1654'teki Delft barut deposu patlamasında genç yaşta hayatını kaybetmiştir."
+    },
+    {
+     "code": "C31",
+     "context_qid": "Q41264",
+     "label": "Johannes Vermeer",
+     "label_en": "Johannes Vermeer",
+     "type": "Artist",
+     "layer": 1,
+     "hop": 1,
+     "prior": 1.0,
+     "hub": false,
+     "relation": "Bu eseri yapan sanatçı: Johannes Vermeer.",
+     "summary": "Johannes Vermeer, orta sınıf yaşamından ev içi sahneleri konusunda uzmanlaşmış Hollandalı bir ressamdır. Hollanda Altın Çağı'nın en büyük ressamlarından biri kabul edilir."
+    },
+    {
+     "code": "C12",
+     "context_qid": "Q2352880",
+     "label": "Hollanda Altın Çağı resmi",
+     "label_en": "Dutch Golden Age painting",
+     "type": "ArtMovement",
+     "layer": 2,
+     "hop": 1,
+     "prior": 0.4868,
+     "hub": false,
+     "relation": "Bu eser, Hollanda Altın Çağı resmi akımı içinde yer alır.",
+     "summary": "Hollanda Altın Çağı resmi, Hollanda tarihinde kabaca 17. yüzyılı kapsayan, Hollanda'nın bağımsızlığı için verilen Seksen Yıl Savaşı'nın son dönemi ve sonrasına denk gelen Hollanda Altın Çağı'nın resim sanatıdır. Yeni kurulan Hollanda Cumhuriyeti, Avrupa'nın en zengin ülkesiydi ve Avrupa ticaretine ve bilimine öncülük ediyordu."
+    }
+   ],
+   "graph": [
+    {
+     "id": "Q41264",
+     "label": "Johannes Vermeer",
+     "type": "Artist",
+     "layer": 1,
+     "hop": 1,
+     "prior": 1.0,
+     "is_card": true
+    },
+    {
+     "id": "Q1047337",
+     "label": "genre art",
+     "type": "Genre",
+     "layer": 1,
+     "hop": 1,
+     "prior": 0.5028,
+     "is_card": false
+    },
+    {
+     "id": "Q2352880",
+     "label": "Dutch Golden Age painting",
+     "type": "ArtMovement",
+     "layer": 2,
+     "hop": 1,
+     "prior": 0.4868,
+     "is_card": true
+    },
+    {
+     "id": "Q12321255",
+     "label": "canvas",
+     "type": "MaterialTechnique",
+     "layer": 3,
+     "hop": 1,
+     "prior": 0.2845,
+     "is_card": true
+    },
+    {
+     "id": "Q296955",
+     "label": "oil paint",
+     "type": "MaterialTechnique",
+     "layer": 3,
+     "hop": 1,
+     "prior": 0.2592,
+     "is_card": false
+    },
+    {
+     "id": "Q352954",
+     "label": "Carel Fabritius",
+     "type": "CulturalInfluence",
+     "layer": 3,
+     "hop": 2,
+     "prior": 0.2565,
+     "is_card": true
+    },
+    {
+     "id": "Q355213",
+     "label": "Gabriel Metsu",
+     "type": "CulturalInfluence",
+     "layer": 3,
+     "hop": 2,
+     "prior": 0.2402,
+     "is_card": false
+    },
+    {
+     "id": "Q380708",
+     "label": "Dirck van Baburen",
+     "type": "CulturalInfluence",
+     "layer": 3,
+     "hop": 2,
+     "prior": 0.232,
+     "is_card": false
+    },
+    {
+     "id": "Q380704",
+     "label": "Bartholomeus van der Helst",
+     "type": "CulturalInfluence",
+     "layer": 3,
+     "hop": 2,
+     "prior": 0.1808,
+     "is_card": false
+    },
+    {
+     "id": "Q541976",
+     "label": "Jan Asselijn",
+     "type": "CulturalInfluence",
+     "layer": 3,
+     "hop": 2,
+     "prior": 0.1796,
+     "is_card": false
+    },
+    {
+     "id": "Q346808",
+     "label": "Gerard ter Borch",
+     "type": "CulturalInfluence",
+     "layer": 3,
+     "hop": 2,
+     "prior": 0.1602,
+     "is_card": false
+    },
+    {
+     "id": "Q979381",
+     "label": "Leonaert Bramer",
+     "type": "CulturalInfluence",
+     "layer": 3,
+     "hop": 2,
+     "prior": 0.159,
+     "is_card": false
+    },
+    {
+     "id": "Q28144",
+     "label": "Willem Kalf",
+     "type": "CulturalInfluence",
+     "layer": 3,
+     "hop": 2,
+     "prior": 0.1576,
+     "is_card": false
+    },
+    {
+     "id": "Q313194",
+     "label": "Aelbert Cuyp",
+     "type": "CulturalInfluence",
+     "layer": 3,
+     "hop": 2,
+     "prior": 0.1478,
+     "is_card": false
+    },
+    {
+     "id": "Q655049",
+     "label": "Pieter Codde",
+     "type": "CulturalInfluence",
+     "layer": 3,
+     "hop": 2,
+     "prior": 0.121,
+     "is_card": false
+    },
+    {
+     "id": "Q205863",
+     "label": "Jan Steen",
+     "type": "CulturalInfluence",
+     "layer": 3,
+     "hop": 2,
+     "prior": 0.12,
+     "is_card": false
+    },
+    {
+     "id": "Q773855",
+     "label": "Alfred Stevens",
+     "type": "CulturalInfluence",
+     "layer": 3,
+     "hop": 2,
+     "prior": 0.1135,
+     "is_card": false
+    },
+    {
+     "id": "Q314548",
+     "label": "Gerard van Honthorst",
+     "type": "CulturalInfluence",
+     "layer": 3,
+     "hop": 2,
+     "prior": 0.1106,
+     "is_card": false
+    },
+    {
+     "id": "Q335927",
+     "label": "Gerrit Dou",
+     "type": "CulturalInfluence",
+     "layer": 3,
+     "hop": 2,
+     "prior": 0.1032,
+     "is_card": false
+    },
+    {
+     "id": "Q1375268",
+     "label": "Jan Wildens",
+     "type": "CulturalInfluence",
+     "layer": 3,
+     "hop": 2,
+     "prior": 0.0884,
+     "is_card": false
+    },
+    {
+     "id": "Q364139",
+     "label": "Adriaen Brouwer",
+     "type": "CulturalInfluence",
+     "layer": 3,
+     "hop": 2,
+     "prior": 0.0805,
+     "is_card": false
+    },
+    {
+     "id": "Q550146",
+     "label": "Gerbrand van den Eeckhout",
+     "type": "CulturalInfluence",
+     "layer": 3,
+     "hop": 2,
+     "prior": 0.0697,
+     "is_card": false
+    },
+    {
+     "id": "Q167654",
+     "label": "Frans Hals",
+     "type": "CulturalInfluence",
+     "layer": 3,
+     "hop": 2,
+     "prior": 0.0618,
+     "is_card": false
+    },
+    {
+     "id": "Q5598",
+     "label": "Rembrandt",
+     "type": "CulturalInfluence",
+     "layer": 3,
+     "hop": 2,
+     "prior": 0.0566,
+     "is_card": false
+    },
+    {
+     "id": "Q959236",
+     "label": "Frans van Mieris the Elder",
+     "type": "CulturalInfluence",
+     "layer": 3,
+     "hop": 2,
+     "prior": 0.0564,
+     "is_card": false
+    },
+    {
+     "id": "Q314889",
+     "label": "Pieter de Hooch",
+     "type": "CulturalInfluence",
+     "layer": 3,
+     "hop": 2,
+     "prior": 0.0548,
+     "is_card": false
+    },
+    {
+     "id": "Q808561",
+     "label": "Baroque painting",
+     "type": "ArtMovement",
+     "layer": 2,
+     "hop": 2,
+     "prior": 0.0505,
+     "is_card": true
+    },
+    {
+     "id": "Q771658",
+     "label": "Juan Bautista Martínez del Mazo",
+     "type": "CulturalInfluence",
+     "layer": 3,
+     "hop": 2,
+     "prior": 0.0436,
+     "is_card": false
+    },
+    {
+     "id": "Q359421",
+     "label": "Salvator Rosa",
+     "type": "CulturalInfluence",
+     "layer": 3,
+     "hop": 2,
+     "prior": 0.042,
+     "is_card": false
+    },
+    {
+     "id": "Q42207",
+     "label": "Caravaggio",
+     "type": "CulturalInfluence",
+     "layer": 3,
+     "hop": 2,
+     "prior": 0.0351,
+     "is_card": false
+    },
+    {
+     "id": "Q270658",
+     "label": "Jacob Jordaens",
+     "type": "CulturalInfluence",
+     "layer": 3,
+     "hop": 2,
+     "prior": 0.0311,
+     "is_card": false
+    },
+    {
+     "id": "Q297",
+     "label": "Diego Velázquez",
+     "type": "CulturalInfluence",
+     "layer": 3,
+     "hop": 2,
+     "prior": 0.0306,
+     "is_card": false
+    },
+    {
+     "id": "Q335022",
+     "label": "David Teniers the Younger",
+     "type": "CulturalInfluence",
+     "layer": 3,
+     "hop": 2,
+     "prior": 0.0244,
+     "is_card": false
+    },
+    {
+     "id": "Q297838",
+     "label": "Jusepe de Ribera",
+     "type": "CulturalInfluence",
+     "layer": 3,
+     "hop": 2,
+     "prior": 0.0224,
+     "is_card": false
+    },
+    {
+     "id": "Q334262",
+     "label": "Guercino",
+     "type": "CulturalInfluence",
+     "layer": 3,
+     "hop": 2,
+     "prior": 0.0213,
+     "is_card": false
+    },
+    {
+     "id": "Q186202",
+     "label": "Giovanni Battista Tiepolo",
+     "type": "CulturalInfluence",
+     "layer": 3,
+     "hop": 2,
+     "prior": 0.0197,
+     "is_card": false
+    },
+    {
+     "id": "Q209615",
+     "label": "Francisco de Zurbarán",
+     "type": "CulturalInfluence",
+     "layer": 3,
+     "hop": 2,
+     "prior": 0.0132,
+     "is_card": false
+    },
+    {
+     "id": "Q7824",
+     "label": "Annibale Carracci",
+     "type": "CulturalInfluence",
+     "layer": 3,
+     "hop": 2,
+     "prior": 0.0,
+     "is_card": false
+    }
+   ]
+  },
+  {
+   "qid": "Q18758802",
+   "title": "Dans Dersi",
+   "title_en": "The Dance Class",
+   "artist": "Edgar Degas",
+   "year": "1874",
+   "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Edgar_Degas_The_Dance_Class.jpg?width=960",
+   "local": true,
+   "n_context": 19,
+   "cards": [
+    {
+     "code": "C75",
+     "context_qid": "Q296955",
+     "label": "Yağlı boya",
+     "label_en": "oil paint",
+     "type": "MaterialTechnique",
+     "layer": 3,
+     "hop": 1,
+     "prior": 0.1634,
+     "hub": true,
+     "relation": "Bu eserde kullanılan malzeme / teknik: Yağlı boya.",
+     "summary": "Yağlı boya, pigment parçacıklarının genellikle keten tohumu yağı olan kuruyan bir yağ içinde askıda tutulmasıyla elde edilen, yavaş kuruyan bir boya türüdür. Yağlı boya, su geçirmez olması başta olmak üzere diğer boyalara göre pratik avantajlara da sahiptir."
+    },
+    {
+     "code": "C38",
+     "context_qid": "Q46373",
+     "label": "Edgar Degas",
+     "label_en": "Edgar Degas",
+     "type": "Artist",
+     "layer": 1,
+     "hop": 1,
+     "prior": 0.7206,
+     "hub": false,
+     "relation": "Bu eseri yapan sanatçı: Edgar Degas.",
+     "summary": "Edgar Degas, pastel çizimleri ve yağlı boya resimleriyle ünlü Fransız İzlenimci sanatçıdır. Degas ayrıca balmumu heykeller, baskılar ve çizimler de üretmiştir."
+    },
+    {
+     "code": "C69",
+     "context_qid": "Q466887",
+     "label": "Belle Époque",
+     "label_en": "Belle Époque",
+     "type": "HistoricalContext",
+     "layer": 2,
+     "hop": 1,
+     "prior": 0.1229,
+     "hub": false,
+     "relation": "Bu eserin tarihsel bağlamı: Belle Époque.",
+     "summary": "Belle Époque (Fransızca 'Güzel Dönem'), 1871'de Fransa-Prusya Savaşı'nın sona ermesinden sonra başlayıp 1914'te Birinci Dünya Savaşı'nın patlak vermesine kadar süren bir Fransız ve Avrupa tarihi dönemidir. Üçüncü Fransız Cumhuriyeti döneminde yaşanan bu dönem; iyimserlik, aydınlanma, bölgesel barış, ekonomik refah ve milliyetçilikle öne çıkar."
+    },
+    {
+     "code": "C42",
+     "context_qid": "Q554284",
+     "label": "Jules Perrot",
+     "label_en": "Jules Perrot",
+     "type": "MainSubject",
+     "layer": 1,
+     "hop": 1,
+     "prior": 1.0,
+     "hub": false,
+     "relation": "Bu eserin konusuyla ilgili: Jules Perrot.",
+     "summary": "Jules-Joseph Perrot, daha sonra Rusya'nın St. Petersburg kentindeki İmparatorluk Balesi'nin bale ustası olan Fransız dansçı ve koreograftır."
+    },
+    {
+     "code": "C25",
+     "context_qid": "Q40415",
+     "label": "İzlenimcilik (Empresyonizm)",
+     "label_en": "Impressionism",
+     "type": "ArtMovement",
+     "layer": 2,
+     "hop": 1,
+     "prior": 0.226,
+     "hub": false,
+     "relation": "Bu eser, İzlenimcilik (Empresyonizm) akımı içinde yer alır.",
+     "summary": "İzlenimcilik; görünür fırça darbeleri, açık kompozisyon, ışığın değişen niteliklerinin doğru tasvirine verilen önem (çoğu zaman zamanın geçişinin etkilerini vurgular), sıradan konular, alışılmadık bakış açıları ve hareketin insan algısının ve deneyiminin temel bir öğesi olarak işlenmesiyle tanınan 19. yüzyıl sanat akımıdır. İzlenimcilik, Paris merkezli bir grup sanatçıyla ortaya çıkmıştır."
+    }
+   ],
+   "graph": [
+    {
+     "id": "Q554284",
+     "label": "Jules Perrot",
+     "type": "MainSubject",
+     "layer": 1,
+     "hop": 1,
+     "prior": 1.0,
+     "is_card": true
+    },
+    {
+     "id": "Q9726",
+     "label": "Gioachino Rossini",
+     "type": "MainSubject",
+     "layer": 1,
+     "hop": 1,
+     "prior": 0.773,
+     "is_card": false
+    },
+    {
+     "id": "Q46373",
+     "label": "Edgar Degas",
+     "type": "Artist",
+     "layer": 1,
+     "hop": 1,
+     "prior": 0.7206,
+     "is_card": true
+    },
+    {
+     "id": "Q40415",
+     "label": "Impressionism",
+     "type": "ArtMovement",
+     "layer": 2,
+     "hop": 1,
+     "prior": 0.226,
+     "is_card": true
+    },
+    {
+     "id": "Q296955",
+     "label": "oil paint",
+     "type": "MaterialTechnique",
+     "layer": 3,
+     "hop": 1,
+     "prior": 0.1634,
+     "is_card": true
+    },
+    {
+     "id": "Q12321255",
+     "label": "canvas",
+     "type": "MaterialTechnique",
+     "layer": 3,
+     "hop": 1,
+     "prior": 0.1609,
+     "is_card": false
+    },
+    {
+     "id": "Q466887",
+     "label": "Belle Époque",
+     "type": "HistoricalContext",
+     "layer": 2,
+     "hop": 1,
+     "prior": 0.1229,
+     "is_card": true
+    },
+    {
+     "id": "Q173223",
+     "label": "Mary Cassatt",
+     "type": "CulturalInfluence",
+     "layer": 3,
+     "hop": 2,
+     "prior": 0.0943,
+     "is_card": false
+    },
+    {
+     "id": "Q82445",
+     "label": "Henri de Toulouse-Lautrec",
+     "type": "CulturalInfluence",
+     "layer": 3,
+     "hop": 2,
+     "prior": 0.0485,
+     "is_card": false
+    },
+    {
+     "id": "Q207298",
+     "label": "Frédéric Bazille",
+     "type": "CulturalInfluence",
+     "layer": 3,
+     "hop": 2,
+     "prior": 0.0454,
+     "is_card": false
+    },
+    {
+     "id": "Q105320",
+     "label": "Berthe Morisot",
+     "type": "CulturalInfluence",
+     "layer": 3,
+     "hop": 2,
+     "prior": 0.0381,
+     "is_card": false
+    },
+    {
+     "id": "Q39931",
+     "label": "Pierre-Auguste Renoir",
+     "type": "CulturalInfluence",
+     "layer": 3,
+     "hop": 2,
+     "prior": 0.0355,
+     "is_card": false
+    },
+    {
+     "id": "Q175130",
+     "label": "Alfred Sisley",
+     "type": "CulturalInfluence",
+     "layer": 3,
+     "hop": 2,
+     "prior": 0.0322,
+     "is_card": false
+    },
+    {
+     "id": "Q5589",
+     "label": "Henri Matisse",
+     "type": "CulturalInfluence",
+     "layer": 3,
+     "hop": 2,
+     "prior": 0.0273,
+     "is_card": false
+    },
+    {
+     "id": "Q310715",
+     "label": "Henri Fantin-Latour",
+     "type": "CulturalInfluence",
+     "layer": 3,
+     "hop": 2,
+     "prior": 0.0264,
+     "is_card": false
+    },
+    {
+     "id": "Q40599",
+     "label": "Édouard Manet",
+     "type": "CulturalInfluence",
+     "layer": 3,
+     "hop": 2,
+     "prior": 0.0257,
+     "is_card": false
+    },
+    {
+     "id": "Q212754",
+     "label": "John William Waterhouse",
+     "type": "CulturalInfluence",
+     "layer": 3,
+     "hop": 2,
+     "prior": 0.0199,
+     "is_card": false
+    },
+    {
+     "id": "Q296",
+     "label": "Claude Monet",
+     "type": "CulturalInfluence",
+     "layer": 3,
+     "hop": 2,
+     "prior": 0.0195,
+     "is_card": false
+    },
+    {
+     "id": "Q187310",
+     "label": "Carl Larsson",
+     "type": "CulturalInfluence",
+     "layer": 3,
+     "hop": 2,
+     "prior": 0.0,
+     "is_card": false
+    }
+   ]
+  },
+  {
+   "qid": "Q1212937",
+   "title": "Elçiler",
+   "title_en": "The Ambassadors",
+   "artist": "Genç Hans Holbein",
+   "year": "1533",
+   "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Hans_Holbein_the_Younger_-_The_Ambassadors_-_Google_Art_Project.jpg?width=960",
+   "local": true,
+   "n_context": 26,
+   "cards": [
+    {
+     "code": "C45",
+     "context_qid": "Q49987",
+     "label": "Yaşlı Hans Holbein",
+     "label_en": "Hans Holbein the Elder",
+     "type": "CulturalInfluence",
+     "layer": 3,
+     "hop": 2,
+     "prior": 0.1514,
+     "hub": false,
+     "relation": "Bu eserin ressamı Genç Hans Holbein, Wikidata'ya göre Yaşlı Hans Holbein adlı sanatçıdan etkilenmiştir.",
+     "summary": "Yaşlı Hans Holbein, erken Alman Rönesansı döneminin Alman ressamıdır. Ressamlar Ambrosius ve Genç Hans Holbein'ın babasıdır."
+    },
+    {
+     "code": "C09",
+     "context_qid": "Q3103711",
+     "label": "Georges de Selve",
+     "label_en": "Georges de Selve",
+     "type": "MainSubject",
+     "layer": 1,
+     "hop": 1,
+     "prior": 1.0,
+     "hub": false,
+     "relation": "Bu eserin konusuyla ilgili: Georges de Selve.",
+     "summary": "Georges de Selve, Fransız bir bilgin, diplomat ve din adamıdır."
+    },
+    {
+     "code": "C70",
+     "context_qid": "Q106857823",
+     "label": "Meşe panel",
+     "label_en": "oak panel",
+     "type": "MaterialTechnique",
+     "layer": 3,
+     "hop": 1,
+     "prior": 0.0477,
+     "hub": false,
+     "relation": "Bu eserde kullanılan malzeme / teknik: Meşe panel.",
+     "summary": "İnce bir meşe tahtasından yapılmış resim yüzeyidir."
+    },
+    {
+     "code": "C32",
+     "context_qid": "Q131808",
+     "label": "Maniyerizm",
+     "label_en": "Mannerism",
+     "type": "ArtMovement",
+     "layer": 2,
+     "hop": 1,
+     "prior": 0.0935,
+     "hub": false,
+     "relation": "Bu eser, Maniyerizm akımı içinde yer alır.",
+     "summary": "Maniyerizm, İtalyan Yüksek Rönesansı'nın son yıllarında, 1520 civarında ortaya çıkan, 1530'a doğru yayılan ve İtalya'da büyük ölçüde yerini Barok üsluba bıraktığı 16. yüzyılın sonuna kadar süren bir Avrupa sanat üslubudur. Kuzey Maniyerizmi 17. yüzyılın başlarına kadar devam etmiştir."
+    },
+    {
+     "code": "C05",
+     "context_qid": "Q48319",
+     "label": "Genç Hans Holbein",
+     "label_en": "Hans Holbein the Younger",
+     "type": "Artist",
+     "layer": 1,
+     "hop": 1,
+     "prior": 0.3669,
+     "hub": false,
+     "relation": "Bu eseri yapan sanatçı: Genç Hans Holbein.",
+     "summary": "Genç Hans Holbein, İsviçre'de ve İngiltere'de çalışmış Alman ressam ve baskı sanatçısıdır. Kuzey Rönesansı üslubunda çalışmış ve 16. yüzyılın en büyük portre ressamlarından biri kabul edilir."
+    }
+   ],
+   "graph": [
+    {
+     "id": "Q3103711",
+     "label": "Georges de Selve",
+     "type": "MainSubject",
+     "layer": 1,
+     "hop": 1,
+     "prior": 1.0,
+     "is_card": true
+    },
+    {
+     "id": "Q3175386",
+     "label": "Jean de Dinteville",
+     "type": "MainSubject",
+     "layer": 1,
+     "hop": 1,
+     "prior": 0.8174,
+     "is_card": false
+    },
+    {
+     "id": "Q48319",
+     "label": "Hans Holbein the Younger",
+     "type": "Artist",
+     "layer": 1,
+     "hop": 1,
+     "prior": 0.3669,
+     "is_card": true
+    },
+    {
+     "id": "Q49987",
+     "label": "Hans Holbein the Elder",
+     "type": "CulturalInfluence",
+     "layer": 3,
+     "hop": 2,
+     "prior": 0.1514,
+     "is_card": true
+    },
+    {
+     "id": "Q134307",
+     "label": "portrait",
+     "type": "Genre",
+     "layer": 1,
+     "hop": 1,
+     "prior": 0.1484,
+     "is_card": false
+    },
+    {
+     "id": "Q131808",
+     "label": "Mannerism",
+     "type": "ArtMovement",
+     "layer": 2,
+     "hop": 1,
+     "prior": 0.0935,
+     "is_card": true
+    },
+    {
+     "id": "Q12562",
+     "label": "Protestant Reformation",
+     "type": "HistoricalContext",
+     "layer": 2,
+     "hop": 1,
+     "prior": 0.0787,
+     "is_card": false
+    },
+    {
+     "id": "Q610877",
+     "label": "Northern Renaissance",
+     "type": "ArtMovement",
+     "layer": 2,
+     "hop": 2,
+     "prior": 0.0691,
+     "is_card": false
+    },
+    {
+     "id": "Q2455000",
+     "label": "German Renaissance",
+     "type": "ArtMovement",
+     "layer": 2,
+     "hop": 2,
+     "prior": 0.0634,
+     "is_card": false
+    },
+    {
+     "id": "Q296955",
+     "label": "oil paint",
+     "type": "MaterialTechnique",
+     "layer": 3,
+     "hop": 1,
+     "prior": 0.0608,
+     "is_card": false
+    },
+    {
+     "id": "Q106857823",
+     "label": "oak panel",
+     "type": "MaterialTechnique",
+     "layer": 3,
+     "hop": 1,
+     "prior": 0.0477,
+     "is_card": true
+    },
+    {
+     "id": "Q3059605",
+     "label": "Eugenio Caxés",
+     "type": "CulturalInfluence",
+     "layer": 3,
+     "hop": 2,
+     "prior": 0.0274,
+     "is_card": false
+    },
+    {
+     "id": "Q9348",
+     "label": "Parmigianino",
+     "type": "CulturalInfluence",
+     "layer": 3,
+     "hop": 2,
+     "prior": 0.027,
+     "is_card": false
+    },
+    {
+     "id": "Q7751",
+     "label": "Giuseppe Arcimboldo",
+     "type": "CulturalInfluence",
+     "layer": 3,
+     "hop": 2,
+     "prior": 0.0269,
+     "is_card": false
+    },
+    {
+     "id": "Q236038",
+     "label": "Sofonisba Anguissola",
+     "type": "CulturalInfluence",
+     "layer": 3,
+     "hop": 2,
+     "prior": 0.0249,
+     "is_card": false
+    },
+    {
+     "id": "Q207929",
+     "label": "Pontormo",
+     "type": "CulturalInfluence",
+     "layer": 3,
+     "hop": 2,
+     "prior": 0.0223,
+     "is_card": false
+    },
+    {
+     "id": "Q381248",
+     "label": "James Tissot",
+     "type": "CulturalInfluence",
+     "layer": 3,
+     "hop": 2,
+     "prior": 0.0182,
+     "is_card": false
+    },
+    {
+     "id": "Q285423",
+     "label": "Sebastiano del Piombo",
+     "type": "CulturalInfluence",
+     "layer": 3,
+     "hop": 2,
+     "prior": 0.0139,
+     "is_card": false
+    },
+    {
+     "id": "Q215305",
+     "label": "Giulio Romano",
+     "type": "CulturalInfluence",
+     "layer": 3,
+     "hop": 2,
+     "prior": 0.0133,
+     "is_card": false
+    },
+    {
+     "id": "Q367360",
+     "label": "Orazio Gentileschi",
+     "type": "CulturalInfluence",
+     "layer": 3,
+     "hop": 2,
+     "prior": 0.0121,
+     "is_card": false
+    },
+    {
+     "id": "Q9440",
+     "label": "Paolo Veronese",
+     "type": "CulturalInfluence",
+     "layer": 3,
+     "hop": 2,
+     "prior": 0.0118,
+     "is_card": false
+    },
+    {
+     "id": "Q9319",
+     "label": "Jacopo Tintoretto",
+     "type": "CulturalInfluence",
+     "layer": 3,
+     "hop": 2,
+     "prior": 0.0116,
+     "is_card": false
+    },
+    {
+     "id": "Q7803",
+     "label": "Bronzino",
+     "type": "CulturalInfluence",
+     "layer": 3,
+     "hop": 2,
+     "prior": 0.0105,
+     "is_card": false
+    },
+    {
+     "id": "Q301",
+     "label": "El Greco",
+     "type": "CulturalInfluence",
+     "layer": 3,
+     "hop": 2,
+     "prior": 0.0079,
+     "is_card": false
+    },
+    {
+     "id": "Q310973",
+     "label": "Lorenzo Lotto",
+     "type": "CulturalInfluence",
+     "layer": 3,
+     "hop": 2,
+     "prior": 0.0069,
+     "is_card": false
+    },
+    {
+     "id": "Q1357759",
+     "label": "Lambert Sustris",
+     "type": "CulturalInfluence",
+     "layer": 3,
+     "hop": 2,
+     "prior": 0.0,
+     "is_card": false
+    }
+   ]
+  },
+  {
+   "qid": "Q1913390",
+   "title": "Max Schmitt Tek Kişilik Kayıkta",
+   "title_en": "Max Schmitt in a Single Scull",
+   "artist": "Thomas Eakins",
+   "year": "1871",
+   "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Max_Schmitt_in_a_Single_Scull.jpg?width=960",
+   "local": true,
+   "n_context": 17,
+   "cards": [
+    {
+     "code": "C71",
+     "context_qid": "Q1753636",
+     "label": "Yaldızlı Çağ (Gilded Age)",
+     "label_en": "Gilded Age",
+     "type": "HistoricalContext",
+     "layer": 2,
+     "hop": 1,
+     "prior": 0.1137,
+     "hub": false,
+     "relation": "Bu eserin tarihsel bağlamı: Yaldızlı Çağ (Gilded Age).",
+     "summary": "Amerika Birleşik Devletleri tarihinde Yaldızlı Çağ, Yeniden Yapılanma dönemi ile İlerlemecilik Dönemi arasında kalan, yaklaşık 1870'lerin sonundan 1890'ların sonuna kadar süren dönemdir. Adını 1920'lerin tarihçileri, Mark Twain'in 1873 tarihli Yaldızlı Çağ: Bugünün Bir Hikâyesi romanından almıştır."
+    },
+    {
+     "code": "C29",
+     "context_qid": "Q214905",
+     "label": "Thomas Eakins",
+     "label_en": "Thomas Eakins",
+     "type": "Artist",
+     "layer": 1,
+     "hop": 1,
+     "prior": 1.0,
+     "hub": false,
+     "relation": "Bu eseri yapan sanatçı: Thomas Eakins.",
+     "summary": "Thomas Cowperthwait Eakins, Amerikalı realist ressam, fotoğrafçı, heykeltıraş ve sanat eğitmenidir. En önemli Amerikan sanatçılarından biri olarak geniş çevrelerce kabul görür."
+    },
+    {
+     "code": "C18",
+     "context_qid": "Q12321255",
+     "label": "Tuval",
+     "label_en": "canvas",
+     "type": "MaterialTechnique",
+     "layer": 3,
+     "hop": 1,
+     "prior": 0.2749,
+     "hub": true,
+     "relation": "Bu eserde kullanılan malzeme / teknik: Tuval.",
+     "summary": "Son derece sağlam, düz dokunmuş kumaştan yapılmış resim yüzeyidir."
+    },
+    {
+     "code": "C23",
+     "context_qid": "Q191163",
+     "label": "Manzara resmi",
+     "label_en": "landscape painting",
+     "type": "Genre",
+     "layer": 1,
+     "hop": 1,
+     "prior": 0.4726,
+     "hub": false,
+     "relation": "Bu eserin türü: Manzara resmi.",
+     "summary": "Manzara resmi ya da manzara sanatı, dağlar, vadiler, nehirler, ağaçlar ve ormanlar gibi doğal manzaraların resimde tasviridir; özellikle ana konunun, öğeleri tutarlı bir kompozisyon içinde düzenlenmiş geniş bir görünüm olduğu durumlarda kullanılır. Başka eserlerde de figürlerin arkasındaki manzara arka planları eserin önemli bir parçası olabilir."
+    },
+    {
+     "code": "C01",
+     "context_qid": "Q2642826",
+     "label": "Fransız Realizmi",
+     "label_en": "French Realism",
+     "type": "ArtMovement",
+     "layer": 2,
+     "hop": 1,
+     "prior": 0.27,
+     "hub": false,
+     "relation": "Bu eser, Fransız Realizmi akımı içinde yer alır.",
+     "summary": "Realizm, 1840'larda Fransa'da ortaya çıkan bir sanat akımıdır. Realistler, 19. yüzyılın başından beri Fransız edebiyatına ve sanatına hâkim olan Romantizmi reddetmiştir."
+    }
+   ],
+   "graph": [
+    {
+     "id": "Q214905",
+     "label": "Thomas Eakins",
+     "type": "Artist",
+     "layer": 1,
+     "hop": 1,
+     "prior": 1.0,
+     "is_card": true
+    },
+    {
+     "id": "Q191163",
+     "label": "landscape painting",
+     "type": "Genre",
+     "layer": 1,
+     "hop": 1,
+     "prior": 0.4726,
+     "is_card": true
+    },
+    {
+     "id": "Q134307",
+     "label": "portrait",
+     "type": "Genre",
+     "layer": 1,
+     "hop": 1,
+     "prior": 0.314,
+     "is_card": false
+    },
+    {
+     "id": "Q12321255",
+     "label": "canvas",
+     "type": "MaterialTechnique",
+     "layer": 3,
+     "hop": 1,
+     "prior": 0.2749,
+     "is_card": true
+    },
+    {
+     "id": "Q2642826",
+     "label": "French Realism",
+     "type": "ArtMovement",
+     "layer": 2,
+     "hop": 1,
+     "prior": 0.27,
+     "is_card": true
+    },
+    {
+     "id": "Q296955",
+     "label": "oil paint",
+     "type": "MaterialTechnique",
+     "layer": 3,
+     "hop": 1,
+     "prior": 0.1947,
+     "is_card": false
+    },
+    {
+     "id": "Q316325",
+     "label": "Andrew Wyeth",
+     "type": "CulturalInfluence",
+     "layer": 3,
+     "hop": 2,
+     "prior": 0.1697,
+     "is_card": false
+    },
+    {
+     "id": "Q241732",
+     "label": "Rosa Bonheur",
+     "type": "CulturalInfluence",
+     "layer": 3,
+     "hop": 2,
+     "prior": 0.1199,
+     "is_card": false
+    },
+    {
+     "id": "Q1753636",
+     "label": "Gilded Age",
+     "type": "HistoricalContext",
+     "layer": 2,
+     "hop": 1,
+     "prior": 0.1137,
+     "is_card": true
+    },
+    {
+     "id": "Q773855",
+     "label": "Alfred Stevens",
+     "type": "CulturalInfluence",
+     "layer": 3,
+     "hop": 2,
+     "prior": 0.0387,
+     "is_card": false
+    },
+    {
+     "id": "Q207298",
+     "label": "Frédéric Bazille",
+     "type": "CulturalInfluence",
+     "layer": 3,
+     "hop": 2,
+     "prior": 0.0356,
+     "is_card": false
+    },
+    {
+     "id": "Q148475",
+     "label": "Jean-Baptiste Camille Corot",
+     "type": "CulturalInfluence",
+     "layer": 3,
+     "hop": 2,
+     "prior": 0.033,
+     "is_card": false
+    },
+    {
+     "id": "Q171344",
+     "label": "William Hogarth",
+     "type": "CulturalInfluence",
+     "layer": 3,
+     "hop": 2,
+     "prior": 0.0321,
+     "is_card": false
+    },
+    {
+     "id": "Q310715",
+     "label": "Henri Fantin-Latour",
+     "type": "CulturalInfluence",
+     "layer": 3,
+     "hop": 2,
+     "prior": 0.0276,
+     "is_card": false
+    },
+    {
+     "id": "Q148458",
+     "label": "Jean-François Millet",
+     "type": "CulturalInfluence",
+     "layer": 3,
+     "hop": 2,
+     "prior": 0.0262,
+     "is_card": false
+    },
+    {
+     "id": "Q34618",
+     "label": "Gustave Courbet",
+     "type": "CulturalInfluence",
+     "layer": 3,
+     "hop": 2,
+     "prior": 0.0095,
+     "is_card": false
+    },
+    {
+     "id": "Q10857409",
+     "label": "realism",
+     "type": "ArtMovement",
+     "layer": 2,
+     "hop": 2,
+     "prior": 0.0,
+     "is_card": false
+    }
+   ]
+  },
+  {
+   "qid": "Q1787460",
+   "title": "Watson ve Köpekbalığı",
+   "title_en": "Watson and the Shark",
+   "artist": "John Singleton Copley",
+   "year": "1778",
+   "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Watsonandtheshark-original.jpg?width=960",
+   "local": true,
+   "n_context": 8,
+   "cards": [
+    {
+     "code": "C36",
+     "context_qid": "Q2614483",
+     "label": "Ön-Romantizm",
+     "label_en": "Pre-romanticism",
+     "type": "ArtMovement",
+     "layer": 2,
+     "hop": 1,
+     "prior": 0.0926,
+     "hub": false,
+     "relation": "Bu eser, Ön-Romantizm akımı içinde yer alır.",
+     "summary": "18. yüzyılın son üçte birinde Avrupa'da gelişen edebiyat akımıdır."
+    },
+    {
+     "code": "C13",
+     "context_qid": "Q4974369",
+     "label": "Brook Watson",
+     "label_en": "Brook Watson",
+     "type": "MainSubject",
+     "layer": 1,
+     "hop": 1,
+     "prior": 1.0,
+     "hub": false,
+     "relation": "Bu eserin konusuyla ilgili: Brook Watson.",
+     "summary": "Sir Brook Watson, 1. Baronet, 1796–1797 yıllarında Londra Belediye Başkanı olarak görev yapmış İngiliz tüccar ve politikacıdır. En çok, gençliğinde Havana'da uğradığı ve bacağını kaybetmesine yol açan köpekbalığı saldırısını konu alan, John Singleton Copley'nin Watson ve Köpekbalığı adlı tablosunun konusu olarak bilinir."
+    },
+    {
+     "code": "C72",
+     "context_qid": "Q2269",
+     "label": "Sanayi Devrimi",
+     "label_en": "Industrial Revolution",
+     "type": "HistoricalContext",
+     "layer": 2,
+     "hop": 1,
+     "prior": 0.06,
+     "hub": false,
+     "relation": "Bu eserin tarihsel bağlamı: Sanayi Devrimi.",
+     "summary": "Sanayi Devrimi, küresel ekonominin daha yaygın, verimli ve istikrarlı üretim süreçlerine geçtiği bir dönemdir. 1760 civarında Büyük Britanya'da başlamış, 1840'a doğru kıta Avrupası'na ve Amerika Birleşik Devletleri'ne yayılmıştır."
+    },
+    {
+     "code": "C27",
+     "context_qid": "Q316016",
+     "label": "John Singleton Copley",
+     "label_en": "John Singleton Copley",
+     "type": "Artist",
+     "layer": 1,
+     "hop": 1,
+     "prior": 0.341,
+     "hub": false,
+     "relation": "Bu eseri yapan sanatçı: John Singleton Copley.",
+     "summary": "John Singleton Copley, hem On Üç Koloni'de hem de İngiltere'de çalışmış, Amerika doğumlu İngiliz ressamdır. Her ikisi de İngiliz-İrlandalı olan Richard ve Mary Singleton Copley'nin oğlu olarak, Massachusetts Bay Eyaleti'nin Boston kentinde doğduğu düşünülmektedir."
+    },
+    {
+     "code": "C73",
+     "context_qid": "Q742333",
+     "label": "Tarih resmi",
+     "label_en": "history painting",
+     "type": "Genre",
+     "layer": 1,
+     "hop": 1,
+     "prior": 0.0989,
+     "hub": false,
+     "relation": "Bu eserin türü: Tarih resmi.",
+     "summary": "Tarih resmi, herhangi bir sanatsal üslup ya da dönemden çok konusuyla tanımlanan bir resim türüdür. Tarih resimleri, portre, natürmort ve manzara resmindeki gibi sabit bir konunun aksine, bir anlatının bir anını tasvir eder; bu anlatılar çoğunlukla Yunan ve Roma mitolojisinden ve Kutsal Kitap'tan alınır."
+    }
+   ],
+   "graph": [
+    {
+     "id": "Q4974369",
+     "label": "Brook Watson",
+     "type": "MainSubject",
+     "layer": 1,
+     "hop": 1,
+     "prior": 1.0,
+     "is_card": true
+    },
+    {
+     "id": "Q316016",
+     "label": "John Singleton Copley",
+     "type": "Artist",
+     "layer": 1,
+     "hop": 1,
+     "prior": 0.341,
+     "is_card": true
+    },
+    {
+     "id": "Q742333",
+     "label": "history painting",
+     "type": "Genre",
+     "layer": 1,
+     "hop": 1,
+     "prior": 0.0989,
+     "is_card": true
+    },
+    {
+     "id": "Q2614483",
+     "label": "Pre-romanticism",
+     "type": "ArtMovement",
+     "layer": 2,
+     "hop": 1,
+     "prior": 0.0926,
+     "is_card": true
+    },
+    {
+     "id": "Q2269",
+     "label": "Industrial Revolution",
+     "type": "HistoricalContext",
+     "layer": 2,
+     "hop": 1,
+     "prior": 0.06,
+     "is_card": true
+    },
+    {
+     "id": "Q12321255",
+     "label": "canvas",
+     "type": "MaterialTechnique",
+     "layer": 3,
+     "hop": 1,
+     "prior": 0.0257,
+     "is_card": false
+    },
+    {
+     "id": "Q296955",
+     "label": "oil paint",
+     "type": "MaterialTechnique",
+     "layer": 3,
+     "hop": 1,
+     "prior": 0.0255,
+     "is_card": false
+    },
+    {
+     "id": "Q10857409",
+     "label": "realism",
+     "type": "ArtMovement",
+     "layer": 2,
+     "hop": 2,
+     "prior": 0.0,
+     "is_card": false
+    }
+   ]
+  },
+  {
+   "qid": "Q1219263",
+   "title": "Uyuyan Çingene",
+   "title_en": "The Sleeping Gypsy",
+   "artist": "Henri Rousseau",
+   "year": "1897",
+   "image": "https://commons.wikimedia.org/wiki/Special:FilePath/La_Boh%C3%A9mienne_endormie.jpg?width=960",
+   "local": true,
+   "n_context": 8,
+   "cards": [
+    {
+     "code": "C77",
+     "context_qid": "Q296955",
+     "label": "Yağlı boya",
+     "label_en": "oil paint",
+     "type": "MaterialTechnique",
+     "layer": 3,
+     "hop": 1,
+     "prior": 0.1578,
+     "hub": true,
+     "relation": "Bu eserde kullanılan malzeme / teknik: Yağlı boya.",
+     "summary": "Yağlı boya, pigment parçacıklarının genellikle keten tohumu yağı olan kuruyan bir yağ içinde askıda tutulmasıyla elde edilen, yavaş kuruyan bir boya türüdür. Yağlı boya, su geçirmez olması başta olmak üzere diğer boyalara göre pratik avantajlara da sahiptir."
+    },
+    {
+     "code": "C33",
+     "context_qid": "Q156386",
+     "label": "Henri Rousseau",
+     "label_en": "Henri Rousseau",
+     "type": "Artist",
+     "layer": 1,
+     "hop": 1,
+     "prior": 1.0,
+     "hub": false,
+     "relation": "Bu eseri yapan sanatçı: Henri Rousseau.",
+     "summary": "Henri Julien Félix Rousseau, Naif ya da İlkel üslupta çalışan Fransız post-empresyonist ressamdır. Vergi ve gümrük tahsildarı olarak yaptığı işe esprili bir göndermeyle Le Douanier (Gümrükçü) olarak da bilinirdi."
+    },
+    {
+     "code": "C15",
+     "context_qid": "Q466887",
+     "label": "Belle Époque",
+     "label_en": "Belle Époque",
+     "type": "HistoricalContext",
+     "layer": 2,
+     "hop": 1,
+     "prior": 0.1348,
+     "hub": false,
+     "relation": "Bu eserin tarihsel bağlamı: Belle Époque.",
+     "summary": "Belle Époque (Fransızca 'Güzel Dönem'), 1871'de Fransa-Prusya Savaşı'nın sona ermesinden sonra başlayıp 1914'te Birinci Dünya Savaşı'nın patlak vermesine kadar süren bir Fransız ve Avrupa tarihi dönemidir. Üçüncü Fransız Cumhuriyeti döneminde yaşanan bu dönem; iyimserlik, aydınlanma, bölgesel barış, ekonomik refah ve milliyetçilikle öne çıkar."
+    },
+    {
+     "code": "C39",
+     "context_qid": "Q191163",
+     "label": "Manzara resmi",
+     "label_en": "landscape painting",
+     "type": "Genre",
+     "layer": 1,
+     "hop": 1,
+     "prior": 0.2599,
+     "hub": false,
+     "relation": "Bu eserin türü: Manzara resmi.",
+     "summary": "Manzara resmi ya da manzara sanatı, dağlar, vadiler, nehirler, ağaçlar ve ormanlar gibi doğal manzaraların resimde tasviridir; özellikle ana konunun, öğeleri tutarlı bir kompozisyon içinde düzenlenmiş geniş bir görünüm olduğu durumlarda kullanılır. Başka eserlerde de figürlerin arkasındaki manzara arka planları eserin önemli bir parçası olabilir."
+    },
+    {
+     "code": "C14",
+     "context_qid": "Q281108",
+     "label": "Naif sanat",
+     "label_en": "naïve art",
+     "type": "ArtMovement",
+     "layer": 2,
+     "hop": 1,
+     "prior": 0.6169,
+     "hub": false,
+     "relation": "Bu eser, Naif sanat akımı içinde yer alır.",
+     "summary": "Naif sanat genellikle, profesyonel bir sanatçının aldığı resmî eğitimden (anatomi, sanat tarihi, teknik, perspektif ve görme biçimleri konusunda) yoksun olan ya da bu eğitimi kullanmamayı seçen bir kişinin ürettiği görsel sanat olarak tanımlanır. Bu estetik eğitimli bir sanatçı tarafından taklit edildiğinde, sonuca bazen primitivizm ya da sahte naif sanat denir."
+    }
+   ],
+   "graph": [
+    {
+     "id": "Q156386",
+     "label": "Henri Rousseau",
+     "type": "Artist",
+     "layer": 1,
+     "hop": 1,
+     "prior": 1.0,
+     "is_card": true
+    },
+    {
+     "id": "Q281108",
+     "label": "naïve art",
+     "type": "ArtMovement",
+     "layer": 2,
+     "hop": 1,
+     "prior": 0.6169,
+     "is_card": true
+    },
+    {
+     "id": "Q191163",
+     "label": "landscape painting",
+     "type": "Genre",
+     "layer": 1,
+     "hop": 1,
+     "prior": 0.2599,
+     "is_card": true
+    },
+    {
+     "id": "Q12321255",
+     "label": "canvas",
+     "type": "MaterialTechnique",
+     "layer": 3,
+     "hop": 1,
+     "prior": 0.24,
+     "is_card": false
+    },
+    {
+     "id": "Q1047337",
+     "label": "genre art",
+     "type": "Genre",
+     "layer": 1,
+     "hop": 1,
+     "prior": 0.2329,
+     "is_card": false
+    },
+    {
+     "id": "Q296955",
+     "label": "oil paint",
+     "type": "MaterialTechnique",
+     "layer": 3,
+     "hop": 1,
+     "prior": 0.1578,
+     "is_card": true
+    },
+    {
+     "id": "Q466887",
+     "label": "Belle Époque",
+     "type": "HistoricalContext",
+     "layer": 2,
+     "hop": 1,
+     "prior": 0.1348,
+     "is_card": true
+    },
+    {
+     "id": "Q5593",
+     "label": "Pablo Picasso",
+     "type": "CulturalInfluence",
+     "layer": 3,
+     "hop": 2,
+     "prior": 0.0,
+     "is_card": false
+    }
+   ]
+  }
+ ],
+ "quiz": {
+  "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Monet_-_Impression,_Sunrise.jpg?width=960",
+  "correct": "İzlenimcilik (Empresyonizm)",
+  "choices": [
+   "Barok",
+   "İzlenimcilik (Empresyonizm)",
+   "Kübizm",
+   "Rönesans"
+  ]
+ }
+}

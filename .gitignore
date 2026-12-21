@@ -1,0 +1,7 @@
+node_modules/
+dist/
+__pycache__/
+*.pyc
+demo/backend/data/study.db*
+demo/study/study_results/
+.DS_Store

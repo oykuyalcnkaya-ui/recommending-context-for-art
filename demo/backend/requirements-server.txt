@@ -1,0 +1,1 @@
+psycopg[binary]>=3.1   # only for Postgres (DATABASE_URL), used on the hosted version

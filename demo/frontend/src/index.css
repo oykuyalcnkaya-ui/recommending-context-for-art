@@ -1,0 +1,22 @@
+@import "tailwindcss";
+@import "@fontsource-variable/fraunces";
+@import "@fontsource-variable/inter";
+
+@theme {
+  --font-display: "Fraunces Variable", Georgia, serif;
+  --font-sans: "Inter Variable", system-ui, sans-serif;
+  --color-wall: #101418;
+  --color-wall-2: #171d23;
+  --color-wall-3: #212a32;
+  --color-ivory: #f3efe7;
+  --color-mute: #9aa5ae;
+  --color-line: #2b353e;
+}
+
+html, body, #root { height: 100%; }
+body { background: var(--color-wall); color: var(--color-ivory); font-family: var(--font-sans); -webkit-font-smoothing: antialiased; }
+button { cursor: pointer; }
+:focus-visible { outline: 2px solid #e8b04b; outline-offset: 2px; }
+.scrollbar-thin::-webkit-scrollbar { width: 6px; }
+.scrollbar-thin::-webkit-scrollbar-thumb { background: #2b353e; border-radius: 3px; }
+@media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }

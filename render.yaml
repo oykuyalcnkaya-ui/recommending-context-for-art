@@ -1,0 +1,24 @@
+# Render Blueprint: one free web service (app + API) and one free Postgres database for the study logs.
+# Render dashboard -> New -> Blueprint -> pick this repository -> Apply.
+services:
+  - type: web
+    name: baglam
+    runtime: docker
+    plan: free
+    region: frankfurt         # close to Turkey; must match the database region
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /health
+    envVars:
+      - key: DATABASE_URL
+        fromDatabase:
+          name: baglam-db
+          property: connectionString
+      - key: BAGLAM_EXPORT_TOKEN      # password for /export/*.csv; Render makes a random one
+        generateValue: true
+      - key: BAGLAM_STUDY_ARTWORKS
+        value: "10"
+
+databases:
+  - name: baglam-db
+    plan: free
+    region: frankfurt

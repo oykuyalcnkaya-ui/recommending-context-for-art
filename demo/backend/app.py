@@ -1,0 +1,575 @@
+"""Bağlam demo backend: serves the FINAL model with the graph-motif feedback loop to the React app,
+for every artwork in the 1,200 CSV (1,112 artworks with context cards).
+
+Run (from this folder):
+    pip install -r requirements.txt
+    uvicorn app:app --port 8000
+
+On first start it fetches titles / years / image names from Wikidata in the background and caches them in
+data/artwork_meta.json (about a minute; `python meta.py` does the same by hand). Until then artworks show
+their CSV title without an image. Set BAGLAM_NO_FETCH=1 to skip the fetch.
+
+Model pieces (nothing in final/, feedback/ or ablation/ is changed, they are imported):
+    final/final_model_v2.py     FINAL_V2 settings, final_prior_v2() (click-learned type prior), start_level()
+    feedback/feedback_motifs.py MotifModel + Session (seen filter, 5 events, type taste, graph motifs, explain())
+"""
+import json
+import os
+import random
+import time
+import sys
+import threading
+import uuid
+from pathlib import Path
+from typing import Literal, Optional
+
+import numpy as np
+from fastapi import FastAPI, HTTPException, Request
+from fastapi.responses import PlainTextResponse
+from fastapi.middleware.cors import CORSMiddleware
+from pydantic import BaseModel
+
+from app_paths import CARDS_CSV, CURATED_JSON, ROOT
+import meta
+import study
+
+for p in (ROOT / "final", ROOT / "feedback", ROOT / "ablation"):
+    if str(p) not in sys.path:
+        sys.path.insert(0, str(p))
+
+import ablation_study as ab                     # noqa: E402  cells H + J + K (data loading, lambda)
+import feedback_motifs as fm                    # noqa: E402  cell O (Session, motifs)
+# Final model v2: v1 + click-learned type prior (final/final_model_v2.py, weights final/type_prior_clicks.csv).
+# To go back to v1: from final_model import FINAL, final_prior, start_level
+from final_model_v2 import FINAL_V2 as FINAL, final_prior_v2 as final_prior, start_level, TYPE_W  # noqa: E402
+MODEL_VERSION = "final v2 (click-learned type prior)" if TYPE_W else "final v2 WITHOUT type weights (type_prior_clicks.csv missing)"
+
+CARDS_PER_ARTWORK = fm.K                         # 5, as in the evaluation
+SESSION_KEYS = ("lam0", "lam_min", "decay", "lam_fixed", "sigma_l", "gamma_div", "max_per_type",
+                "eta_global", "eta_local", "generic_rule")
+
+# ------------------------------------------------------------------ model (loaded once)
+df = ab.load_cards(CARDS_CSV)
+model = fm.MotifModel(df, cfg={k: FINAL[k] for k in ("hub_beta", "prior_col", "a_text", "hop_era")})
+model.prior = final_prior(df, FINAL)            # v2 prior: v1 (min-max, no ArtEmis, hub beta 0.75) x w_click(type)
+SESSION_CFG = {k: FINAL[k] for k in SESSION_KEYS}
+ART_QIDS = list(model.rows)                      # 1,112 artworks
+ART_INDEX = {q: i for i, q in enumerate(ART_QIDS)}
+
+# Curated: the 9 survey artworks with Turkish card texts and bundled images
+CURATED_APP = json.loads(CURATED_JSON.read_text(encoding="utf-8"))
+CURATED = {a["qid"]: a for a in CURATED_APP["artworks"]}
+TR_CARD = {(a["qid"], c["context_qid"]): c for a in CURATED.values() for c in a["cards"]}
+TR_LABEL = {c["context_qid"]: c["label"] for c in TR_CARD.values()}
+
+first = df.sort_values("hop_distance").groupby("artwork_qid")
+CSV_TITLE = first["artwork_label"].first().to_dict()
+ARTIST = (df[df["relation_type"] == "Artist"].sort_values("hop_distance")
+          .groupby("artwork_qid")["context_label"].first().to_dict())
+N_CONTEXT = df.groupby("artwork_qid").size().to_dict()
+
+# ------------------------------------------------------------------ artwork metadata (Wikidata, cached)
+META = meta.load_cache()
+META_STATUS = {"cached": len(META), "running": False}
+
+
+def _fetch_meta():
+    META_STATUS["running"] = True
+    try:
+        meta.fetch(ART_QIDS, cache=META, progress=lambda n: META_STATUS.update(cached=n))
+    finally:
+        META_STATUS["running"] = False
+
+
+if os.environ.get("BAGLAM_NO_FETCH") != "1" and any(q not in META for q in ART_QIDS):
+    threading.Thread(target=_fetch_meta, daemon=True).start()
+
+
+def artwork_summary(q):
+    c, m = CURATED.get(q), META.get(q, {})
+    image = c["image"] if c else (meta.commons_url(m["image_file"]) if m.get("image_file") else None)
+    fallback = meta.filepath_url(m["image_file"]) if (not c and m.get("image_file")) else None
+    return dict(
+        qid=q, title=(c or {}).get("title") or m.get("title_tr") or m.get("title_en") or CSV_TITLE.get(q, q),
+        title_en=m.get("title_en") or CSV_TITLE.get(q, q), artist=(c or {}).get("artist") or ARTIST.get(q, ""),
+        year=(c or {}).get("year") or m.get("year") or "", image=image, image_fallback=fallback, local=bool(c), curated=bool(c),
+        movement=model.art_mov.get(q, "unknown"), n_context=int(N_CONTEXT.get(q, 0)),
+        total=min(CARDS_PER_ARTWORK, len(model.rows[q])),
+    )
+
+
+# ------------------------------------------------------------------ artwork-artwork similarity (shared contexts)
+# idf-weighted shared non-generic context nodes; used for the neighbourhood graph, the collection map and
+# the "next artwork" suggestion. Generic hubs (oil paint, canvas) are left out, as in the motif walk.
+_keep = ~model.generic
+_a = np.array([ART_INDEX[q] for q in df["artwork_qid"]])
+B = np.zeros((len(ART_QIDS), len(model.nodes)))
+B[_a[_keep], model.node_id[_keep]] = 1.0
+_deg = B.sum(axis=0)
+IDF = np.where(_deg > 0, np.log((len(ART_QIDS) + 1) / (_deg + 1)), 0.0)
+SIM = (B * IDF) @ (B * IDF).T
+np.fill_diagonal(SIM, 0.0)
+
+
+def neighbours(q, k):
+    i = ART_INDEX[q]
+    order = np.argsort(-SIM[i])[:k]
+    return [(ART_QIDS[j], float(SIM[i, j])) for j in order if SIM[i, j] > 0]
+
+
+def shared_label(q1, q2):
+    """The most specific context two artworks share (for 'why this next artwork')."""
+    both = B[ART_INDEX[q1]] * B[ART_INDEX[q2]] * IDF
+    if both.max() <= 0:
+        return None
+    qid = model.nodes[int(np.argmax(both))]
+    return TR_LABEL.get(qid) or model.node_label.get(qid, qid)
+
+
+# ------------------------------------------------------------------ cards
+RELATION_TR = {   # same templates as the survey cards
+    "Artist": "Bu eseri yapan sanatçı: {x}.",
+    "Genre": "Bu eserin türü: {x}.",
+    "ArtMovement": "Bu eser, {x} akımı içinde yer alır.",
+    "MainSubject": "Bu eserin konusuyla ilgili: {x}.",
+    "MaterialTechnique": "Bu eserde kullanılan malzeme / teknik: {x}.",
+    "HistoricalContext": "Bu eserin tarihsel bağlamı: {x}.",
+    "CulturalInfluence": "Bu eserin ressamı {artist}, {x} adlı sanatçıdan etkilenmiştir.",
+}
+RELATION_TR_2HOP = {"CulturalInfluence": "Bilgi grafında bu eserden iki adımda ulaşılan bir etki bağlantısı: {x}."}
+
+
+def card_payload(s, art, part):
+    """One card: Turkish texts when the survey has them, otherwise template + English Wikipedia summary."""
+    row = int(part["row"])
+    r = df.loc[row]
+    tr = TR_CARD.get((art, r["context_qid"]))
+    if tr:
+        label, relation, summary, lang = tr["label"], tr["relation"], tr["summary"], "tr"
+    else:
+        label = r["context_label"]
+        tmpl = RELATION_TR_2HOP.get(r["relation_type"]) if r["hop_distance"] >= 2 else None
+        tmpl = tmpl or RELATION_TR.get(r["relation_type"], "{x}")
+        relation = tmpl.format(x=label, artist=ARTIST.get(art, "bu eserin ressamı"))
+        summary = str(r.get("summary_card") or "")
+        summary = summary.split(": ", 1)[1] if summary.startswith(f"{label}: ") else summary
+        lang = "en"
+    return dict(
+        code=str(row), row=row, context_qid=r["context_qid"], label=label, type=r["relation_type"],
+        layer=int(r["layer"]), hop=int(r["hop_distance"]), relation=relation, summary=summary, lang=lang,
+        because=s.explain(row),
+        why=dict(score=float(part["score"]), prior=float(part["prior"]), depth=float(part["depth"]),
+                 base=float(part["base"]), taste=float(part["taste"]), motif=float(part["motif"]),
+                 repeat=float(part["repeat"]), lam=float(ab.lam_of(s.cfg, s.n)), u=s.u_eff(art)),
+    )
+
+
+# ------------------------------------------------------------------ sessions (in memory)
+class DemoSession:
+    def __init__(self, answers, feedback_on=True):
+        self.feedback_on = feedback_on
+        self.s = model.session(u0=start_level(answers, FINAL), cfg=dict(SESSION_CFG, feedback=feedback_on))
+        self.u0 = self.s.u_global
+        self.current = None
+        self.visited = []               # artworks opened, in order
+        self.shown = {}                 # artwork -> card rows the user reacted to
+        self.history = [dict(n=0, u=self.u0)]
+        self.log = []
+        self.last_rank = {}             # row -> (rank, score parts) of the last list sent to the app
+
+    def enter(self, art):
+        """Moving to another artwork ends the previous one (n += 1), as in Session.next_artwork()."""
+        if art == self.current:
+            return
+        if self.current is not None and self.shown.get(self.current):
+            self.s.next_artwork()
+        self.current = art
+        if art not in self.visited:
+            self.visited.append(art)
+
+    def ranked(self, art):
+        left = CARDS_PER_ARTWORK - len(self.shown.get(art, []))
+        if left <= 0:
+            return []
+        _, parts = self.s.rank(art, k=None)            # all unseen cards, best first (greedy MMR)
+        cards = [card_payload(self.s, art, p) for _, p in parts.head(left).iterrows()]
+        self.last_rank = {c["row"]: (i + 1, c["why"]) for i, c in enumerate(cards)}
+        return cards
+
+    def suggest_next(self, art):
+        """Next artwork: related to this one (shared contexts) and to the learned motifs, not visited yet,
+        a small bonus for another movement so the tour does not stay in one place."""
+        sim = SIM[ART_INDEX[art]]
+        score = sim / (sim.max() or 1)
+        v = self.s.motif_vector()
+        if v is not None:
+            aff = (B * np.clip(v, 0, None)).sum(axis=1) / np.maximum(B.sum(axis=1), 1)
+            score = score + aff / (aff.max() or 1)
+        mov = model.art_mov.get(art)
+        score = score + 0.15 * np.array([model.art_mov.get(q) != mov for q in ART_QIDS])
+        for q in set(self.visited) | {art}:
+            score[ART_INDEX[q]] = -np.inf
+        q = ART_QIDS[int(np.argmax(score))]
+        return dict(qid=q, reason=shared_label(art, q))
+
+    def motifs(self, k=8):
+        v = self.s.motif_vector()
+        if v is None:
+            return []
+        out = []
+        for j in np.argsort(-v)[:k]:
+            if v[j] > 0:
+                c = model.nodes[j]
+                out.append(dict(label=TR_LABEL.get(c, model.node_label.get(c, c)), w=float(v[j])))
+        return out
+
+    def state(self, art):
+        s = self.s
+        mov = model.art_mov.get(art, "unknown")
+        return dict(
+            u0=self.u0, u_global=s.u_global, u_eff=s.u_eff(art), movement=mov,
+            local=s.delta.get(mov, 0.0), lam=float(ab.lam_of(s.cfg, s.n)), n=s.n, n_feedback=len(self.log),
+            p_type={str(t): float(p) for t, p in zip(model.types, s.p_type)},
+            motifs=self.motifs(),
+            history=self.history[-40:], log=self.log[:30],
+            progress={a: dict(shown=len(rows), total=min(CARDS_PER_ARTWORK, len(model.rows[a])))
+                      for a, rows in self.shown.items()},
+            seen_contexts={a: [df.at[r, "context_qid"] for r in rows] for a, rows in self.shown.items()},
+            visited=self.visited, next=self.suggest_next(art),
+        )
+
+
+SESSIONS: dict[str, DemoSession] = {}
+
+
+def apply_feedback(d, art, row, event):
+    """One swipe. With feedback OFF (study control group) Session.feedback() only marks the card as seen."""
+    d.enter(art)
+    before = d.s.u_eff(art)
+    d.s.feedback(row, event)                         # seen filter + depth, type taste, node motif updates
+    d.s._nodes_this_art.add(int(model.node_id[row]))
+    d.shown.setdefault(art, []).append(row)
+    after = d.s.u_eff(art)
+    d.history.append(dict(n=len(d.history), u=after))
+    r = df.loc[row]
+    d.log.insert(0, dict(n=len(d.history), card=TR_LABEL.get(r["context_qid"], r["context_label"]),
+                         type=r["relation_type"], layer=int(r["layer"]), kind=event, before=before, after=after))
+
+
+def get_session(sid):
+    if sid not in SESSIONS:
+        raise HTTPException(404, "Unknown session; call /onboard first.")
+    return SESSIONS[sid]
+
+
+def check_art(art):
+    if art not in ART_INDEX:
+        raise HTTPException(404, f"Unknown artwork {art}")
+
+
+print(f"Bağlam API ({MODEL_VERSION}): {len(ART_QIDS)} artworks, {len(df)} cards loaded from {CARDS_CSV.name}. "
+      f"Metadata cached for {len(META)}/{len(ART_QIDS)}"
+      + (" (downloading the rest in the background)." if META_STATUS["running"] else "."), flush=True)
+print("Check: http://127.0.0.1:8000/health  |  app: cd demo/frontend && npm run dev  ->  http://localhost:5173", flush=True)
+
+# ------------------------------------------------------------------ API
+app = FastAPI(title="Bağlam demo API")
+app.add_middleware(CORSMiddleware, allow_origins=["*"], allow_methods=["*"], allow_headers=["*"])
+
+
+class OnboardIn(BaseModel):
+    q1: Optional[int] = None            # familiarity 1-3
+    q2: Optional[int] = None            # movement quiz correct 0/1
+    q3: Optional[int] = None            # preferred depth 1-3
+
+
+class FeedbackIn(BaseModel):
+    session_id: str
+    artwork: str
+    row: int
+    event: Literal["need_basics", "too_basic", "just_right", "deep_dive", "pass"]
+
+
+@app.get("/health")
+def health():
+    return dict(ok=True, model=MODEL_VERSION, cards=len(df), artworks=len(ART_QIDS), contexts=len(model.nodes),
+                metadata=dict(cached=len(META), with_image=sum(1 for v in META.values() if v.get("image_file")),
+                              fetching=META_STATUS["running"]))
+
+
+@app.get("/artworks")
+def artworks():
+    """Every artwork (summary only); the 9 survey artworks first."""
+    order = [q for q in CURATED if q in ART_INDEX] + [q for q in ART_QIDS if q not in CURATED]
+    return dict(artworks=[artwork_summary(q) for q in order], quiz=CURATED_APP.get("quiz"),
+                metadata_ready=not META_STATUS["running"])
+
+
+@app.get("/graph")
+def graph(artwork: str, k: int = 10, per_neighbour: int = 4):
+    """Neighbourhood of one artwork: its contexts, its k most related artworks (by shared contexts) and
+    the contexts they share with it, plus a few of each neighbour's strongest contexts."""
+    check_art(artwork)
+    arts = [(artwork, None)] + neighbours(artwork, k)
+    pairs = set()
+    for r in model.rows[artwork]:
+        pairs.add(int(r))
+    mine = set(df.loc[model.rows[artwork], "context_qid"])
+    for q, _ in arts[1:]:
+        rows = model.rows[q]
+        shared = [int(r) for r in rows if df.at[r, "context_qid"] in mine]
+        top = sorted((int(r) for r in rows if not model.generic[r]), key=lambda r: -model.prior[r])[:per_neighbour]
+        pairs.update(shared + top)
+    ctx = {}
+    links = []
+    for r in sorted(pairs):
+        row = df.loc[r]
+        c = row["context_qid"]
+        n = ctx.setdefault(c, dict(id=c, kind="ctx", label=TR_LABEL.get(c, row["context_label"]),
+                                   type=row["relation_type"], layer=int(row["layer"]), prior=0.0,
+                                   generic=bool(model.generic[r]), owners=[]))
+        n["prior"] = max(n["prior"], float(model.prior[r]))
+        n["owners"].append(row["artwork_qid"])
+        links.append(dict(source=row["artwork_qid"], target=c, layer=int(row["layer"]), owner=row["artwork_qid"]))
+    art_nodes = [dict(artwork_summary(q), id=q, kind="art", sim=s) for q, s in arts]
+    return dict(nodes=art_nodes + list(ctx.values()), links=links)
+
+
+@app.get("/collection")
+def collection(k: int = 3):
+    """All artworks as one map: each artwork linked to its k most related artworks."""
+    nodes = [dict(id=q, kind="art", title=artwork_summary(q)["title"], artist=ARTIST.get(q, ""),
+                  movement=model.art_mov.get(q, "unknown")) for q in ART_QIDS]
+    seen, links = set(), []
+    for q in ART_QIDS:
+        for q2, s in neighbours(q, k):
+            key = tuple(sorted((q, q2)))
+            if key not in seen:
+                seen.add(key)
+                links.append(dict(source=q, target=q2, w=s))
+    movs = df.groupby("movement")["artwork_qid"].nunique().sort_values(ascending=False)
+    return dict(nodes=nodes, links=links, movements=[dict(name=m, n=int(n)) for m, n in movs.items()])
+
+
+@app.post("/onboard")
+def onboard(body: OnboardIn):
+    answers = None if body.q1 is None else (body.q1, body.q2 or 0, body.q3 or 1)
+    sid = uuid.uuid4().hex
+    SESSIONS[sid] = DemoSession(answers)
+    start = next(q for q in CURATED if q in ART_INDEX)
+    return dict(session_id=sid, state=SESSIONS[sid].state(start))
+
+
+@app.get("/recommend")
+def recommend(session_id: str, artwork: str):
+    check_art(artwork)
+    d = get_session(session_id)
+    d.enter(artwork)
+    return dict(cards=d.ranked(artwork), state=d.state(artwork))
+
+
+@app.post("/feedback")
+def feedback(body: FeedbackIn):
+    check_art(body.artwork)
+    d = get_session(body.session_id)
+    d.enter(body.artwork)
+    if body.row not in set(model.rows[body.artwork].tolist()):
+        raise HTTPException(400, "This card does not belong to the artwork.")
+    if body.row in d.s.seen:
+        raise HTTPException(409, "Feedback for this card was already given.")
+    apply_feedback(d, body.artwork, body.row, body.event)
+    return dict(cards=d.ranked(body.artwork), state=d.state(body.artwork))
+
+
+# ================================================================== real-user study (A/B: feedback ON vs OFF)
+# Every participant gets an anonymous id and a group. ON = the full FINAL model (Session.feedback learns depth,
+# type taste and graph motifs). OFF = same app and same ranking, but swipes do not change the model
+# (cfg feedback=False: cards are only marked as seen; the cold-start λ schedule still runs).
+# Everything is written to study.Store (SQLite or Postgres) and can be downloaded from /export/*.csv.
+STUDY_ARTWORKS = int(os.environ.get("BAGLAM_STUDY_ARTWORKS", 10))
+EXPORT_TOKEN = os.environ.get("BAGLAM_EXPORT_TOKEN", "")
+STORE = study.Store()
+STUDY_SESSIONS: dict[str, DemoSession] = {}
+_assign_lock = threading.Lock()
+print(f"Study data: {STORE.where}", flush=True)
+
+
+def assign_group():
+    """Balanced random assignment: the smaller group gets the next person, a coin flip when equal."""
+    c = STORE.group_counts()
+    on, off = c.get("on", 0), c.get("off", 0)
+    if on != off:
+        return "on" if on < off else "off"
+    return random.choice(["on", "off"])
+
+
+def card_event(d, pid, grp, art, row, kind, **extra):
+    r = df.loc[row]
+    rank, why = d.last_rank.get(row, (None, {}))
+    return dict(pid=pid, grp=grp, kind=kind, art_index=d.visited.index(art) + 1 if art in d.visited else None,
+                artwork=art, artwork_title=CSV_TITLE.get(art, art), row_id=int(row), context_qid=r["context_qid"],
+                context_label=r["context_label"], card_type=r["relation_type"], layer=int(r["layer"]),
+                hop=int(r["hop_distance"]), rank=rank, score=why.get("score"), prior=why.get("prior"),
+                depth=why.get("depth"), taste=why.get("taste"), motif=why.get("motif"), repeat_pen=why.get("repeat"),
+                lam=why.get("lam"), u_eff=why.get("u"), n=d.s.n, **extra)
+
+
+def study_session(pid):
+    """The participant's session; rebuilt from the database when the server restarted (free hosting sleeps)."""
+    if pid in STUDY_SESSIONS:
+        return STUDY_SESSIONS[pid]
+    p = STORE.participant(pid)
+    if not p:
+        raise HTTPException(404, "Unknown participant; start again.")
+    answers = None if p["q1"] is None else (p["q1"], p["q2"] or 0, p["q3"] or 1)
+    d = DemoSession(answers, feedback_on=p["grp"] == "on")
+    d.pid, d.grp, d.top_logged = pid, p["grp"], set()
+    for e in STORE.participant_events(pid):
+        if e["kind"] == "open":
+            d.enter(e["artwork"])
+        elif e["kind"] == "feedback" and int(e["row_id"]) not in d.s.seen:
+            apply_feedback(d, e["artwork"], int(e["row_id"]), e["event"])
+    STUDY_SESSIONS[pid] = d
+    return d
+
+
+def study_state(d, art):
+    st = d.state(art)
+    st.update(study=dict(pid=d.pid, index=d.visited.index(art) + 1 if art in d.visited else len(d.visited),
+                         total=STUDY_ARTWORKS, done=len(d.visited) >= STUDY_ARTWORKS))
+    return st
+
+
+def log_cards(d, art, cards):
+    """'shown' = the card on top of the deck (the one the person sees and swipes); 'ranked' = the whole list."""
+    ev = [card_event(d, d.pid, d.grp, art, c["row"], "ranked") for c in cards]
+    if cards and cards[0]["row"] not in d.top_logged:
+        d.top_logged.add(cards[0]["row"])
+        ev.append(card_event(d, d.pid, d.grp, art, cards[0]["row"], "shown"))
+    STORE.log_many(ev)
+
+
+class StudyStartIn(BaseModel):
+    nickname: Optional[str] = None
+    q1: Optional[int] = None
+    q2: Optional[int] = None
+    q3: Optional[int] = None
+
+
+class StudyFeedbackIn(BaseModel):
+    pid: str
+    artwork: str
+    row: int
+    event: Literal["need_basics", "too_basic", "just_right", "deep_dive", "pass"]
+    ms: Optional[int] = None            # time the card was on top, from the app
+
+
+class StudySkipIn(BaseModel):
+    pid: str
+    artwork: str
+
+
+class StudyFinishIn(BaseModel):
+    pid: str
+    usefulness: Optional[int] = None    # 1-5, optional
+    comment: Optional[str] = None
+
+
+@app.post("/study/start")
+def study_start(body: StudyStartIn, request: Request):
+    answers = None if body.q1 is None else (body.q1, body.q2 or 0, body.q3 or 1)
+    pid = uuid.uuid4().hex[:10]
+    with _assign_lock:
+        grp = assign_group()
+        start = random.choice([q for q in CURATED if q in ART_INDEX])
+        d = DemoSession(answers, feedback_on=grp == "on")
+        d.pid, d.grp, d.top_logged = pid, grp, set()
+        nick = (body.nickname or "").strip()[:40] or None
+        STORE.add_participant(pid=pid, nickname=nick, grp=grp, q1=body.q1, q2=body.q2, q3=body.q3, u0=d.u0,
+                              start_artwork=start, user_agent=request.headers.get("user-agent", "")[:200])
+    STUDY_SESSIONS[pid] = d
+    return dict(pid=pid, start=start, total=STUDY_ARTWORKS, state=study_state(d, start))
+
+
+@app.get("/study/recommend")
+def study_recommend(pid: str, artwork: str):
+    check_art(artwork)
+    d = study_session(pid)
+    if artwork != d.current:
+        d.enter(artwork)
+        STORE.log_many([dict(pid=pid, grp=d.grp, kind="open", art_index=d.visited.index(artwork) + 1,
+                             artwork=artwork, artwork_title=CSV_TITLE.get(artwork, artwork), n=d.s.n)])
+    cards = d.ranked(artwork)
+    log_cards(d, artwork, cards)
+    return dict(cards=cards, state=study_state(d, artwork))
+
+
+@app.post("/study/feedback")
+def study_feedback(body: StudyFeedbackIn):
+    check_art(body.artwork)
+    d = study_session(body.pid)
+    if body.row not in set(model.rows[body.artwork].tolist()):
+        raise HTTPException(400, "This card does not belong to the artwork.")
+    if body.row in d.s.seen:
+        raise HTTPException(409, "Feedback for this card was already given.")
+    e = card_event(d, d.pid, d.grp, body.artwork, body.row, "feedback", event=body.event,
+                   extra=dict(ms=body.ms) if body.ms is not None else None)
+    apply_feedback(d, body.artwork, body.row, body.event)
+    STORE.log_many([e])
+    cards = d.ranked(body.artwork)
+    log_cards(d, body.artwork, cards)
+    return dict(cards=cards, state=study_state(d, body.artwork))
+
+
+@app.post("/study/skip")
+def study_skip(body: StudySkipIn):
+    """The person leaves the artwork before seeing all its cards."""
+    check_art(body.artwork)
+    d = study_session(body.pid)
+    left = max(0, min(CARDS_PER_ARTWORK, len(model.rows[body.artwork])) - len(d.shown.get(body.artwork, [])))
+    STORE.log_many([dict(pid=d.pid, grp=d.grp, kind="skip", artwork=body.artwork,
+                         art_index=d.visited.index(body.artwork) + 1 if body.artwork in d.visited else None,
+                         artwork_title=CSV_TITLE.get(body.artwork, body.artwork), n=d.s.n,
+                         extra=dict(cards_left=left))])
+    return dict(ok=True)
+
+
+@app.post("/study/finish")
+def study_finish(body: StudyFinishIn):
+    d = study_session(body.pid)
+    u = body.usefulness if body.usefulness in (1, 2, 3, 4, 5) else None
+    STORE.finish(d.pid, u, (body.comment or "").strip()[:2000] or None, len(d.visited))
+    STORE.log_many([dict(pid=d.pid, grp=d.grp, kind="finish", n=d.s.n, extra=dict(usefulness=u))])
+    return dict(ok=True, pid=d.pid)
+
+
+def _check_token(request: Request, token: str):
+    if EXPORT_TOKEN:
+        if token != EXPORT_TOKEN:
+            raise HTTPException(403, "Wrong token.")
+    elif request.client is None or request.client.host not in ("127.0.0.1", "::1", "localhost", "testclient"):
+        raise HTTPException(403, "Set BAGLAM_EXPORT_TOKEN on the server to download data from another machine.")
+
+
+@app.get("/export/{table}.csv")
+def export(table: Literal["participants", "events"], request: Request, token: str = ""):
+    """Download the study data. Protected by ?token=<BAGLAM_EXPORT_TOKEN> (or local access when not set)."""
+    _check_token(request, token)
+    return PlainTextResponse(STORE.csv_text(table), media_type="text/csv",
+                             headers={"Content-Disposition": f'attachment; filename="{table}.csv"'})
+
+
+@app.get("/export/summary")
+def export_summary(request: Request, token: str = ""):
+    _check_token(request, token)
+    return STORE.summary()
+
+
+# ------------------------------------------------------------------ built frontend (one server for everything)
+# When frontend/dist exists (the Docker image builds it), the app itself is served from "/", so the whole
+# study runs from one address. API routes above take precedence.
+_DIST = Path(os.environ.get("BAGLAM_STATIC", Path(__file__).resolve().parent.parent / "frontend" / "dist"))
+if (_DIST / "index.html").exists():
+    from fastapi.staticfiles import StaticFiles
+    app.mount("/", StaticFiles(directory=_DIST, html=True), name="app")
+    print(f"Serving the app from {_DIST}", flush=True)
