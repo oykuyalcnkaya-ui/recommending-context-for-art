@@ -9,6 +9,7 @@ Run it once by hand (the backend also starts it in the background when the cache
 """
 import hashlib
 import json
+import os
 import ssl
 import sys
 import time
@@ -35,7 +36,7 @@ SSL_CTX = _ssl_context()
 HERE = Path(__file__).resolve().parent
 CACHE = HERE / "data" / "artwork_meta.json"
 API = "https://www.wikidata.org/w/api.php"
-UA = "BaglamArtDemo/1.0 (university course project; python urllib)"
+UA = os.environ.get("BAGLAM_UA", "BaglamArtDemo/1.1 (https://github.com/oykuyalcnkaya-ui/baglam_app; university course project) python-urllib")
 
 
 def commons_url(filename, width=960):
@@ -63,6 +64,9 @@ def _get(params, tries=5):
                 return json.load(r)
         except Exception as e:                      # 429 / network: back off and retry
             wait = 2 ** i * 3
+            ra = getattr(e, "headers", None) and e.headers.get("Retry-After")
+            if ra and str(ra).isdigit():
+                wait = max(wait, int(ra))
             print(f"   wikidata: {e}; retry in {wait}s", file=sys.stderr)
             time.sleep(wait)
     return None
@@ -97,14 +101,14 @@ def load_cache():
     return {}
 
 
-def fetch(qids, cache=None, save_every=5, progress=None):
+def fetch(qids, cache=None, save_every=5, progress=None, batch=10, pause=2.0):
     """Fill the cache for every qid not in it yet. Returns the cache dict."""
     cache = load_cache() if cache is None else cache
     todo = [q for q in qids if q not in cache]
     CACHE.parent.mkdir(parents=True, exist_ok=True)
-    for i in range(0, len(todo), 50):
-        batch = todo[i:i + 50]
-        d = _get(dict(action="wbgetentities", ids="|".join(batch), props="labels|claims",
+    for i in range(0, len(todo), batch):
+        ids = todo[i:i + batch]
+        d = _get(dict(action="wbgetentities", ids="|".join(ids), props="labels|claims",
                       languages="tr|en", format="json"))
         if d is None:
             print("   wikidata: giving up for now; run `python meta.py` again later.", file=sys.stderr)
@@ -113,9 +117,9 @@ def fetch(qids, cache=None, save_every=5, progress=None):
             cache[q] = parse_entity(e)
         if progress:
             progress(len(cache))
-        if (i // 50) % save_every == 0 or i + 50 >= len(todo):
+        if (i // batch) % save_every == 0 or i + batch >= len(todo):
             CACHE.write_text(json.dumps(cache, ensure_ascii=False), encoding="utf-8")
-        time.sleep(1.0)                              # be polite
+        time.sleep(pause)                            # be polite (Wikidata rate-limits shared cloud IPs)
     CACHE.write_text(json.dumps(cache, ensure_ascii=False), encoding="utf-8")
     return cache
 
