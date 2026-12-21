@@ -101,6 +101,10 @@ TEXT_FEATS = ["S_text", "S_text_norm", "S_bm25", "S_tfidf", "r_text", "r_bm25"]
 
 # ------------------------------------------------------------------ helpers
 def split(arts, seed):
+    if seed == ftc.SEED and os.path.exists(ftc.FIXED_SPLIT):      # same held-out half as final_tune_confirm.py
+        was = pd.read_csv(ftc.FIXED_SPLIT).set_index("artwork_qid")["split"]
+        tune = set(was.index[was == "tune"]) & set(arts)
+        return tune, set(arts) - tune
     rng = np.random.default_rng(seed)
     rest = [a for a in sorted(arts) if a not in ftc.SURVEY_ARTS]
     rng.shuffle(rest)

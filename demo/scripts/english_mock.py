@@ -15,8 +15,7 @@ TEMPL = {
     "HistoricalContext": "Historical context of this work: {x}.",
     "CulturalInfluence": "The painter of this work, {artist}, was influenced by {x}.",
 }
-TEMPL_2HOP = {"CulturalInfluence": "An influence two steps away from this work in the knowledge graph: {x}.",
-              "Genre": "A style linked to this work two steps away in the knowledge graph: {x}."}
+TEMPL_2HOP = {"Genre": "A style linked to this work two steps away in the knowledge graph: {x}."}
 OVERRIDE = {("Q45585", "Q80113"): "A later movement that Van Gogh is seen as a forerunner of: Expressionism."}
 
 path = sys.argv[1]

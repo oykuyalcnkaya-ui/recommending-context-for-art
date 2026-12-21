@@ -43,6 +43,7 @@ N_RANDOM = 20
 VIEWS = ["COMBINED", "ALL_ML", "ALL", "LINKED", "LINKED_POSADJ"]
 GRID = dict(prior_col=["rank", "minmax"], artemis_pow=[0.0, 0.25, 0.5, 1.0],
             hub_beta=[0.0, 0.25, 0.5, 0.75, 1.0], u=[1.0, 1.5, 2.0])
+FIXED_SPLIT = os.path.join(HERE, "split_fixed.csv")   # optional; delete it for a fresh random split
 SURVEY_ARTS = {"Q45585"}   # completed from the survey cards file in main()
 
 
@@ -138,6 +139,13 @@ def split(ev):
     rng = np.random.default_rng(SEED)
     rest = [a for a in arts if a not in SURVEY_ARTS]
     rng.shuffle(rest)
+    if os.path.exists(FIXED_SPLIT):
+        # keep every artwork in the half it was in before the influence-card fix (2026-12-21), so held-out
+        # artworks stay held out; artworks that only now have labels are split at random
+        was = pd.read_csv(FIXED_SPLIT).set_index("artwork_qid")["split"].to_dict()
+        fresh = [a for a in rest if a not in was]
+        tune = {a for a in rest if was.get(a) == "tune"} | set(fresh[: len(fresh) // 2])
+        return tune, set(arts) - tune
     tune = set(rest[: len(rest) // 2])
     test = set(arts) - tune
     return tune, test

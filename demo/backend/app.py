@@ -166,8 +166,7 @@ RELATION_TR = {   # one "why it's here" line per relation type (English versions
     "HistoricalContext": "Historical context of this work: {x}.",
     "CulturalInfluence": "The painter of this work, {artist}, was influenced by {x}.",
 }
-RELATION_TR_2HOP = {"CulturalInfluence": "An influence two steps away from this work in the knowledge graph: {x}.",
-                    "Genre": "A style linked to this work two steps away in the knowledge graph: {x}."}
+RELATION_TR_2HOP = {"Genre": "A style linked to this work two steps away in the knowledge graph: {x}."}
 RELATION_OVERRIDE = {   # Wikidata lists Expressionism as a "genre" of The Starry Night; it is a later movement
     ("Q45585", "Q80113"): "A later movement that Van Gogh is seen as a forerunner of: Expressionism.",
 }
@@ -184,8 +183,11 @@ def card_payload(s, art, part):
         label = r["context_label"]
         tmpl = RELATION_TR_2HOP.get(r["relation_type"]) if r["hop_distance"] >= 2 else None
         tmpl = tmpl or RELATION_TR.get(r["relation_type"], "{x}")
-        relation = RELATION_OVERRIDE.get((art, r["context_qid"])) or tmpl.format(
-            x=label, artist=ARTIST.get(art, "the painter"))
+        # influence cards and cards reached through the painter carry their own sentence, written from the
+        # directed graph path (influence_cards/influence_graph.py)
+        own = r.get("relation_sentence")
+        relation = (RELATION_OVERRIDE.get((art, r["context_qid"])) or (own if isinstance(own, str) and own else None)
+                    or tmpl.format(x=label, artist=ARTIST.get(art, "the painter")))
         summary = str(r.get("summary_card") or "")
         summary = summary.split(": ", 1)[1] if summary.startswith(f"{label}: ") else summary
         lang = "en"

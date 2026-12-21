@@ -8,7 +8,7 @@
    "year": "1889",
    "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Van_Gogh_-_Starry_Night_-_Google_Art_Project.jpg?width=960",
    "local": true,
-   "n_context": 19,
+   "n_context": 15,
    "cards": [
     {
      "code": "C10",
@@ -18,7 +18,7 @@
      "type": "ArtMovement",
      "layer": 2,
      "hop": 1,
-     "prior": 0.4761,
+     "prior": 0.5138,
      "hub": false,
      "relation": "This work belongs to the Post-impressionism movement.",
      "summary": "Post-Impressionism (also spelled Postimpressionism) was a predominantly French art movement which developed roughly between 1886 and 1905, from the last Impressionist exhibition to the birth of Fauvism. Post-Impressionism emerged as a reaction against Impressionists' concern for the naturalistic depiction of light and colour.",
@@ -32,9 +32,9 @@
      "type": "CulturalInfluence",
      "layer": 3,
      "hop": 2,
-     "prior": 0.1269,
+     "prior": 0.1009,
      "hub": false,
-     "relation": "An influence two steps away from this work in the knowledge graph: Anton Mauve.",
+     "relation": "Anton Mauve taught Vincent van Gogh, who made this work.",
      "summary": "Anthonij \"Anton\" Rudolf Mauve (Dutch pronunciation: [ˈɑntɔn ˈmʌuvə]; 18 September 1838 – 5 February 1888) was a Dutch realist painter who was a leading member of the Hague School. He signed his paintings 'A. Mauve' or with a monogrammed 'A.M.'.",
      "lang": "en"
     },
@@ -60,7 +60,7 @@
      "type": "Genre",
      "layer": 1,
      "hop": 2,
-     "prior": 0.0,
+     "prior": 0.0074,
      "hub": false,
      "relation": "A later movement that Van Gogh is seen as a forerunner of: Expressionism.",
      "summary": "Expressionism is a modernist movement, initially in poetry and painting, originating in Northern Europe around the beginning of the 20th century. Its typical trait is to present the world solely from a subjective perspective, distorting it radically for emotional effect in order to evoke moods or ideas.",
@@ -74,7 +74,7 @@
      "type": "Genre",
      "layer": 1,
      "hop": 1,
-     "prior": 0.4682,
+     "prior": 0.49,
      "hub": false,
      "relation": "The genre of this work: landscape painting.",
      "summary": "Landscape painting, also known as landscape art, is the depiction in painting of natural scenery such as mountains, valleys, rivers, trees, and forests, especially where the main subject is a wide view—with its elements arranged into a coherent composition. In other works, landscape backgrounds for figures can still form an important part of the work.",
@@ -97,7 +97,7 @@
      "type": "ArtMovement",
      "layer": 2,
      "hop": 1,
-     "prior": 0.4761,
+     "prior": 0.5138,
      "is_card": true
     },
     {
@@ -106,7 +106,7 @@
      "type": "Genre",
      "layer": 1,
      "hop": 1,
-     "prior": 0.4682,
+     "prior": 0.49,
      "is_card": true
     },
     {
@@ -115,7 +115,7 @@
      "type": "MaterialTechnique",
      "layer": 3,
      "hop": 1,
-     "prior": 0.2808,
+     "prior": 0.2725,
      "is_card": false
     },
     {
@@ -124,7 +124,16 @@
      "type": "MaterialTechnique",
      "layer": 3,
      "hop": 1,
-     "prior": 0.2164,
+     "prior": 0.2209,
+     "is_card": false
+    },
+    {
+     "id": "Q466887",
+     "label": "Belle Époque",
+     "type": "HistoricalContext",
+     "layer": 2,
+     "hop": 1,
+     "prior": 0.1141,
      "is_card": false
     },
     {
@@ -133,26 +142,8 @@
      "type": "CulturalInfluence",
      "layer": 3,
      "hop": 2,
-     "prior": 0.1269,
+     "prior": 0.1009,
      "is_card": true
-    },
-    {
-     "id": "Q466887",
-     "label": "Belle Époque",
-     "type": "HistoricalContext",
-     "layer": 2,
-     "hop": 1,
-     "prior": 0.1226,
-     "is_card": false
-    },
-    {
-     "id": "Q34013",
-     "label": "Georges Seurat",
-     "type": "CulturalInfluence",
-     "layer": 3,
-     "hop": 2,
-     "prior": 0.1041,
-     "is_card": false
     },
     {
      "id": "Q37693",
@@ -160,7 +151,7 @@
      "type": "CulturalInfluence",
      "layer": 3,
      "hop": 2,
-     "prior": 0.0615,
+     "prior": 0.0629,
      "is_card": false
     },
     {
@@ -169,79 +160,34 @@
      "type": "CulturalInfluence",
      "layer": 3,
      "hop": 2,
-     "prior": 0.059,
+     "prior": 0.0529,
      "is_card": false
     },
     {
-     "id": "Q1372280",
-     "label": "Willem Roelofs",
+     "id": "Q26936772",
+     "label": "Constantinus Cornelis Huysmans",
      "type": "CulturalInfluence",
      "layer": 3,
      "hop": 2,
-     "prior": 0.049,
+     "prior": 0.0503,
      "is_card": false
     },
     {
-     "id": "Q156889",
-     "label": "Suzanne Valadon",
+     "id": "Q61064",
+     "label": "Wassily Kandinsky",
      "type": "CulturalInfluence",
      "layer": 3,
      "hop": 2,
-     "prior": 0.0272,
+     "prior": 0.0299,
      "is_card": false
     },
     {
-     "id": "Q82445",
-     "label": "Henri de Toulouse-Lautrec",
+     "id": "Q5586",
+     "label": "Katsushika Hokusai",
      "type": "CulturalInfluence",
      "layer": 3,
      "hop": 2,
-     "prior": 0.0271,
-     "is_card": false
-    },
-    {
-     "id": "Q5589",
-     "label": "Henri Matisse",
-     "type": "CulturalInfluence",
-     "layer": 3,
-     "hop": 2,
-     "prior": 0.0235,
-     "is_card": false
-    },
-    {
-     "id": "Q151803",
-     "label": "Piet Mondrian",
-     "type": "CulturalInfluence",
-     "layer": 3,
-     "hop": 2,
-     "prior": 0.0189,
-     "is_card": false
-    },
-    {
-     "id": "Q5599",
-     "label": "Peter Paul Rubens",
-     "type": "CulturalInfluence",
-     "layer": 3,
-     "hop": 2,
-     "prior": 0.0018,
-     "is_card": false
-    },
-    {
-     "id": "Q5593",
-     "label": "Pablo Picasso",
-     "type": "CulturalInfluence",
-     "layer": 3,
-     "hop": 2,
-     "prior": 0.0008,
-     "is_card": false
-    },
-    {
-     "id": "Q711903",
-     "label": "Albert Gleizes",
-     "type": "CulturalInfluence",
-     "layer": 3,
-     "hop": 2,
-     "prior": 0.0004,
+     "prior": 0.0219,
      "is_card": false
     },
     {
@@ -250,8 +196,26 @@
      "type": "Genre",
      "layer": 1,
      "hop": 2,
-     "prior": 0.0,
+     "prior": 0.0074,
      "is_card": true
+    },
+    {
+     "id": "Q5599",
+     "label": "Peter Paul Rubens",
+     "type": "CulturalInfluence",
+     "layer": 3,
+     "hop": 2,
+     "prior": 0.0033,
+     "is_card": false
+    },
+    {
+     "id": "Q148458",
+     "label": "Jean-François Millet",
+     "type": "CulturalInfluence",
+     "layer": 3,
+     "hop": 2,
+     "prior": 0.0,
+     "is_card": false
     }
    ]
   },
@@ -263,7 +227,7 @@
    "year": "1480",
    "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Sandro_Botticelli_-_La_nascita_di_Venere_-_Google_Art_Project_-_edited.jpg?width=960",
    "local": true,
-   "n_context": 18,
+   "n_context": 14,
    "cards": [
     {
      "code": "C06",
@@ -273,7 +237,7 @@
      "type": "HistoricalContext",
      "layer": 2,
      "hop": 1,
-     "prior": 0.2138,
+     "prior": 0.1311,
      "hub": false,
      "relation": "Historical context of this work: Lorenzo di Pierfrancesco de' Medici.",
      "summary": "Lorenzo di Pierfrancesco de' Medici (4 August 1463 – 20 May 1503), nicknamed the Popolano, was an Italian banker and politician, the brother of Giovanni il Popolano.  He belonged to the junior (or \"Popolani\") branch of the House of Medici of Florence.",
@@ -287,7 +251,7 @@
      "type": "MaterialTechnique",
      "layer": 3,
      "hop": 1,
-     "prior": 0.0529,
+     "prior": 0.0633,
      "hub": false,
      "relation": "A material or technique used in this work: tempera.",
      "summary": "Tempera (Italian: [ˈtɛmpera]) is a permanent, fast-drying painting medium consisting of pigments mixed with a water-soluble binder medium, usually glutinous material such as egg yolk. Several types of tempera paint exist, but the type containing egg yolk is called egg tempera.",
@@ -301,7 +265,7 @@
      "type": "Artist",
      "layer": 1,
      "hop": 1,
-     "prior": 0.2559,
+     "prior": 0.1724,
      "hub": false,
      "relation": "The artist who made this work: Sandro Botticelli.",
      "summary": "Alessandro di Mariano di Vanni Filipepi (c. 1445 – May 17, 1510), better known as Sandro Botticelli ( BOT-ih-CHEL-ee; Italian: [ˈsandro bottiˈtʃɛlli]) or simply Botticelli, was an Italian painter of the Early Renaissance. Botticelli's posthumous reputation suffered until the late 19th century, when he was rediscovered by the Pre-Raphaelites who stimulated a reappraisal of his work.",
@@ -315,9 +279,9 @@
      "type": "ArtMovement",
      "layer": 2,
      "hop": 2,
-     "prior": 0.0389,
+     "prior": 0.0264,
      "hub": false,
-     "relation": "This work belongs to the Florentine School movement.",
+     "relation": "Sandro Botticelli, who made this work, belonged to the Florentine School movement.",
      "summary": "Florentine painting or the Florentine school refers to artists in, from, or influenced by the naturalistic style developed in Florence in the 14th century, largely through the efforts of Giotto di Bondone, and in the 15th century the leading school of Western painting. Some of the best known painters of the earlier Florentine School are Fra Angelico, Botticelli, Filippo Lippi, the Ghirlandaio family, Masolino, and Masaccio.",
      "lang": "en"
     },
@@ -347,21 +311,30 @@
      "is_card": true
     },
     {
-     "id": "Q5669",
-     "label": "Sandro Botticelli",
-     "type": "Artist",
-     "layer": 1,
-     "hop": 1,
-     "prior": 0.2559,
-     "is_card": true
-    },
-    {
      "id": "Q201411",
      "label": "Horae",
      "type": "MainSubject",
      "layer": 1,
      "hop": 1,
-     "prior": 0.2158,
+     "prior": 0.2811,
+     "is_card": false
+    },
+    {
+     "id": "Q5669",
+     "label": "Sandro Botticelli",
+     "type": "Artist",
+     "layer": 1,
+     "hop": 1,
+     "prior": 0.1724,
+     "is_card": true
+    },
+    {
+     "id": "Q40446",
+     "label": "nude",
+     "type": "Genre",
+     "layer": 1,
+     "hop": 1,
+     "prior": 0.1434,
      "is_card": false
     },
     {
@@ -370,7 +343,7 @@
      "type": "HistoricalContext",
      "layer": 2,
      "hop": 1,
-     "prior": 0.2138,
+     "prior": 0.1311,
      "is_card": true
     },
     {
@@ -379,16 +352,7 @@
      "type": "HistoricalContext",
      "layer": 2,
      "hop": 1,
-     "prior": 0.1655,
-     "is_card": false
-    },
-    {
-     "id": "Q40446",
-     "label": "nude",
-     "type": "Genre",
-     "layer": 1,
-     "hop": 1,
-     "prior": 0.1509,
+     "prior": 0.1272,
      "is_card": false
     },
     {
@@ -397,7 +361,7 @@
      "type": "Genre",
      "layer": 1,
      "hop": 1,
-     "prior": 0.1013,
+     "prior": 0.1181,
      "is_card": false
     },
     {
@@ -406,7 +370,7 @@
      "type": "ArtMovement",
      "layer": 2,
      "hop": 1,
-     "prior": 0.1004,
+     "prior": 0.114,
      "is_card": false
     },
     {
@@ -415,7 +379,7 @@
      "type": "MaterialTechnique",
      "layer": 3,
      "hop": 1,
-     "prior": 0.0529,
+     "prior": 0.0633,
      "is_card": true
     },
     {
@@ -424,7 +388,7 @@
      "type": "MaterialTechnique",
      "layer": 3,
      "hop": 1,
-     "prior": 0.0489,
+     "prior": 0.0506,
      "is_card": false
     },
     {
@@ -433,66 +397,30 @@
      "type": "ArtMovement",
      "layer": 2,
      "hop": 2,
-     "prior": 0.0389,
+     "prior": 0.0264,
      "is_card": true
     },
     {
-     "id": "Q5822",
-     "label": "Piero della Francesca",
+     "id": "Q205148",
+     "label": "Filippo Lippi",
      "type": "CulturalInfluence",
      "layer": 3,
      "hop": 2,
-     "prior": 0.0313,
-     "is_card": false
-    },
-    {
-     "id": "Q192488",
-     "label": "Paolo Uccello",
-     "type": "CulturalInfluence",
-     "layer": 3,
-     "hop": 2,
-     "prior": 0.0311,
-     "is_card": false
-    },
-    {
-     "id": "Q5594",
-     "label": "Antonello da Messina",
-     "type": "CulturalInfluence",
-     "layer": 3,
-     "hop": 2,
-     "prior": 0.0298,
-     "is_card": false
-    },
-    {
-     "id": "Q707046",
-     "label": "Piero del Pollaiuolo",
-     "type": "CulturalInfluence",
-     "layer": 3,
-     "hop": 2,
-     "prior": 0.0253,
-     "is_card": false
-    },
-    {
-     "id": "Q208125",
-     "label": "Lorenzo Ghiberti",
-     "type": "CulturalInfluence",
-     "layer": 3,
-     "hop": 2,
-     "prior": 0.021,
-     "is_card": false
-    },
-    {
-     "id": "Q5664",
-     "label": "Fra Angelico",
-     "type": "CulturalInfluence",
-     "layer": 3,
-     "hop": 2,
-     "prior": 0.0188,
+     "prior": 0.0117,
      "is_card": false
     },
     {
      "id": "Q296265",
      "label": "Filippino Lippi",
+     "type": "CulturalInfluence",
+     "layer": 3,
+     "hop": 2,
+     "prior": 0.0077,
+     "is_card": false
+    },
+    {
+     "id": "Q183458",
+     "label": "Andrea del Verrocchio",
      "type": "CulturalInfluence",
      "layer": 3,
      "hop": 2,
@@ -509,7 +437,7 @@
    "year": "1814",
    "image": "https://commons.wikimedia.org/wiki/Special:FilePath/El_Tres_de_Mayo%2C_by_Francisco_de_Goya%2C_from_Prado_in_Google_Earth.jpg?width=960",
    "local": true,
-   "n_context": 22,
+   "n_context": 15,
    "cards": [
     {
      "code": "C64",
@@ -519,9 +447,9 @@
      "type": "CulturalInfluence",
      "layer": 3,
      "hop": 2,
-     "prior": 0.0059,
+     "prior": 0.0069,
      "hub": false,
-     "relation": "An influence two steps away from this work in the knowledge graph: Hieronymus Bosch.",
+     "relation": "Francisco Goya, who made this work, was influenced by Hieronymus Bosch.",
      "summary": "Hieronymus Bosch (; Dutch: [ɦijeːˈroːnimʏz ˈbɔs] ; born Jheronimus van Aken [jeːˈroːnimʏs fɑn ˈaːkə(n)]; c. 1450 – 9 August 1516) was a Dutch painter from Brabant. He is one of the most notable representatives of the Early Netherlandish painting school.",
      "lang": "en"
     },
@@ -547,7 +475,7 @@
      "type": "HistoricalContext",
      "layer": 2,
      "hop": 1,
-     "prior": 0.0985,
+     "prior": 0.1039,
      "hub": false,
      "relation": "Historical context of this work: Romanticism.",
      "summary": "Romanticism (also known as the Romantic movement or Romantic era) was an artistic and intellectual movement that originated in Europe towards the end of the 18th century. The purpose of the  movement was to advocate for the importance of subjectivity, imagination, and appreciation of nature in society and culture in response to the Age of Enlightenment and the Industrial Revolution.",
@@ -561,7 +489,7 @@
      "type": "Artist",
      "layer": 1,
      "hop": 1,
-     "prior": 0.3357,
+     "prior": 0.3691,
      "hub": false,
      "relation": "The artist who made this work: Francisco Goya.",
      "summary": "Francisco José de Goya y Lucientes (; Spanish: [fɾanˈθisko xoˈse ðe ˈɣoʝa i luˈθjentes]; 30 March 1746 – 16 April 1828) was a Spanish romantic painter and printmaker. He is considered the most important Spanish artist of the late 18th and early 19th centuries.",
@@ -575,7 +503,7 @@
      "type": "HistoricalContext",
      "layer": 2,
      "hop": 1,
-     "prior": 0.3162,
+     "prior": 0.4148,
      "hub": false,
      "relation": "Historical context of this work: Peninsular War.",
      "summary": "The Peninsular War (1808–1814) was fought in the Iberian Peninsula by the Iberian nations Spain and Portugal, along with the United Kingdom, against the invading and occupying forces of the First French Empire during the Napoleonic Wars. In Spain, it is considered to overlap with the Spanish War of Independence.",
@@ -593,22 +521,31 @@
      "is_card": true
     },
     {
-     "id": "Q5432",
-     "label": "Francisco Goya",
-     "type": "Artist",
-     "layer": 1,
-     "hop": 1,
-     "prior": 0.3357,
-     "is_card": true
-    },
-    {
      "id": "Q152499",
      "label": "Peninsular War",
      "type": "HistoricalContext",
      "layer": 2,
      "hop": 1,
-     "prior": 0.3162,
+     "prior": 0.4148,
      "is_card": true
+    },
+    {
+     "id": "Q5432",
+     "label": "Francisco Goya",
+     "type": "Artist",
+     "layer": 1,
+     "hop": 1,
+     "prior": 0.3691,
+     "is_card": true
+    },
+    {
+     "id": "Q6761699",
+     "label": "Maria del Rosario Weiss",
+     "type": "CulturalInfluence",
+     "layer": 3,
+     "hop": 2,
+     "prior": 0.1668,
+     "is_card": false
     },
     {
      "id": "Q742333",
@@ -616,7 +553,34 @@
      "type": "Genre",
      "layer": 1,
      "hop": 1,
-     "prior": 0.1283,
+     "prior": 0.1589,
+     "is_card": false
+    },
+    {
+     "id": "Q3544252",
+     "label": "Agustín Esteve",
+     "type": "CulturalInfluence",
+     "layer": 3,
+     "hop": 2,
+     "prior": 0.1547,
+     "is_card": false
+    },
+    {
+     "id": "Q380052",
+     "label": "Mariano Fortuny Marsal",
+     "type": "CulturalInfluence",
+     "layer": 3,
+     "hop": 2,
+     "prior": 0.1324,
+     "is_card": false
+    },
+    {
+     "id": "Q2857218",
+     "label": "Antonio de Brugada",
+     "type": "CulturalInfluence",
+     "layer": 3,
+     "hop": 2,
+     "prior": 0.1266,
      "is_card": false
     },
     {
@@ -625,8 +589,17 @@
      "type": "HistoricalContext",
      "layer": 2,
      "hop": 1,
-     "prior": 0.0985,
+     "prior": 0.1039,
      "is_card": true
+    },
+    {
+     "id": "Q80894",
+     "label": "José Luzan",
+     "type": "CulturalInfluence",
+     "layer": 3,
+     "hop": 2,
+     "prior": 0.0903,
+     "is_card": false
     },
     {
      "id": "Q296955",
@@ -634,7 +607,7 @@
      "type": "MaterialTechnique",
      "layer": 3,
      "hop": 1,
-     "prior": 0.0651,
+     "prior": 0.0749,
      "is_card": false
     },
     {
@@ -643,106 +616,16 @@
      "type": "MaterialTechnique",
      "layer": 3,
      "hop": 1,
-     "prior": 0.06,
+     "prior": 0.0712,
      "is_card": false
     },
     {
-     "id": "Q937096",
-     "label": "John Martin",
+     "id": "Q154349",
+     "label": "Odilon Redon",
      "type": "CulturalInfluence",
      "layer": 3,
      "hop": 2,
-     "prior": 0.0354,
-     "is_card": false
-    },
-    {
-     "id": "Q328369",
-     "label": "Edwin Landseer",
-     "type": "CulturalInfluence",
-     "layer": 3,
-     "hop": 2,
-     "prior": 0.0309,
-     "is_card": false
-    },
-    {
-     "id": "Q452321",
-     "label": "Emanuel Leutze",
-     "type": "CulturalInfluence",
-     "layer": 3,
-     "hop": 2,
-     "prior": 0.0217,
-     "is_card": false
-    },
-    {
-     "id": "Q381728",
-     "label": "George Stubbs",
-     "type": "CulturalInfluence",
-     "layer": 3,
-     "hop": 2,
-     "prior": 0.0189,
-     "is_card": false
-    },
-    {
-     "id": "Q369263",
-     "label": "John Trumbull",
-     "type": "CulturalInfluence",
-     "layer": 3,
-     "hop": 2,
-     "prior": 0.0188,
-     "is_card": false
-    },
-    {
-     "id": "Q342467",
-     "label": "Théodore Chassériau",
-     "type": "CulturalInfluence",
-     "layer": 3,
-     "hop": 2,
-     "prior": 0.0168,
-     "is_card": false
-    },
-    {
-     "id": "Q159297",
-     "label": "John Constable",
-     "type": "CulturalInfluence",
-     "layer": 3,
-     "hop": 2,
-     "prior": 0.0114,
-     "is_card": false
-    },
-    {
-     "id": "Q159758",
-     "label": "J. M. W. Turner",
-     "type": "CulturalInfluence",
-     "layer": 3,
-     "hop": 2,
-     "prior": 0.0106,
-     "is_card": false
-    },
-    {
-     "id": "Q561916",
-     "label": "Henry Raeburn",
-     "type": "CulturalInfluence",
-     "layer": 3,
-     "hop": 2,
-     "prior": 0.0102,
-     "is_card": false
-    },
-    {
-     "id": "Q223725",
-     "label": "Francesco Hayez",
-     "type": "CulturalInfluence",
-     "layer": 3,
-     "hop": 2,
-     "prior": 0.0067,
-     "is_card": false
-    },
-    {
-     "id": "Q313498",
-     "label": "Benjamin West",
-     "type": "CulturalInfluence",
-     "layer": 3,
-     "hop": 2,
-     "prior": 0.0065,
+     "prior": 0.043,
      "is_card": false
     },
     {
@@ -751,32 +634,14 @@
      "type": "CulturalInfluence",
      "layer": 3,
      "hop": 2,
-     "prior": 0.0059,
+     "prior": 0.0069,
      "is_card": true
-    },
-    {
-     "id": "Q23380",
-     "label": "Jean-Auguste-Dominique Ingres",
-     "type": "CulturalInfluence",
-     "layer": 3,
-     "hop": 2,
-     "prior": 0.0033,
-     "is_card": false
     },
     {
      "id": "Q122960",
      "label": "Rococo",
      "type": "ArtMovement",
      "layer": 2,
-     "hop": 2,
-     "prior": 0.001,
-     "is_card": false
-    },
-    {
-     "id": "Q41513",
-     "label": "William Blake",
-     "type": "CulturalInfluence",
-     "layer": 3,
      "hop": 2,
      "prior": 0.0,
      "is_card": false
@@ -791,7 +656,7 @@
    "year": "1660",
    "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Johannes_Vermeer_-_Het_melkmeisje_-_Google_Art_Project.jpg?width=960",
    "local": true,
-   "n_context": 38,
+   "n_context": 13,
    "cards": [
     {
      "code": "C66",
@@ -801,9 +666,9 @@
      "type": "ArtMovement",
      "layer": 2,
      "hop": 2,
-     "prior": 0.0505,
+     "prior": 0.0,
      "hub": false,
-     "relation": "This work belongs to the Baroque painting movement.",
+     "relation": "Johannes Vermeer, who made this work, belonged to the Baroque painting movement.",
      "summary": "Baroque painting is the painting associated with the Baroque cultural movement. The movement is often identified with Absolutism, the Counter Reformation and Catholic Revival, but the existence of important Baroque art and architecture in non-absolutist and Protestant states throughout Western Europe underscores its widespread popularity.",
      "lang": "en"
     },
@@ -815,7 +680,7 @@
      "type": "MaterialTechnique",
      "layer": 3,
      "hop": 1,
-     "prior": 0.2845,
+     "prior": 0.3465,
      "hub": true,
      "relation": "A material or technique used in this work: canvas.",
      "summary": "painting surface made of extremely heavy-duty plain-woven fabric",
@@ -829,9 +694,9 @@
      "type": "CulturalInfluence",
      "layer": 3,
      "hop": 2,
-     "prior": 0.2565,
+     "prior": 0.2378,
      "hub": false,
-     "relation": "An influence two steps away from this work in the knowledge graph: Carel Fabritius.",
+     "relation": "Johannes Vermeer, who made this work, was influenced by Carel Fabritius.",
      "summary": "Carel Pieterszoon (abbr. Pietersz.) Fabritius (Dutch pronunciation: [ˈkaːrəl ˈpitərs faːˈbritsijʏs]; bapt.",
      "lang": "en"
     },
@@ -857,7 +722,7 @@
      "type": "ArtMovement",
      "layer": 2,
      "hop": 1,
-     "prior": 0.4868,
+     "prior": 0.5606,
      "hub": false,
      "relation": "This work belongs to the Dutch Golden Age painting movement.",
      "summary": "Dutch Golden Age painting is the painting of the Dutch Golden Age, a period in Dutch history roughly spanning the 17th century, during and after the later part of the Eighty Years' War (1568–1648) for Dutch independence.\nThe new Dutch Republic was the most prosperous nation in Europe and led European trade and science.",
@@ -875,22 +740,22 @@
      "is_card": true
     },
     {
-     "id": "Q1047337",
-     "label": "genre art",
-     "type": "Genre",
-     "layer": 1,
-     "hop": 1,
-     "prior": 0.5028,
-     "is_card": false
-    },
-    {
      "id": "Q2352880",
      "label": "Dutch Golden Age painting",
      "type": "ArtMovement",
      "layer": 2,
      "hop": 1,
-     "prior": 0.4868,
+     "prior": 0.5606,
      "is_card": true
+    },
+    {
+     "id": "Q1047337",
+     "label": "genre art",
+     "type": "Genre",
+     "layer": 1,
+     "hop": 1,
+     "prior": 0.4713,
+     "is_card": false
     },
     {
      "id": "Q12321255",
@@ -898,7 +763,16 @@
      "type": "MaterialTechnique",
      "layer": 3,
      "hop": 1,
-     "prior": 0.2845,
+     "prior": 0.3465,
+     "is_card": true
+    },
+    {
+     "id": "Q352954",
+     "label": "Carel Fabritius",
+     "type": "CulturalInfluence",
+     "layer": 3,
+     "hop": 2,
+     "prior": 0.2378,
      "is_card": true
     },
     {
@@ -907,25 +781,7 @@
      "type": "MaterialTechnique",
      "layer": 3,
      "hop": 1,
-     "prior": 0.2592,
-     "is_card": false
-    },
-    {
-     "id": "Q352954",
-     "label": "Carel Fabritius",
-     "type": "CulturalInfluence",
-     "layer": 3,
-     "hop": 2,
-     "prior": 0.2565,
-     "is_card": true
-    },
-    {
-     "id": "Q355213",
-     "label": "Gabriel Metsu",
-     "type": "CulturalInfluence",
-     "layer": 3,
-     "hop": 2,
-     "prior": 0.2402,
+     "prior": 0.2346,
      "is_card": false
     },
     {
@@ -934,34 +790,16 @@
      "type": "CulturalInfluence",
      "layer": 3,
      "hop": 2,
-     "prior": 0.232,
+     "prior": 0.2022,
      "is_card": false
     },
     {
-     "id": "Q380704",
-     "label": "Bartholomeus van der Helst",
+     "id": "Q355213",
+     "label": "Gabriel Metsu",
      "type": "CulturalInfluence",
      "layer": 3,
      "hop": 2,
-     "prior": 0.1808,
-     "is_card": false
-    },
-    {
-     "id": "Q541976",
-     "label": "Jan Asselijn",
-     "type": "CulturalInfluence",
-     "layer": 3,
-     "hop": 2,
-     "prior": 0.1796,
-     "is_card": false
-    },
-    {
-     "id": "Q346808",
-     "label": "Gerard ter Borch",
-     "type": "CulturalInfluence",
-     "layer": 3,
-     "hop": 2,
-     "prior": 0.1602,
+     "prior": 0.1867,
      "is_card": false
     },
     {
@@ -970,43 +808,7 @@
      "type": "CulturalInfluence",
      "layer": 3,
      "hop": 2,
-     "prior": 0.159,
-     "is_card": false
-    },
-    {
-     "id": "Q28144",
-     "label": "Willem Kalf",
-     "type": "CulturalInfluence",
-     "layer": 3,
-     "hop": 2,
-     "prior": 0.1576,
-     "is_card": false
-    },
-    {
-     "id": "Q313194",
-     "label": "Aelbert Cuyp",
-     "type": "CulturalInfluence",
-     "layer": 3,
-     "hop": 2,
-     "prior": 0.1478,
-     "is_card": false
-    },
-    {
-     "id": "Q655049",
-     "label": "Pieter Codde",
-     "type": "CulturalInfluence",
-     "layer": 3,
-     "hop": 2,
-     "prior": 0.121,
-     "is_card": false
-    },
-    {
-     "id": "Q205863",
-     "label": "Jan Steen",
-     "type": "CulturalInfluence",
-     "layer": 3,
-     "hop": 2,
-     "prior": 0.12,
+     "prior": 0.1423,
      "is_card": false
     },
     {
@@ -1015,115 +817,16 @@
      "type": "CulturalInfluence",
      "layer": 3,
      "hop": 2,
-     "prior": 0.1135,
+     "prior": 0.1,
      "is_card": false
     },
     {
-     "id": "Q314548",
-     "label": "Gerard van Honthorst",
+     "id": "Q101849",
+     "label": "Reformed Christianity",
      "type": "CulturalInfluence",
      "layer": 3,
      "hop": 2,
-     "prior": 0.1106,
-     "is_card": false
-    },
-    {
-     "id": "Q335927",
-     "label": "Gerrit Dou",
-     "type": "CulturalInfluence",
-     "layer": 3,
-     "hop": 2,
-     "prior": 0.1032,
-     "is_card": false
-    },
-    {
-     "id": "Q1375268",
-     "label": "Jan Wildens",
-     "type": "CulturalInfluence",
-     "layer": 3,
-     "hop": 2,
-     "prior": 0.0884,
-     "is_card": false
-    },
-    {
-     "id": "Q364139",
-     "label": "Adriaen Brouwer",
-     "type": "CulturalInfluence",
-     "layer": 3,
-     "hop": 2,
-     "prior": 0.0805,
-     "is_card": false
-    },
-    {
-     "id": "Q550146",
-     "label": "Gerbrand van den Eeckhout",
-     "type": "CulturalInfluence",
-     "layer": 3,
-     "hop": 2,
-     "prior": 0.0697,
-     "is_card": false
-    },
-    {
-     "id": "Q167654",
-     "label": "Frans Hals",
-     "type": "CulturalInfluence",
-     "layer": 3,
-     "hop": 2,
-     "prior": 0.0618,
-     "is_card": false
-    },
-    {
-     "id": "Q5598",
-     "label": "Rembrandt",
-     "type": "CulturalInfluence",
-     "layer": 3,
-     "hop": 2,
-     "prior": 0.0566,
-     "is_card": false
-    },
-    {
-     "id": "Q959236",
-     "label": "Frans van Mieris the Elder",
-     "type": "CulturalInfluence",
-     "layer": 3,
-     "hop": 2,
-     "prior": 0.0564,
-     "is_card": false
-    },
-    {
-     "id": "Q314889",
-     "label": "Pieter de Hooch",
-     "type": "CulturalInfluence",
-     "layer": 3,
-     "hop": 2,
-     "prior": 0.0548,
-     "is_card": false
-    },
-    {
-     "id": "Q808561",
-     "label": "Baroque painting",
-     "type": "ArtMovement",
-     "layer": 2,
-     "hop": 2,
-     "prior": 0.0505,
-     "is_card": true
-    },
-    {
-     "id": "Q771658",
-     "label": "Juan Bautista Martínez del Mazo",
-     "type": "CulturalInfluence",
-     "layer": 3,
-     "hop": 2,
-     "prior": 0.0436,
-     "is_card": false
-    },
-    {
-     "id": "Q359421",
-     "label": "Salvator Rosa",
-     "type": "CulturalInfluence",
-     "layer": 3,
-     "hop": 2,
-     "prior": 0.042,
+     "prior": 0.0859,
      "is_card": false
     },
     {
@@ -1132,80 +835,17 @@
      "type": "CulturalInfluence",
      "layer": 3,
      "hop": 2,
-     "prior": 0.0351,
+     "prior": 0.0085,
      "is_card": false
     },
     {
-     "id": "Q270658",
-     "label": "Jacob Jordaens",
-     "type": "CulturalInfluence",
-     "layer": 3,
-     "hop": 2,
-     "prior": 0.0311,
-     "is_card": false
-    },
-    {
-     "id": "Q297",
-     "label": "Diego Velázquez",
-     "type": "CulturalInfluence",
-     "layer": 3,
-     "hop": 2,
-     "prior": 0.0306,
-     "is_card": false
-    },
-    {
-     "id": "Q335022",
-     "label": "David Teniers the Younger",
-     "type": "CulturalInfluence",
-     "layer": 3,
-     "hop": 2,
-     "prior": 0.0244,
-     "is_card": false
-    },
-    {
-     "id": "Q297838",
-     "label": "Jusepe de Ribera",
-     "type": "CulturalInfluence",
-     "layer": 3,
-     "hop": 2,
-     "prior": 0.0224,
-     "is_card": false
-    },
-    {
-     "id": "Q334262",
-     "label": "Guercino",
-     "type": "CulturalInfluence",
-     "layer": 3,
-     "hop": 2,
-     "prior": 0.0213,
-     "is_card": false
-    },
-    {
-     "id": "Q186202",
-     "label": "Giovanni Battista Tiepolo",
-     "type": "CulturalInfluence",
-     "layer": 3,
-     "hop": 2,
-     "prior": 0.0197,
-     "is_card": false
-    },
-    {
-     "id": "Q209615",
-     "label": "Francisco de Zurbarán",
-     "type": "CulturalInfluence",
-     "layer": 3,
-     "hop": 2,
-     "prior": 0.0132,
-     "is_card": false
-    },
-    {
-     "id": "Q7824",
-     "label": "Annibale Carracci",
-     "type": "CulturalInfluence",
-     "layer": 3,
+     "id": "Q808561",
+     "label": "Baroque painting",
+     "type": "ArtMovement",
+     "layer": 2,
      "hop": 2,
      "prior": 0.0,
-     "is_card": false
+     "is_card": true
     }
    ]
   },
@@ -1217,7 +857,7 @@
    "year": "1874",
    "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Edgar_Degas_The_Dance_Class.jpg?width=960",
    "local": true,
-   "n_context": 19,
+   "n_context": 14,
    "cards": [
     {
      "code": "C75",
@@ -1227,7 +867,7 @@
      "type": "MaterialTechnique",
      "layer": 3,
      "hop": 1,
-     "prior": 0.1634,
+     "prior": 0.1475,
      "hub": true,
      "relation": "A material or technique used in this work: oil paint.",
      "summary": "Oil paint is a type of slow-drying paint that consists of particles of pigment suspended in a drying oil, commonly linseed oil. Oil paint also has practical advantages over other paints, mainly because it is waterproof.",
@@ -1241,7 +881,7 @@
      "type": "Artist",
      "layer": 1,
      "hop": 1,
-     "prior": 0.7206,
+     "prior": 0.7519,
      "hub": false,
      "relation": "The artist who made this work: Edgar Degas.",
      "summary": "Edgar Degas (UK: , US: ; born Hilaire-Germain-Edgar De Gas, French: [ilɛːʁ ʒɛʁmɛ̃ ɛdɡaʁ də ɡa]; 19 July 1834 – 27 September 1917) was a French Impressionist artist famous for his pastel drawings and oil paintings.\nDegas also produced wax sculptures, prints, and drawings.",
@@ -1255,7 +895,7 @@
      "type": "HistoricalContext",
      "layer": 2,
      "hop": 1,
-     "prior": 0.1229,
+     "prior": 0.089,
      "hub": false,
      "relation": "Historical context of this work: Belle Époque.",
      "summary": "The Belle Époque (French pronunciation: [bɛlepɔk]) (French for 'Beautiful Era') was a period of French and European history that began after the end of the Franco-Prussian War in 1871 and continued until the outbreak of World War I in 1914. Occurring during the era of the Third French Republic, it was a period characterized by optimism, enlightenment, regional peace, economic prosperity, nationalism, colonial expansion, and technological, scientific and cultural innovations.",
@@ -1283,7 +923,7 @@
      "type": "ArtMovement",
      "layer": 2,
      "hop": 1,
-     "prior": 0.226,
+     "prior": 0.2163,
      "hub": false,
      "relation": "This work belongs to the Impressionism movement.",
      "summary": "Impressionism was a 19th-century art movement characterised by visible brush strokes, open composition, emphasis on accurate depiction of light in its changing qualities (often accentuating the effects of the passage of time), ordinary subject matter, unusual visual angles, and inclusion of movement as a crucial element of human perception and experience. Impressionism originated with a group of Paris-based artists whose independent exhibitions brought them to prominence during the 1870s and 1880s.",
@@ -1301,22 +941,22 @@
      "is_card": true
     },
     {
-     "id": "Q9726",
-     "label": "Gioachino Rossini",
-     "type": "MainSubject",
-     "layer": 1,
-     "hop": 1,
-     "prior": 0.773,
-     "is_card": false
-    },
-    {
      "id": "Q46373",
      "label": "Edgar Degas",
      "type": "Artist",
      "layer": 1,
      "hop": 1,
-     "prior": 0.7206,
+     "prior": 0.7519,
      "is_card": true
+    },
+    {
+     "id": "Q9726",
+     "label": "Gioachino Rossini",
+     "type": "MainSubject",
+     "layer": 1,
+     "hop": 1,
+     "prior": 0.5015,
+     "is_card": false
     },
     {
      "id": "Q40415",
@@ -1324,8 +964,17 @@
      "type": "ArtMovement",
      "layer": 2,
      "hop": 1,
-     "prior": 0.226,
+     "prior": 0.2163,
      "is_card": true
+    },
+    {
+     "id": "Q2615568",
+     "label": "Louis Lamothe",
+     "type": "CulturalInfluence",
+     "layer": 3,
+     "hop": 2,
+     "prior": 0.1744,
+     "is_card": false
     },
     {
      "id": "Q296955",
@@ -1333,7 +982,7 @@
      "type": "MaterialTechnique",
      "layer": 3,
      "hop": 1,
-     "prior": 0.1634,
+     "prior": 0.1475,
      "is_card": true
     },
     {
@@ -1342,7 +991,7 @@
      "type": "MaterialTechnique",
      "layer": 3,
      "hop": 1,
-     "prior": 0.1609,
+     "prior": 0.1472,
      "is_card": false
     },
     {
@@ -1351,16 +1000,43 @@
      "type": "HistoricalContext",
      "layer": 2,
      "hop": 1,
-     "prior": 0.1229,
+     "prior": 0.089,
      "is_card": true
     },
     {
-     "id": "Q173223",
-     "label": "Mary Cassatt",
+     "id": "Q7127637",
+     "label": "Ernest Rouart",
      "type": "CulturalInfluence",
      "layer": 3,
      "hop": 2,
-     "prior": 0.0943,
+     "prior": 0.0514,
+     "is_card": false
+    },
+    {
+     "id": "Q472235",
+     "label": "Hippolyte Flandrin",
+     "type": "CulturalInfluence",
+     "layer": 3,
+     "hop": 2,
+     "prior": 0.0339,
+     "is_card": false
+    },
+    {
+     "id": "Q365304",
+     "label": "Bernard Buffet",
+     "type": "CulturalInfluence",
+     "layer": 3,
+     "hop": 2,
+     "prior": 0.0233,
+     "is_card": false
+    },
+    {
+     "id": "Q544646",
+     "label": "Léon Cogniet",
+     "type": "CulturalInfluence",
+     "layer": 3,
+     "hop": 2,
+     "prior": 0.0067,
      "is_card": false
     },
     {
@@ -1369,93 +1045,12 @@
      "type": "CulturalInfluence",
      "layer": 3,
      "hop": 2,
-     "prior": 0.0485,
+     "prior": 0.0049,
      "is_card": false
     },
     {
-     "id": "Q207298",
-     "label": "Frédéric Bazille",
-     "type": "CulturalInfluence",
-     "layer": 3,
-     "hop": 2,
-     "prior": 0.0454,
-     "is_card": false
-    },
-    {
-     "id": "Q105320",
-     "label": "Berthe Morisot",
-     "type": "CulturalInfluence",
-     "layer": 3,
-     "hop": 2,
-     "prior": 0.0381,
-     "is_card": false
-    },
-    {
-     "id": "Q39931",
-     "label": "Pierre-Auguste Renoir",
-     "type": "CulturalInfluence",
-     "layer": 3,
-     "hop": 2,
-     "prior": 0.0355,
-     "is_card": false
-    },
-    {
-     "id": "Q175130",
-     "label": "Alfred Sisley",
-     "type": "CulturalInfluence",
-     "layer": 3,
-     "hop": 2,
-     "prior": 0.0322,
-     "is_card": false
-    },
-    {
-     "id": "Q5589",
-     "label": "Henri Matisse",
-     "type": "CulturalInfluence",
-     "layer": 3,
-     "hop": 2,
-     "prior": 0.0273,
-     "is_card": false
-    },
-    {
-     "id": "Q310715",
-     "label": "Henri Fantin-Latour",
-     "type": "CulturalInfluence",
-     "layer": 3,
-     "hop": 2,
-     "prior": 0.0264,
-     "is_card": false
-    },
-    {
-     "id": "Q40599",
-     "label": "Édouard Manet",
-     "type": "CulturalInfluence",
-     "layer": 3,
-     "hop": 2,
-     "prior": 0.0257,
-     "is_card": false
-    },
-    {
-     "id": "Q212754",
-     "label": "John William Waterhouse",
-     "type": "CulturalInfluence",
-     "layer": 3,
-     "hop": 2,
-     "prior": 0.0199,
-     "is_card": false
-    },
-    {
-     "id": "Q296",
-     "label": "Claude Monet",
-     "type": "CulturalInfluence",
-     "layer": 3,
-     "hop": 2,
-     "prior": 0.0195,
-     "is_card": false
-    },
-    {
-     "id": "Q187310",
-     "label": "Carl Larsson",
+     "id": "Q37693",
+     "label": "Paul Gauguin",
      "type": "CulturalInfluence",
      "layer": 3,
      "hop": 2,
@@ -1472,7 +1067,7 @@
    "year": "1533",
    "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Hans_Holbein_the_Younger_-_The_Ambassadors_-_Google_Art_Project.jpg?width=960",
    "local": true,
-   "n_context": 26,
+   "n_context": 12,
    "cards": [
     {
      "code": "C45",
@@ -1482,9 +1077,9 @@
      "type": "CulturalInfluence",
      "layer": 3,
      "hop": 2,
-     "prior": 0.1514,
+     "prior": 0.1313,
      "hub": false,
-     "relation": "An influence two steps away from this work in the knowledge graph: Hans Holbein the Elder.",
+     "relation": "Hans Holbein the Younger, who made this work, was influenced by Hans Holbein the Elder.",
      "summary": "Hans Holbein the Elder (c. 1460/65 – 1524) was a German painter of the early German Renaissance. He was the father of painters Ambrosius and Hans the Younger.",
      "lang": "en"
     },
@@ -1510,7 +1105,7 @@
      "type": "MaterialTechnique",
      "layer": 3,
      "hop": 1,
-     "prior": 0.0477,
+     "prior": 0.0415,
      "hub": false,
      "relation": "A material or technique used in this work: oak panel.",
      "summary": "painting support made of a thin oak wood plank",
@@ -1524,7 +1119,7 @@
      "type": "ArtMovement",
      "layer": 2,
      "hop": 1,
-     "prior": 0.0935,
+     "prior": 0.0652,
      "hub": false,
      "relation": "This work belongs to the Mannerism movement.",
      "summary": "Mannerism is a style in European art that emerged in the later years of the Italian High Renaissance around 1520, spreading by about 1530 and lasting until about the end of the 16th century in Italy, when the Baroque style largely replaced it. Northern Mannerism continued into the early 17th century.",
@@ -1538,7 +1133,7 @@
      "type": "Artist",
      "layer": 1,
      "hop": 1,
-     "prior": 0.3669,
+     "prior": 0.3456,
      "hub": false,
      "relation": "The artist who made this work: Hans Holbein the Younger.",
      "summary": "Hans Holbein the Younger (UK:  HOL-byne, US:  HOHL-byne, HAWL-; German: Hans Holbein der Jüngere; c. 1497 – between 7 October and 29 November 1543) was a German painter and printmaker active in Switzerland and England. He worked in a Northern Renaissance style, and is considered one of the greatest portraitists of the 16th century.",
@@ -1561,7 +1156,7 @@
      "type": "MainSubject",
      "layer": 1,
      "hop": 1,
-     "prior": 0.8174,
+     "prior": 0.7521,
      "is_card": false
     },
     {
@@ -1570,7 +1165,7 @@
      "type": "Artist",
      "layer": 1,
      "hop": 1,
-     "prior": 0.3669,
+     "prior": 0.3456,
      "is_card": true
     },
     {
@@ -1579,7 +1174,7 @@
      "type": "CulturalInfluence",
      "layer": 3,
      "hop": 2,
-     "prior": 0.1514,
+     "prior": 0.1313,
      "is_card": true
     },
     {
@@ -1588,7 +1183,7 @@
      "type": "Genre",
      "layer": 1,
      "hop": 1,
-     "prior": 0.1484,
+     "prior": 0.1137,
      "is_card": false
     },
     {
@@ -1597,35 +1192,8 @@
      "type": "ArtMovement",
      "layer": 2,
      "hop": 1,
-     "prior": 0.0935,
+     "prior": 0.0652,
      "is_card": true
-    },
-    {
-     "id": "Q12562",
-     "label": "Protestant Reformation",
-     "type": "HistoricalContext",
-     "layer": 2,
-     "hop": 1,
-     "prior": 0.0787,
-     "is_card": false
-    },
-    {
-     "id": "Q610877",
-     "label": "Northern Renaissance",
-     "type": "ArtMovement",
-     "layer": 2,
-     "hop": 2,
-     "prior": 0.0691,
-     "is_card": false
-    },
-    {
-     "id": "Q2455000",
-     "label": "German Renaissance",
-     "type": "ArtMovement",
-     "layer": 2,
-     "hop": 2,
-     "prior": 0.0634,
-     "is_card": false
     },
     {
      "id": "Q296955",
@@ -1633,7 +1201,16 @@
      "type": "MaterialTechnique",
      "layer": 3,
      "hop": 1,
-     "prior": 0.0608,
+     "prior": 0.0493,
+     "is_card": false
+    },
+    {
+     "id": "Q12562",
+     "label": "Protestant Reformation",
+     "type": "HistoricalContext",
+     "layer": 2,
+     "hop": 1,
+     "prior": 0.0455,
      "is_card": false
     },
     {
@@ -1642,138 +1219,30 @@
      "type": "MaterialTechnique",
      "layer": 3,
      "hop": 1,
-     "prior": 0.0477,
+     "prior": 0.0415,
      "is_card": true
     },
     {
-     "id": "Q3059605",
-     "label": "Eugenio Caxés",
-     "type": "CulturalInfluence",
-     "layer": 3,
+     "id": "Q2455000",
+     "label": "German Renaissance",
+     "type": "ArtMovement",
+     "layer": 2,
      "hop": 2,
-     "prior": 0.0274,
+     "prior": 0.0355,
      "is_card": false
     },
     {
-     "id": "Q9348",
-     "label": "Parmigianino",
-     "type": "CulturalInfluence",
-     "layer": 3,
+     "id": "Q610877",
+     "label": "Northern Renaissance",
+     "type": "ArtMovement",
+     "layer": 2,
      "hop": 2,
-     "prior": 0.027,
-     "is_card": false
-    },
-    {
-     "id": "Q7751",
-     "label": "Giuseppe Arcimboldo",
-     "type": "CulturalInfluence",
-     "layer": 3,
-     "hop": 2,
-     "prior": 0.0269,
-     "is_card": false
-    },
-    {
-     "id": "Q236038",
-     "label": "Sofonisba Anguissola",
-     "type": "CulturalInfluence",
-     "layer": 3,
-     "hop": 2,
-     "prior": 0.0249,
-     "is_card": false
-    },
-    {
-     "id": "Q207929",
-     "label": "Pontormo",
-     "type": "CulturalInfluence",
-     "layer": 3,
-     "hop": 2,
-     "prior": 0.0223,
+     "prior": 0.0266,
      "is_card": false
     },
     {
      "id": "Q381248",
      "label": "James Tissot",
-     "type": "CulturalInfluence",
-     "layer": 3,
-     "hop": 2,
-     "prior": 0.0182,
-     "is_card": false
-    },
-    {
-     "id": "Q285423",
-     "label": "Sebastiano del Piombo",
-     "type": "CulturalInfluence",
-     "layer": 3,
-     "hop": 2,
-     "prior": 0.0139,
-     "is_card": false
-    },
-    {
-     "id": "Q215305",
-     "label": "Giulio Romano",
-     "type": "CulturalInfluence",
-     "layer": 3,
-     "hop": 2,
-     "prior": 0.0133,
-     "is_card": false
-    },
-    {
-     "id": "Q367360",
-     "label": "Orazio Gentileschi",
-     "type": "CulturalInfluence",
-     "layer": 3,
-     "hop": 2,
-     "prior": 0.0121,
-     "is_card": false
-    },
-    {
-     "id": "Q9440",
-     "label": "Paolo Veronese",
-     "type": "CulturalInfluence",
-     "layer": 3,
-     "hop": 2,
-     "prior": 0.0118,
-     "is_card": false
-    },
-    {
-     "id": "Q9319",
-     "label": "Jacopo Tintoretto",
-     "type": "CulturalInfluence",
-     "layer": 3,
-     "hop": 2,
-     "prior": 0.0116,
-     "is_card": false
-    },
-    {
-     "id": "Q7803",
-     "label": "Bronzino",
-     "type": "CulturalInfluence",
-     "layer": 3,
-     "hop": 2,
-     "prior": 0.0105,
-     "is_card": false
-    },
-    {
-     "id": "Q301",
-     "label": "El Greco",
-     "type": "CulturalInfluence",
-     "layer": 3,
-     "hop": 2,
-     "prior": 0.0079,
-     "is_card": false
-    },
-    {
-     "id": "Q310973",
-     "label": "Lorenzo Lotto",
-     "type": "CulturalInfluence",
-     "layer": 3,
-     "hop": 2,
-     "prior": 0.0069,
-     "is_card": false
-    },
-    {
-     "id": "Q1357759",
-     "label": "Lambert Sustris",
      "type": "CulturalInfluence",
      "layer": 3,
      "hop": 2,
@@ -1790,7 +1259,7 @@
    "year": "1871",
    "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Max_Schmitt_in_a_Single_Scull.jpg?width=960",
    "local": true,
-   "n_context": 17,
+   "n_context": 13,
    "cards": [
     {
      "code": "C71",
@@ -1800,7 +1269,7 @@
      "type": "HistoricalContext",
      "layer": 2,
      "hop": 1,
-     "prior": 0.1137,
+     "prior": 0.067,
      "hub": false,
      "relation": "Historical context of this work: Gilded Age.",
      "summary": "In United States history, the Gilded Age is the period from about the late 1870s to the late 1890s, which occurred between the Reconstruction era and the Progressive Era. It was named by 1920s historians after Mark Twain's 1873 novel The Gilded Age: A Tale of Today.",
@@ -1828,7 +1297,7 @@
      "type": "MaterialTechnique",
      "layer": 3,
      "hop": 1,
-     "prior": 0.2749,
+     "prior": 0.3074,
      "hub": true,
      "relation": "A material or technique used in this work: canvas.",
      "summary": "painting surface made of extremely heavy-duty plain-woven fabric",
@@ -1842,7 +1311,7 @@
      "type": "Genre",
      "layer": 1,
      "hop": 1,
-     "prior": 0.4726,
+     "prior": 0.495,
      "hub": false,
      "relation": "The genre of this work: landscape painting.",
      "summary": "Landscape painting, also known as landscape art, is the depiction in painting of natural scenery such as mountains, valleys, rivers, trees, and forests, especially where the main subject is a wide view—with its elements arranged into a coherent composition. In other works, landscape backgrounds for figures can still form an important part of the work.",
@@ -1856,7 +1325,7 @@
      "type": "ArtMovement",
      "layer": 2,
      "hop": 1,
-     "prior": 0.27,
+     "prior": 0.2234,
      "hub": false,
      "relation": "This work belongs to the French Realism movement.",
      "summary": "Realism was an artistic movement that emerged in France in the 1840s. Realists rejected Romanticism, which had dominated French literature and art since the early 19th century.",
@@ -1879,8 +1348,17 @@
      "type": "Genre",
      "layer": 1,
      "hop": 1,
-     "prior": 0.4726,
+     "prior": 0.495,
      "is_card": true
+    },
+    {
+     "id": "Q4742316",
+     "label": "Amelia Van Buren",
+     "type": "CulturalInfluence",
+     "layer": 3,
+     "hop": 2,
+     "prior": 0.3706,
+     "is_card": false
     },
     {
      "id": "Q134307",
@@ -1888,7 +1366,7 @@
      "type": "Genre",
      "layer": 1,
      "hop": 1,
-     "prior": 0.314,
+     "prior": 0.3412,
      "is_card": false
     },
     {
@@ -1897,8 +1375,17 @@
      "type": "MaterialTechnique",
      "layer": 3,
      "hop": 1,
-     "prior": 0.2749,
+     "prior": 0.3074,
      "is_card": true
+    },
+    {
+     "id": "Q2757568",
+     "label": "Thomas Pollock Anshutz",
+     "type": "CulturalInfluence",
+     "layer": 3,
+     "hop": 2,
+     "prior": 0.2761,
+     "is_card": false
     },
     {
      "id": "Q2642826",
@@ -1906,7 +1393,7 @@
      "type": "ArtMovement",
      "layer": 2,
      "hop": 1,
-     "prior": 0.27,
+     "prior": 0.2234,
      "is_card": true
     },
     {
@@ -1915,25 +1402,16 @@
      "type": "MaterialTechnique",
      "layer": 3,
      "hop": 1,
-     "prior": 0.1947,
+     "prior": 0.2009,
      "is_card": false
     },
     {
-     "id": "Q316325",
-     "label": "Andrew Wyeth",
+     "id": "Q12723473",
+     "label": "Carol Storck",
      "type": "CulturalInfluence",
      "layer": 3,
      "hop": 2,
-     "prior": 0.1697,
-     "is_card": false
-    },
-    {
-     "id": "Q241732",
-     "label": "Rosa Bonheur",
-     "type": "CulturalInfluence",
-     "layer": 3,
-     "hop": 2,
-     "prior": 0.1199,
+     "prior": 0.0828,
      "is_card": false
     },
     {
@@ -1942,77 +1420,32 @@
      "type": "HistoricalContext",
      "layer": 2,
      "hop": 1,
-     "prior": 0.1137,
+     "prior": 0.067,
      "is_card": true
     },
     {
-     "id": "Q773855",
-     "label": "Alfred Stevens",
+     "id": "Q170259",
+     "label": "Léon Bonnat",
      "type": "CulturalInfluence",
      "layer": 3,
      "hop": 2,
-     "prior": 0.0387,
+     "prior": 0.0206,
      "is_card": false
     },
     {
-     "id": "Q207298",
-     "label": "Frédéric Bazille",
+     "id": "Q5165033",
+     "label": "Contemporary Realism",
      "type": "CulturalInfluence",
      "layer": 3,
      "hop": 2,
-     "prior": 0.0356,
+     "prior": 0.0201,
      "is_card": false
     },
     {
-     "id": "Q148475",
-     "label": "Jean-Baptiste Camille Corot",
+     "id": "Q212499",
+     "label": "Jean-Léon Gérôme",
      "type": "CulturalInfluence",
      "layer": 3,
-     "hop": 2,
-     "prior": 0.033,
-     "is_card": false
-    },
-    {
-     "id": "Q171344",
-     "label": "William Hogarth",
-     "type": "CulturalInfluence",
-     "layer": 3,
-     "hop": 2,
-     "prior": 0.0321,
-     "is_card": false
-    },
-    {
-     "id": "Q310715",
-     "label": "Henri Fantin-Latour",
-     "type": "CulturalInfluence",
-     "layer": 3,
-     "hop": 2,
-     "prior": 0.0276,
-     "is_card": false
-    },
-    {
-     "id": "Q148458",
-     "label": "Jean-François Millet",
-     "type": "CulturalInfluence",
-     "layer": 3,
-     "hop": 2,
-     "prior": 0.0262,
-     "is_card": false
-    },
-    {
-     "id": "Q34618",
-     "label": "Gustave Courbet",
-     "type": "CulturalInfluence",
-     "layer": 3,
-     "hop": 2,
-     "prior": 0.0095,
-     "is_card": false
-    },
-    {
-     "id": "Q10857409",
-     "label": "realism",
-     "type": "ArtMovement",
-     "layer": 2,
      "hop": 2,
      "prior": 0.0,
      "is_card": false
@@ -2037,7 +1470,7 @@
      "type": "ArtMovement",
      "layer": 2,
      "hop": 1,
-     "prior": 0.0926,
+     "prior": 0.1028,
      "hub": false,
      "relation": "This work belongs to the Pre-romanticism movement.",
      "summary": "literary movement developed in Europe in the last third of the century XVIII",
@@ -2065,7 +1498,7 @@
      "type": "HistoricalContext",
      "layer": 2,
      "hop": 1,
-     "prior": 0.06,
+     "prior": 0.0771,
      "hub": false,
      "relation": "Historical context of this work: Industrial Revolution.",
      "summary": "The Industrial Revolution, sometimes called the First Industrial Revolution in contrast to the subsequent Second Industrial Revolution, was a transitional period of the global economy toward more widespread, efficient and stable manufacturing processes, succeeding the Second Agricultural Revolution. Beginning in Great Britain around 1760, the Industrial Revolution had spread to continental Europe and the United States by about 1840.",
@@ -2079,7 +1512,7 @@
      "type": "Artist",
      "layer": 1,
      "hop": 1,
-     "prior": 0.341,
+     "prior": 0.3268,
      "hub": false,
      "relation": "The artist who made this work: John Singleton Copley.",
      "summary": "John Singleton Copley   (July 3, 1738 – September 9, 1815) was an American-born British painter active in both the Thirteen Colonies and England. He is believed to have been born in Boston, Province of Massachusetts Bay, to Richard and Mary Singleton Copley, both Anglo-Irish.",
@@ -2093,7 +1526,7 @@
      "type": "Genre",
      "layer": 1,
      "hop": 1,
-     "prior": 0.0989,
+     "prior": 0.1274,
      "hub": false,
      "relation": "The genre of this work: history painting.",
      "summary": "History painting is a genre in painting defined by its subject matter rather than any artistic style or specific period. History paintings depict a moment in a narrative story, most often (but not exclusively) Greek and Roman mythology and Bible stories, opposed to a specific and static subject, as in portrait, still life, and landscape painting.",
@@ -2116,7 +1549,7 @@
      "type": "Artist",
      "layer": 1,
      "hop": 1,
-     "prior": 0.341,
+     "prior": 0.3268,
      "is_card": true
     },
     {
@@ -2125,7 +1558,7 @@
      "type": "Genre",
      "layer": 1,
      "hop": 1,
-     "prior": 0.0989,
+     "prior": 0.1274,
      "is_card": true
     },
     {
@@ -2134,7 +1567,7 @@
      "type": "ArtMovement",
      "layer": 2,
      "hop": 1,
-     "prior": 0.0926,
+     "prior": 0.1028,
      "is_card": true
     },
     {
@@ -2143,7 +1576,7 @@
      "type": "HistoricalContext",
      "layer": 2,
      "hop": 1,
-     "prior": 0.06,
+     "prior": 0.0771,
      "is_card": true
     },
     {
@@ -2152,7 +1585,7 @@
      "type": "MaterialTechnique",
      "layer": 3,
      "hop": 1,
-     "prior": 0.0257,
+     "prior": 0.0458,
      "is_card": false
     },
     {
@@ -2161,7 +1594,7 @@
      "type": "MaterialTechnique",
      "layer": 3,
      "hop": 1,
-     "prior": 0.0255,
+     "prior": 0.034,
      "is_card": false
     },
     {
@@ -2183,7 +1616,7 @@
    "year": "1897",
    "image": "https://commons.wikimedia.org/wiki/Special:FilePath/La_Boh%C3%A9mienne_endormie.jpg?width=960",
    "local": true,
-   "n_context": 8,
+   "n_context": 13,
    "cards": [
     {
      "code": "C77",
@@ -2193,7 +1626,7 @@
      "type": "MaterialTechnique",
      "layer": 3,
      "hop": 1,
-     "prior": 0.1578,
+     "prior": 0.2274,
      "hub": true,
      "relation": "A material or technique used in this work: oil paint.",
      "summary": "Oil paint is a type of slow-drying paint that consists of particles of pigment suspended in a drying oil, commonly linseed oil. Oil paint also has practical advantages over other paints, mainly because it is waterproof.",
@@ -2221,7 +1654,7 @@
      "type": "HistoricalContext",
      "layer": 2,
      "hop": 1,
-     "prior": 0.1348,
+     "prior": 0.176,
      "hub": false,
      "relation": "Historical context of this work: Belle Époque.",
      "summary": "The Belle Époque (French pronunciation: [bɛlepɔk]) (French for 'Beautiful Era') was a period of French and European history that began after the end of the Franco-Prussian War in 1871 and continued until the outbreak of World War I in 1914. Occurring during the era of the Third French Republic, it was a period characterized by optimism, enlightenment, regional peace, economic prosperity, nationalism, colonial expansion, and technological, scientific and cultural innovations.",
@@ -2235,7 +1668,7 @@
      "type": "Genre",
      "layer": 1,
      "hop": 1,
-     "prior": 0.2599,
+     "prior": 0.4572,
      "hub": false,
      "relation": "The genre of this work: landscape painting.",
      "summary": "Landscape painting, also known as landscape art, is the depiction in painting of natural scenery such as mountains, valleys, rivers, trees, and forests, especially where the main subject is a wide view—with its elements arranged into a coherent composition. In other works, landscape backgrounds for figures can still form an important part of the work.",
@@ -2249,7 +1682,7 @@
      "type": "ArtMovement",
      "layer": 2,
      "hop": 1,
-     "prior": 0.6169,
+     "prior": 0.7341,
      "hub": false,
      "relation": "This work belongs to the naïve art movement.",
      "summary": "Naïve art is usually defined as visual art that is created by a person who lacks, or chooses not to use, the formal education and training that a professional artist undergoes (in anatomy, art history, technique, perspective, and ways of seeing).  When this aesthetic is emulated by a trained artist, the result is sometimes called primitivism, pseudo-naïve art, or faux naïve art.",
@@ -2272,7 +1705,7 @@
      "type": "ArtMovement",
      "layer": 2,
      "hop": 1,
-     "prior": 0.6169,
+     "prior": 0.7341,
      "is_card": true
     },
     {
@@ -2281,17 +1714,8 @@
      "type": "Genre",
      "layer": 1,
      "hop": 1,
-     "prior": 0.2599,
+     "prior": 0.4572,
      "is_card": true
-    },
-    {
-     "id": "Q12321255",
-     "label": "canvas",
-     "type": "MaterialTechnique",
-     "layer": 3,
-     "hop": 1,
-     "prior": 0.24,
-     "is_card": false
     },
     {
      "id": "Q1047337",
@@ -2299,7 +1723,16 @@
      "type": "Genre",
      "layer": 1,
      "hop": 1,
-     "prior": 0.2329,
+     "prior": 0.3329,
+     "is_card": false
+    },
+    {
+     "id": "Q12321255",
+     "label": "canvas",
+     "type": "MaterialTechnique",
+     "layer": 3,
+     "hop": 1,
+     "prior": 0.298,
      "is_card": false
     },
     {
@@ -2308,7 +1741,7 @@
      "type": "MaterialTechnique",
      "layer": 3,
      "hop": 1,
-     "prior": 0.1578,
+     "prior": 0.2274,
      "is_card": true
     },
     {
@@ -2317,8 +1750,53 @@
      "type": "HistoricalContext",
      "layer": 2,
      "hop": 1,
-     "prior": 0.1348,
+     "prior": 0.176,
      "is_card": true
+    },
+    {
+     "id": "Q848365",
+     "label": "primitivism",
+     "type": "ArtMovement",
+     "layer": 2,
+     "hop": 2,
+     "prior": 0.1489,
+     "is_card": false
+    },
+    {
+     "id": "Q166713",
+     "label": "Post-impressionism",
+     "type": "ArtMovement",
+     "layer": 2,
+     "hop": 2,
+     "prior": 0.1444,
+     "is_card": false
+    },
+    {
+     "id": "Q365304",
+     "label": "Bernard Buffet",
+     "type": "CulturalInfluence",
+     "layer": 3,
+     "hop": 2,
+     "prior": 0.0631,
+     "is_card": false
+    },
+    {
+     "id": "Q170259",
+     "label": "Léon Bonnat",
+     "type": "CulturalInfluence",
+     "layer": 3,
+     "hop": 2,
+     "prior": 0.0566,
+     "is_card": false
+    },
+    {
+     "id": "Q212499",
+     "label": "Jean-Léon Gérôme",
+     "type": "CulturalInfluence",
+     "layer": 3,
+     "hop": 2,
+     "prior": 0.0498,
+     "is_card": false
     },
     {
      "id": "Q5593",

@@ -45,7 +45,7 @@ Render deploys from a GitHub repository, so the code has to be there first.
    Click **Apply** (or **Deploy Blueprint**).
 4. The first build takes about 5–10 minutes. Open the **baglam** service and watch **Logs**. It is ready when you see:
    ```
-   ArtContext API (final v2 (click-learned type prior)): 1112 artworks, 14378 cards loaded ...
+   ArtContext API (final v2 (click-learned type prior)): 1112 artworks, 13686 cards loaded ...
    Study data: Postgres (DATABASE_URL)
    Serving the app from /app/demo/frontend/dist
    ```

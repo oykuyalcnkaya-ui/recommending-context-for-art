@@ -8,7 +8,7 @@ import json, pathlib
 import pandas as pd
 
 ROOT = pathlib.Path("/mnt/project-files")
-CSV_1200 = ROOT / "uploads/hearth/f0c68a82-66ac-43ab-8948-8953133717b6"   # phase1_phase2_clean_1200artworks.csv
+CSV_1200 = ROOT / "demo/backend/data/phase1_phase2_clean_1200artworks.csv"
 OUT = ROOT / "demo/frontend/src/data/mock.json"
 GRAPH_NODES = 999          # all KG neighbours, so every card the live model picks is on the graph
 
