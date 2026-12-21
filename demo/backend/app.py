@@ -59,8 +59,25 @@ ART_INDEX = {q: i for i, q in enumerate(ART_QIDS)}
 # Curated: the 9 survey artworks with Turkish card texts and bundled images
 CURATED_APP = json.loads(CURATED_JSON.read_text(encoding="utf-8"))
 CURATED = {a["qid"]: a for a in CURATED_APP["artworks"]}
-TR_CARD = {(a["qid"], c["context_qid"]): c for a in CURATED.values() for c in a["cards"]}
-TR_LABEL = {c["context_qid"]: c["label"] for c in TR_CARD.values()}
+# The app is in English (user request 2026-12-21): card texts come from the CSV (English Wikipedia leads).
+# The Turkish survey texts in CURATED are no longer shown; TR_LABEL stays empty so labels are English.
+TR_CARD = {}
+TR_LABEL = {}
+
+# English Wikipedia article titles (Wikidata sitelinks, cached in data/enwiki.json) for "Read on Wikipedia"
+_ENWIKI_JSON = Path(__file__).resolve().parent / "data" / "enwiki.json"
+ENWIKI = json.loads(_ENWIKI_JSON.read_text(encoding="utf-8")) if _ENWIKI_JSON.exists() else {}
+
+
+def wiki_url(qid):
+    """English Wikipedia article of a Wikidata item; without a cached title, Wikidata's redirect page."""
+    import urllib.parse as _u
+    t = ENWIKI.get(qid)
+    if t:
+        return "https://en.wikipedia.org/wiki/" + _u.quote(t.replace(" ", "_"))
+    if qid in ENWIKI:                       # known to have no English article
+        return "https://www.wikidata.org/wiki/" + qid
+    return "https://www.wikidata.org/wiki/Special:GoToLinkedPage/enwiki/" + qid
 
 first = df.sort_values("hop_distance").groupby("artwork_qid")
 CSV_TITLE = first["artwork_label"].first().to_dict()
@@ -90,7 +107,7 @@ def artwork_summary(q):
     image = c["image"] if c else (meta.commons_url(m["image_file"]) if m.get("image_file") else None)
     fallback = meta.filepath_url(m["image_file"]) if (not c and m.get("image_file")) else None
     return dict(
-        qid=q, title=(c or {}).get("title") or m.get("title_tr") or m.get("title_en") or CSV_TITLE.get(q, q),
+        qid=q, title=m.get("title_en") or CSV_TITLE.get(q, q), wiki=wiki_url(q),
         title_en=m.get("title_en") or CSV_TITLE.get(q, q), artist=(c or {}).get("artist") or ARTIST.get(q, ""),
         year=(c or {}).get("year") or m.get("year") or "", image=image, image_fallback=fallback, local=bool(c), curated=bool(c),
         movement=model.art_mov.get(q, "unknown"), n_context=int(N_CONTEXT.get(q, 0)),
@@ -109,17 +126,30 @@ _deg = B.sum(axis=0)
 IDF = np.where(_deg > 0, np.log((len(ART_QIDS) + 1) / (_deg + 1)), 0.0)
 SIM = (B * IDF) @ (B * IDF).T
 np.fill_diagonal(SIM, 0.0)
+# the same without Artist nodes (for the next-artwork choice) and per-artwork arrays used there
+_noart = _keep & (df["relation_type"] != "Artist").to_numpy()
+B_NOART = np.zeros_like(B)
+B_NOART[_a[_noart], model.node_id[_noart]] = 1.0
+SIM_NOART = (B_NOART * IDF) @ (B_NOART * IDF).T
+np.fill_diagonal(SIM_NOART, 0.0)
+ART_ARTIST = np.array([ARTIST.get(q, "") or f"?{q}" for q in ART_QIDS])
+ART_MOV = np.array([model.art_mov.get(q, "unknown") for q in ART_QIDS])
+HAS_IMAGE = np.array([bool((META.get(q) or {}).get("image_file")) or q in CURATED for q in ART_QIDS])
 
 
 def neighbours(q, k):
+    """Most related artworks by shared contexts, NOT counting the artist (the artist node dominated the
+    similarity, so the graph and the map only showed the same painter's other works)."""
     i = ART_INDEX[q]
-    order = np.argsort(-SIM[i])[:k]
-    return [(ART_QIDS[j], float(SIM[i, j])) for j in order if SIM[i, j] > 0]
+    order = np.argsort(-SIM_NOART[i])[:k]
+    return [(ART_QIDS[j], float(SIM_NOART[i, j])) for j in order if SIM_NOART[i, j] > 0]
 
 
 def shared_label(q1, q2):
     """The most specific context two artworks share (for 'why this next artwork')."""
-    both = B[ART_INDEX[q1]] * B[ART_INDEX[q2]] * IDF
+    both = B_NOART[ART_INDEX[q1]] * B_NOART[ART_INDEX[q2]] * IDF     # prefer a non-artist context
+    if both.max() <= 0:
+        both = B[ART_INDEX[q1]] * B[ART_INDEX[q2]] * IDF
     if both.max() <= 0:
         return None
     qid = model.nodes[int(np.argmax(both))]
@@ -127,16 +157,20 @@ def shared_label(q1, q2):
 
 
 # ------------------------------------------------------------------ cards
-RELATION_TR = {   # same templates as the survey cards
-    "Artist": "Bu eseri yapan sanatçı: {x}.",
-    "Genre": "Bu eserin türü: {x}.",
-    "ArtMovement": "Bu eser, {x} akımı içinde yer alır.",
-    "MainSubject": "Bu eserin konusuyla ilgili: {x}.",
-    "MaterialTechnique": "Bu eserde kullanılan malzeme / teknik: {x}.",
-    "HistoricalContext": "Bu eserin tarihsel bağlamı: {x}.",
-    "CulturalInfluence": "Bu eserin ressamı {artist}, {x} adlı sanatçıdan etkilenmiştir.",
+RELATION_TR = {   # one "why it's here" line per relation type (English versions of the survey templates)
+    "Artist": "The artist who made this work: {x}.",
+    "Genre": "The genre of this work: {x}.",
+    "ArtMovement": "This work belongs to the {x} movement.",
+    "MainSubject": "Part of what this work shows or is about: {x}.",
+    "MaterialTechnique": "A material or technique used in this work: {x}.",
+    "HistoricalContext": "Historical context of this work: {x}.",
+    "CulturalInfluence": "The painter of this work, {artist}, was influenced by {x}.",
 }
-RELATION_TR_2HOP = {"CulturalInfluence": "Bilgi grafında bu eserden iki adımda ulaşılan bir etki bağlantısı: {x}."}
+RELATION_TR_2HOP = {"CulturalInfluence": "An influence two steps away from this work in the knowledge graph: {x}.",
+                    "Genre": "A style linked to this work two steps away in the knowledge graph: {x}."}
+RELATION_OVERRIDE = {   # Wikidata lists Expressionism as a "genre" of The Starry Night; it is a later movement
+    ("Q45585", "Q80113"): "A later movement that Van Gogh is seen as a forerunner of: Expressionism.",
+}
 
 
 def card_payload(s, art, part):
@@ -150,13 +184,15 @@ def card_payload(s, art, part):
         label = r["context_label"]
         tmpl = RELATION_TR_2HOP.get(r["relation_type"]) if r["hop_distance"] >= 2 else None
         tmpl = tmpl or RELATION_TR.get(r["relation_type"], "{x}")
-        relation = tmpl.format(x=label, artist=ARTIST.get(art, "bu eserin ressamı"))
+        relation = RELATION_OVERRIDE.get((art, r["context_qid"])) or tmpl.format(
+            x=label, artist=ARTIST.get(art, "the painter"))
         summary = str(r.get("summary_card") or "")
         summary = summary.split(": ", 1)[1] if summary.startswith(f"{label}: ") else summary
         lang = "en"
     return dict(
         code=str(row), row=row, context_qid=r["context_qid"], label=label, type=r["relation_type"],
         layer=int(r["layer"]), hop=int(r["hop_distance"]), relation=relation, summary=summary, lang=lang,
+        wiki=wiki_url(r["context_qid"]),
         because=s.explain(row),
         why=dict(score=float(part["score"]), prior=float(part["prior"]), depth=float(part["depth"]),
                  base=float(part["base"]), taste=float(part["taste"]), motif=float(part["motif"]),
@@ -197,16 +233,32 @@ class DemoSession:
         return cards
 
     def suggest_next(self, art):
-        """Next artwork: related to this one (shared contexts) and to the learned motifs, not visited yet,
-        a small bonus for another movement so the tour does not stay in one place."""
-        sim = SIM[ART_INDEX[art]]
+        """Next artwork: related to this one through shared contexts (not counting the artist, which made the
+        tour stay with one painter) and, once the user has given feedback, to the learned motifs.
+        Never the same artist as now, a penalty for artists already seen, a bonus for another movement,
+        and only artworks with an image when there are any. Same rule for both study groups; only the motif
+        term differs, because only the feedback-ON group learns motifs."""
+        sim = SIM_NOART[ART_INDEX[art]]
         score = sim / (sim.max() or 1)
         v = self.s.motif_vector()
         if v is not None:
-            aff = (B * np.clip(v, 0, None)).sum(axis=1) / np.maximum(B.sum(axis=1), 1)
+            aff = (B_NOART * np.clip(v, 0, None)).sum(axis=1) / np.maximum(B_NOART.sum(axis=1), 1)
             score = score + aff / (aff.max() or 1)
         mov = model.art_mov.get(art)
-        score = score + 0.15 * np.array([model.art_mov.get(q) != mov for q in ART_QIDS])
+        score = score + 0.4 * (ART_MOV != mov)
+        seen_artists = {ARTIST.get(q) for q in self.visited} - {None, ""}
+        score = score - 2.0 * np.isin(ART_ARTIST, list(seen_artists))
+        from collections import Counter
+        movs = Counter(model.art_mov.get(q, "unknown") for q in self.visited)
+        movs.pop("unknown", None)
+        for m_, k_ in movs.items():                    # spread the tour over movements
+            score = score - 0.3 * k_ * (ART_MOV == m_)
+        score = score - 5.0 * (ART_ARTIST == ARTIST.get(art, "?"))
+        earlier = [ART_INDEX[q] for q in self.visited if q != art]
+        if earlier:                                    # MMR over artworks: move away from earlier stops
+            red = SIM_NOART[earlier].max(axis=0)
+            score = score - 0.6 * red / (red.max() or 1)
+        score = score - 5.0 * ~HAS_IMAGE
         for q in set(self.visited) | {art}:
             score[ART_INDEX[q]] = -np.inf
         q = ART_QIDS[int(np.argmax(score))]
@@ -267,13 +319,13 @@ def check_art(art):
         raise HTTPException(404, f"Unknown artwork {art}")
 
 
-print(f"Bağlam API ({MODEL_VERSION}): {len(ART_QIDS)} artworks, {len(df)} cards loaded from {CARDS_CSV.name}. "
+print(f"ArtContext API ({MODEL_VERSION}): {len(ART_QIDS)} artworks, {len(df)} cards loaded from {CARDS_CSV.name}. "
       f"Metadata cached for {len(META)}/{len(ART_QIDS)}"
       + (" (downloading the rest in the background)." if META_STATUS["running"] else "."), flush=True)
 print("Check: http://127.0.0.1:8000/health  |  app: cd demo/frontend && npm run dev  ->  http://localhost:5173", flush=True)
 
 # ------------------------------------------------------------------ API
-app = FastAPI(title="Bağlam demo API")
+app = FastAPI(title="ArtContext demo API")
 app.add_middleware(CORSMiddleware, allow_origins=["*"], allow_methods=["*"], allow_headers=["*"])
 
 
@@ -531,6 +583,27 @@ def study_skip(body: StudySkipIn):
                          art_index=d.visited.index(body.artwork) + 1 if body.artwork in d.visited else None,
                          artwork_title=CSV_TITLE.get(body.artwork, body.artwork), n=d.s.n,
                          extra=dict(cards_left=left))])
+    return dict(ok=True)
+
+
+class StudyWikiIn(BaseModel):
+    pid: str
+    artwork: str
+    row: Optional[int] = None           # None = the artwork's own Wikipedia link
+
+
+@app.post("/study/wiki")
+def study_wiki(body: StudyWikiIn):
+    """The person opened a "Read on Wikipedia" link (an extra interest signal, same for both groups)."""
+    check_art(body.artwork)
+    d = study_session(body.pid)
+    if body.row is not None and body.row in set(model.rows[body.artwork].tolist()):
+        e = card_event(d, d.pid, d.grp, body.artwork, body.row, "wiki")
+    else:
+        e = dict(pid=d.pid, grp=d.grp, kind="wiki", artwork=body.artwork, n=d.s.n,
+                 art_index=d.visited.index(body.artwork) + 1 if body.artwork in d.visited else None,
+                 artwork_title=CSV_TITLE.get(body.artwork, body.artwork))
+    STORE.log_many([e])
     return dict(ok=True)
 
 

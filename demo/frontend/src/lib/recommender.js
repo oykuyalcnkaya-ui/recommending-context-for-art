@@ -48,12 +48,12 @@ export function recommend(art, user) {
 
 // Feedback options shown on each card.
 export const FEEDBACK = {
-  just_right:  { tr: 'Tam bana göre', key: 'ArrowRight' },
-  deep_dive:   { tr: 'Daha derine',   key: 'ArrowUp' },
-  too_basic:   { tr: 'Çok basit',     key: '1' },
-  need_basics: { tr: 'Önce temeller', key: '2' },
-  pass:        { tr: 'Geç',           key: 'ArrowLeft' },
-  skip_artwork:{ tr: 'Eser geçildi',  key: 'n' },
+  just_right:  { tr: 'Just right',    key: 'ArrowRight' },
+  deep_dive:   { tr: 'Go deeper',     key: 'ArrowUp' },
+  too_basic:   { tr: 'Too basic',     key: '1' },
+  need_basics: { tr: 'Basics first',  key: '2' },
+  pass:        { tr: 'Pass',          key: 'ArrowLeft' },
+  skip_artwork:{ tr: 'Artwork skipped', key: 'n' },
 }
 
 // ---------------------------------------------------------------------------------------------

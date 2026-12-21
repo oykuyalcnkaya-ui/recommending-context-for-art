@@ -1,18 +1,18 @@
 // One colour per context type, grouped by the depth layer each type usually sits in.
 export const TYPES = {
-  Artist:            { tr: 'Sanatçı',          color: '#e8b04b' },
-  Genre:             { tr: 'Tür',              color: '#8cc084' },
-  MainSubject:       { tr: 'Konu',             color: '#e9866a' },
-  ArtMovement:       { tr: 'Akım',             color: '#6fa3e0' },
-  HistoricalContext: { tr: 'Tarihsel bağlam',  color: '#b996e6' },
-  MaterialTechnique: { tr: 'Malzeme / teknik', color: '#4fbdb0' },
-  CulturalInfluence: { tr: 'Etki',             color: '#e57aa8' },
+  Artist:            { tr: 'Artist',           color: '#e8b04b' },
+  Genre:             { tr: 'Genre',            color: '#8cc084' },
+  MainSubject:       { tr: 'Subject',          color: '#e9866a' },
+  ArtMovement:       { tr: 'Movement',         color: '#6fa3e0' },
+  HistoricalContext: { tr: 'Historical context', color: '#b996e6' },
+  MaterialTechnique: { tr: 'Material / technique', color: '#4fbdb0' },
+  CulturalInfluence: { tr: 'Influence',        color: '#e57aa8' },
 }
 
 export const LAYERS = {
-  1: { tr: 'Temel',    hint: 'Kim yaptı, neyi gösteriyor' },
-  2: { tr: 'Bağlam',   hint: 'Akım ve dönem' },
-  3: { tr: 'Derin',    hint: 'Teknik, malzeme, etkiler' },
+  1: { tr: 'Basics',   hint: 'Who made it, what it shows' },
+  2: { tr: 'Context',  hint: 'Movement and period' },
+  3: { tr: 'Deep',     hint: 'Technique, materials, influences' },
 }
 
 export const typeColor = (t) => TYPES[t]?.color ?? '#9aa5ae'

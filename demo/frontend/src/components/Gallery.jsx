@@ -31,26 +31,26 @@ export default function Gallery({ artworks, progress = {}, visited = [], current
     <div className="scrollbar-thin min-h-0 flex-1 overflow-y-auto px-6 py-8 sm:px-10">
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div>
-          <h2 className="font-display text-[clamp(30px,4vw,48px)] leading-[1.05] font-semibold">Galeri</h2>
-          <p className="mt-2 max-w-xl text-mute">{artworks.length} eser. Bir eser seç; kartları senin seviyene göre sıralanır, öğrendiklerin sonraki eserlere taşınır.</p>
+          <h2 className="font-display text-[clamp(30px,4vw,48px)] leading-[1.05] font-semibold">Gallery</h2>
+          <p className="mt-2 max-w-xl text-mute">{artworks.length} artworks. Pick one: its cards are ranked for your level, and what the app learns carries over to the next artworks.</p>
         </div>
         <input
-          id="gallery-search" type="search" value={q} placeholder="Eser, sanatçı ya da akım ara"
+          id="gallery-search" type="search" value={q} placeholder="Search artworks, artists or movements"
           onChange={(e) => { setQ(e.target.value); setShown(PAGE) }}
           className="w-full max-w-sm rounded-full border border-line bg-wall-2 px-5 py-3 text-[16px] placeholder:text-mute focus:border-mute focus:outline-none"
         />
       </div>
 
       <div className="mt-6 flex flex-wrap items-center gap-2 text-sm">
-        {[['all', 'Tümü'], ['visited', 'Gezdiklerim'], ['curated', 'Anket eserleri']].map(([k, t]) => (
+        {[['all', 'All'], ['visited', 'Visited'], ['curated', 'Survey artworks']].map(([k, t]) => (
           <button key={k} onClick={() => { setOnly(k); setShown(PAGE) }} className={`rounded-full px-4 py-1.5 ${only === k ? 'bg-ivory text-wall' : 'bg-wall-2 text-mute hover:text-ivory'}`}>{t}</button>
         ))}
         <select id="gallery-movement" value={mov} onChange={(e) => { setMov(e.target.value); setShown(PAGE) }}
           className="rounded-full border border-line bg-wall-2 px-4 py-1.5 text-[16px] text-ivory sm:text-sm">
-          <option value="">Tüm akımlar</option>
+          <option value="">All movements</option>
           {movements.map(([m, n]) => <option key={m} value={m}>{m} ({n})</option>)}
         </select>
-        <span className="ml-auto text-mute">{list.length} sonuç</span>
+        <span className="ml-auto text-mute">{list.length} results</span>
       </div>
 
       <div className="mt-6 grid grid-cols-[repeat(auto-fill,minmax(220px,1fr))] gap-5">
@@ -81,10 +81,10 @@ export default function Gallery({ artworks, progress = {}, visited = [], current
       </div>
       {shown < list.length && (
         <div className="mt-8 text-center">
-          <button onClick={() => setShown(shown + PAGE)} className="rounded-full border border-line px-6 py-3 hover:border-mute">Daha fazla göster ({list.length - shown})</button>
+          <button onClick={() => setShown(shown + PAGE)} className="rounded-full border border-line px-6 py-3 hover:border-mute">Show more ({list.length - shown})</button>
         </div>
       )}
-      <p className="mt-10 text-xs text-mute">Görseller: Wikimedia Commons. Veri: Wikidata ve Wikipedia.</p>
+      <p className="mt-10 text-xs text-mute">Images: Wikimedia Commons. Data: Wikidata and Wikipedia.</p>
     </div>
   )
 }

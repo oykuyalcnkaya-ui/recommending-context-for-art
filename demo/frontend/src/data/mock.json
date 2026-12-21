@@ -2,7 +2,7 @@
  "artworks": [
   {
    "qid": "Q45585",
-   "title": "Yıldızlı Gece",
+   "title": "The Starry Night",
    "title_en": "The Starry Night",
    "artist": "Vincent van Gogh",
    "year": "1889",
@@ -13,15 +13,16 @@
     {
      "code": "C10",
      "context_qid": "Q166713",
-     "label": "Post-empresyonizm",
+     "label": "Post-impressionism",
      "label_en": "Post-impressionism",
      "type": "ArtMovement",
      "layer": 2,
      "hop": 1,
      "prior": 0.4761,
      "hub": false,
-     "relation": "Bu eser, Post-empresyonizm akımı içinde yer alır.",
-     "summary": "Post-empresyonizm, kabaca 1886 ile 1905 arasında, son İzlenimci sergiden Fovizmin doğuşuna kadar gelişen, ağırlıklı olarak Fransız bir sanat akımıdır. Post-empresyonizm, İzlenimcilerin ışık ve rengi doğal biçimde tasvir etme kaygısına bir tepki olarak ortaya çıkmıştır."
+     "relation": "This work belongs to the Post-impressionism movement.",
+     "summary": "Post-Impressionism (also spelled Postimpressionism) was a predominantly French art movement which developed roughly between 1886 and 1905, from the last Impressionist exhibition to the birth of Fauvism. Post-Impressionism emerged as a reaction against Impressionists' concern for the naturalistic depiction of light and colour.",
+     "lang": "en"
     },
     {
      "code": "C61",
@@ -33,8 +34,9 @@
      "hop": 2,
      "prior": 0.1269,
      "hub": false,
-     "relation": "Bu eserin ressamı Vincent van Gogh, Wikidata'ya göre Anton Mauve adlı sanatçıdan etkilenmiştir.",
-     "summary": "Anthonij \"Anton\" Rudolf Mauve, Lahey Okulu'nun önde gelen üyelerinden olan Hollandalı realist bir ressamdır. Resimlerini 'A. Mauve' ya da 'A.M.' monogramıyla imzalardı."
+     "relation": "An influence two steps away from this work in the knowledge graph: Anton Mauve.",
+     "summary": "Anthonij \"Anton\" Rudolf Mauve (Dutch pronunciation: [ˈɑntɔn ˈmʌuvə]; 18 September 1838 – 5 February 1888) was a Dutch realist painter who was a leading member of the Hague School. He signed his paintings 'A. Mauve' or with a monogrammed 'A.M.'.",
+     "lang": "en"
     },
     {
      "code": "C30",
@@ -46,34 +48,37 @@
      "hop": 1,
      "prior": 1.0,
      "hub": false,
-     "relation": "Bu eseri yapan sanatçı: Vincent van Gogh.",
-     "summary": "Vincent Willem van Gogh, Batı sanat tarihinin en ünlü ve en etkili isimlerinden biri olan Hollandalı post-empresyonist bir ressamdır. On yıldan biraz fazla bir sürede, çoğu hayatının son iki yılında olmak üzere, yaklaşık 860'ı yağlı boya resim olan 2.100 kadar eser üretmiştir."
+     "relation": "The artist who made this work: Vincent van Gogh.",
+     "summary": "Vincent Willem van Gogh (Dutch: [ˈvɪnsɛnt ˈʋɪləɱ vɑŋ ˈɣɔx] ; 30 March 1853 – 29 July 1890) was a Dutch Post-Impressionist painter who is among the most famous and influential figures in the history of Western art. In just over a decade he created about 2,100 artworks, including around 860 oil paintings, most of them in the last two years of his life.",
+     "lang": "en"
     },
     {
      "code": "C62",
      "context_qid": "Q80113",
-     "label": "Dışavurumculuk (Ekspresyonizm)",
+     "label": "Expressionism",
      "label_en": "Expressionism",
      "type": "Genre",
      "layer": 1,
      "hop": 2,
      "prior": 0.0,
      "hub": false,
-     "relation": "Bu eser, kendisinden yaklaşık 15 yıl sonra ortaya çıkan Dışavurumculuk akımıyla ilişkilendirilir: Van Gogh'un duyguyu öne çıkaran renk ve fırça kullanımı, bu akımın öncüleri arasında sayılır.",
-     "summary": "Dışavurumculuk, 20. yüzyılın başlarında Kuzey Avrupa'da önce şiir ve resimde ortaya çıkan modernist bir akımdır. Temel özelliği, dünyayı yalnızca öznel bir bakış açısından sunmak ve duygu ya da fikir uyandırmak için onu duygusal etki uğruna köklü biçimde çarpıtmaktır."
+     "relation": "A later movement that Van Gogh is seen as a forerunner of: Expressionism.",
+     "summary": "Expressionism is a modernist movement, initially in poetry and painting, originating in Northern Europe around the beginning of the 20th century. Its typical trait is to present the world solely from a subjective perspective, distorting it radically for emotional effect in order to evoke moods or ideas.",
+     "lang": "en"
     },
     {
      "code": "C20",
      "context_qid": "Q191163",
-     "label": "Manzara resmi",
+     "label": "landscape painting",
      "label_en": "landscape painting",
      "type": "Genre",
      "layer": 1,
      "hop": 1,
      "prior": 0.4682,
      "hub": false,
-     "relation": "Bu eserin türü: Manzara resmi.",
-     "summary": "Manzara resmi ya da manzara sanatı, dağlar, vadiler, nehirler, ağaçlar ve ormanlar gibi doğal manzaraların resimde tasviridir; özellikle ana konunun, öğeleri tutarlı bir kompozisyon içinde düzenlenmiş geniş bir görünüm olduğu durumlarda kullanılır. Başka eserlerde de figürlerin arkasındaki manzara arka planları eserin önemli bir parçası olabilir."
+     "relation": "The genre of this work: landscape painting.",
+     "summary": "Landscape painting, also known as landscape art, is the depiction in painting of natural scenery such as mountains, valleys, rivers, trees, and forests, especially where the main subject is a wide view—with its elements arranged into a coherent composition. In other works, landscape backgrounds for figures can still form an important part of the work.",
+     "lang": "en"
     }
    ],
    "graph": [
@@ -252,7 +257,7 @@
   },
   {
    "qid": "Q151047",
-   "title": "Venüs'ün Doğuşu",
+   "title": "The Birth of Venus",
    "title_en": "The Birth of Venus",
    "artist": "Sandro Botticelli",
    "year": "1480",
@@ -270,21 +275,23 @@
      "hop": 1,
      "prior": 0.2138,
      "hub": false,
-     "relation": "Bu eserin tarihsel bağlamı: Lorenzo di Pierfrancesco de' Medici.",
-     "summary": "\"Popolano\" lakaplı Lorenzo di Pierfrancesco de' Medici, Giovanni il Popolano'nun kardeşi olan İtalyan bir bankacı ve politikacıdır. Floransa'daki Medici ailesinin küçük koluna mensuptur."
+     "relation": "Historical context of this work: Lorenzo di Pierfrancesco de' Medici.",
+     "summary": "Lorenzo di Pierfrancesco de' Medici (4 August 1463 – 20 May 1503), nicknamed the Popolano, was an Italian banker and politician, the brother of Giovanni il Popolano.  He belonged to the junior (or \"Popolani\") branch of the House of Medici of Florence.",
+     "lang": "en"
     },
     {
      "code": "C24",
      "context_qid": "Q175166",
-     "label": "Tempera",
+     "label": "tempera",
      "label_en": "tempera",
      "type": "MaterialTechnique",
      "layer": 3,
      "hop": 1,
      "prior": 0.0529,
      "hub": false,
-     "relation": "Bu eserde kullanılan malzeme / teknik: Tempera.",
-     "summary": "Tempera, pigmentlerin suda çözünen, genellikle yumurta sarısı gibi yapışkan bir bağlayıcıyla karıştırılmasıyla elde edilen, kalıcı ve hızlı kuruyan bir boya ortamıdır. Birkaç tür tempera boya vardır; yumurta sarısı içeren türe yumurta temperası denir."
+     "relation": "A material or technique used in this work: tempera.",
+     "summary": "Tempera (Italian: [ˈtɛmpera]) is a permanent, fast-drying painting medium consisting of pigments mixed with a water-soluble binder medium, usually glutinous material such as egg yolk. Several types of tempera paint exist, but the type containing egg yolk is called egg tempera.",
+     "lang": "en"
     },
     {
      "code": "C21",
@@ -296,21 +303,23 @@
      "hop": 1,
      "prior": 0.2559,
      "hub": false,
-     "relation": "Bu eseri yapan sanatçı: Sandro Botticelli.",
-     "summary": "Asıl adı Alessandro di Mariano di Vanni Filipepi olan ve Sandro Botticelli ya da kısaca Botticelli olarak bilinen sanatçı, Erken Rönesans dönemi İtalyan ressamıdır. Botticelli'nin ölümünden sonraki ünü 19. yüzyılın sonlarına kadar sönük kalmış; o dönemde onu yeniden keşfeden Prerafaelitler eserlerinin yeniden değerlendirilmesini sağlamıştır."
+     "relation": "The artist who made this work: Sandro Botticelli.",
+     "summary": "Alessandro di Mariano di Vanni Filipepi (c. 1445 – May 17, 1510), better known as Sandro Botticelli ( BOT-ih-CHEL-ee; Italian: [ˈsandro bottiˈtʃɛlli]) or simply Botticelli, was an Italian painter of the Early Renaissance. Botticelli's posthumous reputation suffered until the late 19th century, when he was rediscovered by the Pre-Raphaelites who stimulated a reappraisal of his work.",
+     "lang": "en"
     },
     {
      "code": "C63",
      "context_qid": "Q3357314",
-     "label": "Floransa Okulu",
+     "label": "Florentine School",
      "label_en": "Florentine School",
      "type": "ArtMovement",
      "layer": 2,
      "hop": 2,
      "prior": 0.0389,
      "hub": false,
-     "relation": "Bu eser, Floransa Okulu akımı içinde yer alır.",
-     "summary": "Floransa resmi ya da Floransa okulu, 14. yüzyılda büyük ölçüde Giotto di Bondone'nin çabalarıyla Floransa'da gelişen ve 15. yüzyılda Batı resminin önde gelen okulu olan natüralist üsluptaki, bu üsluptan gelen ya da ondan etkilenen sanatçıları ifade eder. Erken Floransa Okulu'nun en bilinen ressamları arasında Fra Angelico, Botticelli, Filippo Lippi, Ghirlandaio ailesi, Masolino ve Masaccio vardır."
+     "relation": "This work belongs to the Florentine School movement.",
+     "summary": "Florentine painting or the Florentine school refers to artists in, from, or influenced by the naturalistic style developed in Florence in the 14th century, largely through the efforts of Giotto di Bondone, and in the 15th century the leading school of Western painting. Some of the best known painters of the earlier Florentine School are Fra Angelico, Botticelli, Filippo Lippi, the Ghirlandaio family, Masolino, and Masaccio.",
+     "lang": "en"
     },
     {
      "code": "C40",
@@ -322,8 +331,9 @@
      "hop": 1,
      "prior": 1.0,
      "hub": false,
-     "relation": "Bu eserin konusuyla ilgili: Venus Anadyomene.",
-     "summary": "Venus Anadyomene, tanrıça Venüs'ün simgeleşmiş tasvirlerinden biridir. Bugün kayıp olan ama Plinius'un Doğa Tarihi'nde anlatılan, Apelles'in çok beğenilen bir resmiyle ünlenmiştir; anlatıya göre büyük ressam Apelles, model olarak Büyük İskender'in metresi Kampaspe'yi kullanmıştır."
+     "relation": "Part of what this work shows or is about: Venus Anadyomene.",
+     "summary": "Venus Anadyomene (Greek: Ἀναδυομένη, romanized: Anadyoménê, lit. 'rising from the sea', Ancient Greek pronunciation: [a.na.dy.o'me.nεː]) is one of the iconic representations of the goddess Venus (Aphrodite), made famous in a much-admired painting by Apelles, now lost, but described in Pliny's Natural History, with the anecdote that the great Apelles employed Campaspe, a mistress of Alexander the Great, for his model. According to Athenaeus, the idea of Aphrodite rising from the sea was inspired by the courtesan Phryne, who, during the time of the festivals of the Eleusinia and Poseidonia, often swam nude in the sea.",
+     "lang": "en"
     }
    ],
    "graph": [
@@ -493,7 +503,7 @@
   },
   {
    "qid": "Q1091086",
-   "title": "3 Mayıs 1808",
+   "title": "The Third of May 1808",
    "title_en": "The Third of May 1808",
    "artist": "Francisco Goya",
    "year": "1814",
@@ -511,34 +521,37 @@
      "hop": 2,
      "prior": 0.0059,
      "hub": false,
-     "relation": "Bu eserin ressamı Francisco Goya, Wikidata'ya göre Hieronymus Bosch adlı sanatçıdan etkilenmiştir.",
-     "summary": "Hieronymus Bosch, Brabant bölgesinden Hollandalı bir ressamdır ve Erken Hollanda resim okulunun en önemli temsilcilerinden biridir. Genellikle meşe ahşap üzerine yağlı boya olan eserleri, ağırlıklı olarak dinî kavram ve anlatıların fantastik tasvirlerini içerir."
+     "relation": "An influence two steps away from this work in the knowledge graph: Hieronymus Bosch.",
+     "summary": "Hieronymus Bosch (; Dutch: [ɦijeːˈroːnimʏz ˈbɔs] ; born Jheronimus van Aken [jeːˈroːnimʏs fɑn ˈaːkə(n)]; c. 1450 – 9 August 1516) was a Dutch painter from Brabant. He is one of the most notable representatives of the Early Netherlandish painting school.",
+     "lang": "en"
     },
     {
      "code": "C16",
      "context_qid": "Q181146",
-     "label": "2 Mayıs Ayaklanması (Dos de Mayo)",
+     "label": "Dos de Mayo Uprising",
      "label_en": "Dos de Mayo Uprising",
      "type": "MainSubject",
      "layer": 1,
      "hop": 1,
      "prior": 1.0,
      "hub": false,
-     "relation": "Bu eserin konusuyla ilgili: 2 Mayıs Ayaklanması (Dos de Mayo).",
-     "summary": "Dos de Mayo ya da 2 Mayıs Ayaklanması, 2–3 Mayıs 1808'de İspanya'nın Madrid kentinde yaşanmıştır. Çoğunlukla sivillerin katıldığı ve bazı genç subayların münferit askeri eylemlerinin de görüldüğü bu isyan, kentin Fransız birlikleri tarafından işgaline karşıydı ve Fransız İmparatorluk kuvvetlerince yüzlerce kişinin herkesin önünde idam edilmesiyle şiddetle bastırıldı."
+     "relation": "Part of what this work shows or is about: Dos de Mayo Uprising.",
+     "summary": "The Dos de Mayo or Second of May Uprising took place in Madrid, Spain, on 2–3 May 1808. The rebellion, mainly by civilians, with some isolated military action by junior officers, was against the occupation of the city by French troops, and was violently repressed by the French Imperial forces, with hundreds of public executions.",
+     "lang": "en"
     },
     {
      "code": "C65",
      "context_qid": "Q37068",
-     "label": "Romantizm",
+     "label": "Romanticism",
      "label_en": "Romanticism",
      "type": "HistoricalContext",
      "layer": 2,
      "hop": 1,
      "prior": 0.0985,
      "hub": false,
-     "relation": "Bu eserin tarihsel bağlamı: Romantizm.",
-     "summary": "Romantizm, 18. yüzyılın sonlarına doğru Avrupa'da ortaya çıkan sanatsal ve düşünsel bir akımdır. Akımın amacı, Aydınlanma Çağı'na ve Sanayi Devrimi'ne tepki olarak toplumda ve kültürde öznelliğin, hayal gücünün ve doğa sevgisinin önemini savunmaktı."
+     "relation": "Historical context of this work: Romanticism.",
+     "summary": "Romanticism (also known as the Romantic movement or Romantic era) was an artistic and intellectual movement that originated in Europe towards the end of the 18th century. The purpose of the  movement was to advocate for the importance of subjectivity, imagination, and appreciation of nature in society and culture in response to the Age of Enlightenment and the Industrial Revolution.",
+     "lang": "en"
     },
     {
      "code": "C34",
@@ -550,21 +563,23 @@
      "hop": 1,
      "prior": 0.3357,
      "hub": false,
-     "relation": "Bu eseri yapan sanatçı: Francisco Goya.",
-     "summary": "Francisco José de Goya y Lucientes, İspanyol romantik ressam ve baskı sanatçısıdır. 18. yüzyılın sonu ile 19. yüzyılın başının en önemli İspanyol sanatçısı kabul edilir."
+     "relation": "The artist who made this work: Francisco Goya.",
+     "summary": "Francisco José de Goya y Lucientes (; Spanish: [fɾanˈθisko xoˈse ðe ˈɣoʝa i luˈθjentes]; 30 March 1746 – 16 April 1828) was a Spanish romantic painter and printmaker. He is considered the most important Spanish artist of the late 18th and early 19th centuries.",
+     "lang": "en"
     },
     {
      "code": "C17",
      "context_qid": "Q152499",
-     "label": "Yarımada Savaşı",
+     "label": "Peninsular War",
      "label_en": "Peninsular War",
      "type": "HistoricalContext",
      "layer": 2,
      "hop": 1,
      "prior": 0.3162,
      "hub": false,
-     "relation": "Bu eserin tarihsel bağlamı: Yarımada Savaşı.",
-     "summary": "Yarımada Savaşı, Napolyon Savaşları sırasında İber Yarımadası'nda, İber ülkeleri İspanya ve Portekiz ile Birleşik Krallık'ın, Birinci Fransız İmparatorluğu'nun işgalci kuvvetlerine karşı verdiği savaştır. İspanya'da bu savaşın İspanyol Bağımsızlık Savaşı ile örtüştüğü kabul edilir."
+     "relation": "Historical context of this work: Peninsular War.",
+     "summary": "The Peninsular War (1808–1814) was fought in the Iberian Peninsula by the Iberian nations Spain and Portugal, along with the United Kingdom, against the invading and occupying forces of the First French Empire during the Napoleonic Wars. In Spain, it is considered to overlap with the Spanish War of Independence.",
+     "lang": "en"
     }
    ],
    "graph": [
@@ -770,7 +785,7 @@
   },
   {
    "qid": "Q167605",
-   "title": "Sütçü Kız",
+   "title": "The Milkmaid",
    "title_en": "The Milkmaid",
    "artist": "Johannes Vermeer",
    "year": "1660",
@@ -781,28 +796,30 @@
     {
      "code": "C66",
      "context_qid": "Q808561",
-     "label": "Barok resim",
+     "label": "Baroque painting",
      "label_en": "Baroque painting",
      "type": "ArtMovement",
      "layer": 2,
      "hop": 2,
      "prior": 0.0505,
      "hub": false,
-     "relation": "Bu eser, Barok resim akımı içinde yer alır.",
-     "summary": "Barok resim, Barok kültürel akımıyla ilişkilendirilen resim sanatıdır. Akım çoğunlukla Mutlakiyetçilik, Karşı Reform ve Katolik canlanmayla özdeşleştirilir; ancak Batı Avrupa'daki mutlakiyetçi olmayan ve Protestan devletlerde de önemli Barok sanat ve mimarinin bulunması, akımın ne kadar yaygın olduğunu gösterir."
+     "relation": "This work belongs to the Baroque painting movement.",
+     "summary": "Baroque painting is the painting associated with the Baroque cultural movement. The movement is often identified with Absolutism, the Counter Reformation and Catholic Revival, but the existence of important Baroque art and architecture in non-absolutist and Protestant states throughout Western Europe underscores its widespread popularity.",
+     "lang": "en"
     },
     {
      "code": "C76",
      "context_qid": "Q12321255",
-     "label": "Tuval",
+     "label": "canvas",
      "label_en": "canvas",
      "type": "MaterialTechnique",
      "layer": 3,
      "hop": 1,
      "prior": 0.2845,
      "hub": true,
-     "relation": "Bu eserde kullanılan malzeme / teknik: Tuval.",
-     "summary": "Tuval, son derece dayanıklı, düz dokunmuş kalın bir kumaştan yapılan bir resim yüzeyidir."
+     "relation": "A material or technique used in this work: canvas.",
+     "summary": "painting surface made of extremely heavy-duty plain-woven fabric",
+     "lang": "en"
     },
     {
      "code": "C67",
@@ -814,8 +831,9 @@
      "hop": 2,
      "prior": 0.2565,
      "hub": false,
-     "relation": "Bu eserin ressamı Johannes Vermeer, Wikidata'ya göre Carel Fabritius adlı sanatçıdan etkilenmiştir.",
-     "summary": "Carel Pieterszoon Fabritius, Hollandalı bir ressamdır. Rembrandt'ın öğrencisi olmuş, Delft'te çalışmış ve 1654'teki Delft barut deposu patlamasında genç yaşta hayatını kaybetmiştir."
+     "relation": "An influence two steps away from this work in the knowledge graph: Carel Fabritius.",
+     "summary": "Carel Pieterszoon (abbr. Pietersz.) Fabritius (Dutch pronunciation: [ˈkaːrəl ˈpitərs faːˈbritsijʏs]; bapt.",
+     "lang": "en"
     },
     {
      "code": "C31",
@@ -827,21 +845,23 @@
      "hop": 1,
      "prior": 1.0,
      "hub": false,
-     "relation": "Bu eseri yapan sanatçı: Johannes Vermeer.",
-     "summary": "Johannes Vermeer, orta sınıf yaşamından ev içi sahneleri konusunda uzmanlaşmış Hollandalı bir ressamdır. Hollanda Altın Çağı'nın en büyük ressamlarından biri kabul edilir."
+     "relation": "The artist who made this work: Johannes Vermeer.",
+     "summary": "Johannes Vermeer ( vər-MEER, vər-MAIR, Dutch: [joːˈɦɑnəs fərˈmeːr]; see below; also known as Jan Vermeer; October 1632 – 15 December 1675) was a Dutch painter who specialized in domestic interior scenes of middle-class life. He is considered one of the greatest painters of the Dutch Golden Age.",
+     "lang": "en"
     },
     {
      "code": "C12",
      "context_qid": "Q2352880",
-     "label": "Hollanda Altın Çağı resmi",
+     "label": "Dutch Golden Age painting",
      "label_en": "Dutch Golden Age painting",
      "type": "ArtMovement",
      "layer": 2,
      "hop": 1,
      "prior": 0.4868,
      "hub": false,
-     "relation": "Bu eser, Hollanda Altın Çağı resmi akımı içinde yer alır.",
-     "summary": "Hollanda Altın Çağı resmi, Hollanda tarihinde kabaca 17. yüzyılı kapsayan, Hollanda'nın bağımsızlığı için verilen Seksen Yıl Savaşı'nın son dönemi ve sonrasına denk gelen Hollanda Altın Çağı'nın resim sanatıdır. Yeni kurulan Hollanda Cumhuriyeti, Avrupa'nın en zengin ülkesiydi ve Avrupa ticaretine ve bilimine öncülük ediyordu."
+     "relation": "This work belongs to the Dutch Golden Age painting movement.",
+     "summary": "Dutch Golden Age painting is the painting of the Dutch Golden Age, a period in Dutch history roughly spanning the 17th century, during and after the later part of the Eighty Years' War (1568–1648) for Dutch independence.\nThe new Dutch Republic was the most prosperous nation in Europe and led European trade and science.",
+     "lang": "en"
     }
    ],
    "graph": [
@@ -1191,7 +1211,7 @@
   },
   {
    "qid": "Q18758802",
-   "title": "Dans Dersi",
+   "title": "The Dance Class",
    "title_en": "The Dance Class",
    "artist": "Edgar Degas",
    "year": "1874",
@@ -1202,15 +1222,16 @@
     {
      "code": "C75",
      "context_qid": "Q296955",
-     "label": "Yağlı boya",
+     "label": "oil paint",
      "label_en": "oil paint",
      "type": "MaterialTechnique",
      "layer": 3,
      "hop": 1,
      "prior": 0.1634,
      "hub": true,
-     "relation": "Bu eserde kullanılan malzeme / teknik: Yağlı boya.",
-     "summary": "Yağlı boya, pigment parçacıklarının genellikle keten tohumu yağı olan kuruyan bir yağ içinde askıda tutulmasıyla elde edilen, yavaş kuruyan bir boya türüdür. Yağlı boya, su geçirmez olması başta olmak üzere diğer boyalara göre pratik avantajlara da sahiptir."
+     "relation": "A material or technique used in this work: oil paint.",
+     "summary": "Oil paint is a type of slow-drying paint that consists of particles of pigment suspended in a drying oil, commonly linseed oil. Oil paint also has practical advantages over other paints, mainly because it is waterproof.",
+     "lang": "en"
     },
     {
      "code": "C38",
@@ -1222,8 +1243,9 @@
      "hop": 1,
      "prior": 0.7206,
      "hub": false,
-     "relation": "Bu eseri yapan sanatçı: Edgar Degas.",
-     "summary": "Edgar Degas, pastel çizimleri ve yağlı boya resimleriyle ünlü Fransız İzlenimci sanatçıdır. Degas ayrıca balmumu heykeller, baskılar ve çizimler de üretmiştir."
+     "relation": "The artist who made this work: Edgar Degas.",
+     "summary": "Edgar Degas (UK: , US: ; born Hilaire-Germain-Edgar De Gas, French: [ilɛːʁ ʒɛʁmɛ̃ ɛdɡaʁ də ɡa]; 19 July 1834 – 27 September 1917) was a French Impressionist artist famous for his pastel drawings and oil paintings.\nDegas also produced wax sculptures, prints, and drawings.",
+     "lang": "en"
     },
     {
      "code": "C69",
@@ -1235,8 +1257,9 @@
      "hop": 1,
      "prior": 0.1229,
      "hub": false,
-     "relation": "Bu eserin tarihsel bağlamı: Belle Époque.",
-     "summary": "Belle Époque (Fransızca 'Güzel Dönem'), 1871'de Fransa-Prusya Savaşı'nın sona ermesinden sonra başlayıp 1914'te Birinci Dünya Savaşı'nın patlak vermesine kadar süren bir Fransız ve Avrupa tarihi dönemidir. Üçüncü Fransız Cumhuriyeti döneminde yaşanan bu dönem; iyimserlik, aydınlanma, bölgesel barış, ekonomik refah ve milliyetçilikle öne çıkar."
+     "relation": "Historical context of this work: Belle Époque.",
+     "summary": "The Belle Époque (French pronunciation: [bɛlepɔk]) (French for 'Beautiful Era') was a period of French and European history that began after the end of the Franco-Prussian War in 1871 and continued until the outbreak of World War I in 1914. Occurring during the era of the Third French Republic, it was a period characterized by optimism, enlightenment, regional peace, economic prosperity, nationalism, colonial expansion, and technological, scientific and cultural innovations.",
+     "lang": "en"
     },
     {
      "code": "C42",
@@ -1248,21 +1271,23 @@
      "hop": 1,
      "prior": 1.0,
      "hub": false,
-     "relation": "Bu eserin konusuyla ilgili: Jules Perrot.",
-     "summary": "Jules-Joseph Perrot, daha sonra Rusya'nın St. Petersburg kentindeki İmparatorluk Balesi'nin bale ustası olan Fransız dansçı ve koreograftır."
+     "relation": "Part of what this work shows or is about: Jules Perrot.",
+     "summary": "Jules-Joseph Perrot (English:  peh-ROH, French: [ʒyl ʒozɛf pɛʁo]; 18 August 1810 – 29 August 1892) was a French dancer and choreographer who later became Ballet Master of the Imperial Ballet in St. Petersburg, Russia.",
+     "lang": "en"
     },
     {
      "code": "C25",
      "context_qid": "Q40415",
-     "label": "İzlenimcilik (Empresyonizm)",
+     "label": "Impressionism",
      "label_en": "Impressionism",
      "type": "ArtMovement",
      "layer": 2,
      "hop": 1,
      "prior": 0.226,
      "hub": false,
-     "relation": "Bu eser, İzlenimcilik (Empresyonizm) akımı içinde yer alır.",
-     "summary": "İzlenimcilik; görünür fırça darbeleri, açık kompozisyon, ışığın değişen niteliklerinin doğru tasvirine verilen önem (çoğu zaman zamanın geçişinin etkilerini vurgular), sıradan konular, alışılmadık bakış açıları ve hareketin insan algısının ve deneyiminin temel bir öğesi olarak işlenmesiyle tanınan 19. yüzyıl sanat akımıdır. İzlenimcilik, Paris merkezli bir grup sanatçıyla ortaya çıkmıştır."
+     "relation": "This work belongs to the Impressionism movement.",
+     "summary": "Impressionism was a 19th-century art movement characterised by visible brush strokes, open composition, emphasis on accurate depiction of light in its changing qualities (often accentuating the effects of the passage of time), ordinary subject matter, unusual visual angles, and inclusion of movement as a crucial element of human perception and experience. Impressionism originated with a group of Paris-based artists whose independent exhibitions brought them to prominence during the 1870s and 1880s.",
+     "lang": "en"
     }
    ],
    "graph": [
@@ -1441,7 +1466,7 @@
   },
   {
    "qid": "Q1212937",
-   "title": "Elçiler",
+   "title": "The Ambassadors",
    "title_en": "The Ambassadors",
    "artist": "Genç Hans Holbein",
    "year": "1533",
@@ -1452,15 +1477,16 @@
     {
      "code": "C45",
      "context_qid": "Q49987",
-     "label": "Yaşlı Hans Holbein",
+     "label": "Hans Holbein the Elder",
      "label_en": "Hans Holbein the Elder",
      "type": "CulturalInfluence",
      "layer": 3,
      "hop": 2,
      "prior": 0.1514,
      "hub": false,
-     "relation": "Bu eserin ressamı Genç Hans Holbein, Wikidata'ya göre Yaşlı Hans Holbein adlı sanatçıdan etkilenmiştir.",
-     "summary": "Yaşlı Hans Holbein, erken Alman Rönesansı döneminin Alman ressamıdır. Ressamlar Ambrosius ve Genç Hans Holbein'ın babasıdır."
+     "relation": "An influence two steps away from this work in the knowledge graph: Hans Holbein the Elder.",
+     "summary": "Hans Holbein the Elder (c. 1460/65 – 1524) was a German painter of the early German Renaissance. He was the father of painters Ambrosius and Hans the Younger.",
+     "lang": "en"
     },
     {
      "code": "C09",
@@ -1472,47 +1498,51 @@
      "hop": 1,
      "prior": 1.0,
      "hub": false,
-     "relation": "Bu eserin konusuyla ilgili: Georges de Selve.",
-     "summary": "Georges de Selve, Fransız bir bilgin, diplomat ve din adamıdır."
+     "relation": "Part of what this work shows or is about: Georges de Selve.",
+     "summary": "Georges de Selve (1508 – 12 April 1541) was a French scholar, diplomat and ecclesiastic.",
+     "lang": "en"
     },
     {
      "code": "C70",
      "context_qid": "Q106857823",
-     "label": "Meşe panel",
+     "label": "oak panel",
      "label_en": "oak panel",
      "type": "MaterialTechnique",
      "layer": 3,
      "hop": 1,
      "prior": 0.0477,
      "hub": false,
-     "relation": "Bu eserde kullanılan malzeme / teknik: Meşe panel.",
-     "summary": "İnce bir meşe tahtasından yapılmış resim yüzeyidir."
+     "relation": "A material or technique used in this work: oak panel.",
+     "summary": "painting support made of a thin oak wood plank",
+     "lang": "en"
     },
     {
      "code": "C32",
      "context_qid": "Q131808",
-     "label": "Maniyerizm",
+     "label": "Mannerism",
      "label_en": "Mannerism",
      "type": "ArtMovement",
      "layer": 2,
      "hop": 1,
      "prior": 0.0935,
      "hub": false,
-     "relation": "Bu eser, Maniyerizm akımı içinde yer alır.",
-     "summary": "Maniyerizm, İtalyan Yüksek Rönesansı'nın son yıllarında, 1520 civarında ortaya çıkan, 1530'a doğru yayılan ve İtalya'da büyük ölçüde yerini Barok üsluba bıraktığı 16. yüzyılın sonuna kadar süren bir Avrupa sanat üslubudur. Kuzey Maniyerizmi 17. yüzyılın başlarına kadar devam etmiştir."
+     "relation": "This work belongs to the Mannerism movement.",
+     "summary": "Mannerism is a style in European art that emerged in the later years of the Italian High Renaissance around 1520, spreading by about 1530 and lasting until about the end of the 16th century in Italy, when the Baroque style largely replaced it. Northern Mannerism continued into the early 17th century.",
+     "lang": "en"
     },
     {
      "code": "C05",
      "context_qid": "Q48319",
-     "label": "Genç Hans Holbein",
+     "label": "Hans Holbein the Younger",
      "label_en": "Hans Holbein the Younger",
      "type": "Artist",
      "layer": 1,
      "hop": 1,
      "prior": 0.3669,
      "hub": false,
-     "relation": "Bu eseri yapan sanatçı: Genç Hans Holbein.",
-     "summary": "Genç Hans Holbein, İsviçre'de ve İngiltere'de çalışmış Alman ressam ve baskı sanatçısıdır. Kuzey Rönesansı üslubunda çalışmış ve 16. yüzyılın en büyük portre ressamlarından biri kabul edilir."
+     "relation": "The artist who made this work: Hans Holbein the Younger.",
+     "summary": "Hans Holbein the Younger (UK:  HOL-byne, US:  HOHL-byne, HAWL-; German: Hans Holbein der Jüngere; c. 1497 – between 7 October and 29 November 1543) was a German painter and printmaker active in Switzerland and England. He worked in a Northern Renaissance style, and is considered one of the greatest portraitists of the 16th century.",
+     "lang": "en"
     }
    ],
    "graph": [
@@ -1754,7 +1784,7 @@
   },
   {
    "qid": "Q1913390",
-   "title": "Max Schmitt Tek Kişilik Kayıkta",
+   "title": "Max Schmitt in a Single Scull",
    "title_en": "Max Schmitt in a Single Scull",
    "artist": "Thomas Eakins",
    "year": "1871",
@@ -1765,15 +1795,16 @@
     {
      "code": "C71",
      "context_qid": "Q1753636",
-     "label": "Yaldızlı Çağ (Gilded Age)",
+     "label": "Gilded Age",
      "label_en": "Gilded Age",
      "type": "HistoricalContext",
      "layer": 2,
      "hop": 1,
      "prior": 0.1137,
      "hub": false,
-     "relation": "Bu eserin tarihsel bağlamı: Yaldızlı Çağ (Gilded Age).",
-     "summary": "Amerika Birleşik Devletleri tarihinde Yaldızlı Çağ, Yeniden Yapılanma dönemi ile İlerlemecilik Dönemi arasında kalan, yaklaşık 1870'lerin sonundan 1890'ların sonuna kadar süren dönemdir. Adını 1920'lerin tarihçileri, Mark Twain'in 1873 tarihli Yaldızlı Çağ: Bugünün Bir Hikâyesi romanından almıştır."
+     "relation": "Historical context of this work: Gilded Age.",
+     "summary": "In United States history, the Gilded Age is the period from about the late 1870s to the late 1890s, which occurred between the Reconstruction era and the Progressive Era. It was named by 1920s historians after Mark Twain's 1873 novel The Gilded Age: A Tale of Today.",
+     "lang": "en"
     },
     {
      "code": "C29",
@@ -1785,47 +1816,51 @@
      "hop": 1,
      "prior": 1.0,
      "hub": false,
-     "relation": "Bu eseri yapan sanatçı: Thomas Eakins.",
-     "summary": "Thomas Cowperthwait Eakins, Amerikalı realist ressam, fotoğrafçı, heykeltıraş ve sanat eğitmenidir. En önemli Amerikan sanatçılarından biri olarak geniş çevrelerce kabul görür."
+     "relation": "The artist who made this work: Thomas Eakins.",
+     "summary": "Thomas Cowperthwait Eakins (; July 25, 1844 – June 25, 1916) was an American realist painter, photographer, sculptor, and fine arts educator. He is widely acknowledged to be one of the most important American artists.",
+     "lang": "en"
     },
     {
      "code": "C18",
      "context_qid": "Q12321255",
-     "label": "Tuval",
+     "label": "canvas",
      "label_en": "canvas",
      "type": "MaterialTechnique",
      "layer": 3,
      "hop": 1,
      "prior": 0.2749,
      "hub": true,
-     "relation": "Bu eserde kullanılan malzeme / teknik: Tuval.",
-     "summary": "Son derece sağlam, düz dokunmuş kumaştan yapılmış resim yüzeyidir."
+     "relation": "A material or technique used in this work: canvas.",
+     "summary": "painting surface made of extremely heavy-duty plain-woven fabric",
+     "lang": "en"
     },
     {
      "code": "C23",
      "context_qid": "Q191163",
-     "label": "Manzara resmi",
+     "label": "landscape painting",
      "label_en": "landscape painting",
      "type": "Genre",
      "layer": 1,
      "hop": 1,
      "prior": 0.4726,
      "hub": false,
-     "relation": "Bu eserin türü: Manzara resmi.",
-     "summary": "Manzara resmi ya da manzara sanatı, dağlar, vadiler, nehirler, ağaçlar ve ormanlar gibi doğal manzaraların resimde tasviridir; özellikle ana konunun, öğeleri tutarlı bir kompozisyon içinde düzenlenmiş geniş bir görünüm olduğu durumlarda kullanılır. Başka eserlerde de figürlerin arkasındaki manzara arka planları eserin önemli bir parçası olabilir."
+     "relation": "The genre of this work: landscape painting.",
+     "summary": "Landscape painting, also known as landscape art, is the depiction in painting of natural scenery such as mountains, valleys, rivers, trees, and forests, especially where the main subject is a wide view—with its elements arranged into a coherent composition. In other works, landscape backgrounds for figures can still form an important part of the work.",
+     "lang": "en"
     },
     {
      "code": "C01",
      "context_qid": "Q2642826",
-     "label": "Fransız Realizmi",
+     "label": "French Realism",
      "label_en": "French Realism",
      "type": "ArtMovement",
      "layer": 2,
      "hop": 1,
      "prior": 0.27,
      "hub": false,
-     "relation": "Bu eser, Fransız Realizmi akımı içinde yer alır.",
-     "summary": "Realizm, 1840'larda Fransa'da ortaya çıkan bir sanat akımıdır. Realistler, 19. yüzyılın başından beri Fransız edebiyatına ve sanatına hâkim olan Romantizmi reddetmiştir."
+     "relation": "This work belongs to the French Realism movement.",
+     "summary": "Realism was an artistic movement that emerged in France in the 1840s. Realists rejected Romanticism, which had dominated French literature and art since the early 19th century.",
+     "lang": "en"
     }
    ],
    "graph": [
@@ -1986,7 +2021,7 @@
   },
   {
    "qid": "Q1787460",
-   "title": "Watson ve Köpekbalığı",
+   "title": "Watson and the Shark",
    "title_en": "Watson and the Shark",
    "artist": "John Singleton Copley",
    "year": "1778",
@@ -1997,15 +2032,16 @@
     {
      "code": "C36",
      "context_qid": "Q2614483",
-     "label": "Ön-Romantizm",
+     "label": "Pre-romanticism",
      "label_en": "Pre-romanticism",
      "type": "ArtMovement",
      "layer": 2,
      "hop": 1,
      "prior": 0.0926,
      "hub": false,
-     "relation": "Bu eser, Ön-Romantizm akımı içinde yer alır.",
-     "summary": "18. yüzyılın son üçte birinde Avrupa'da gelişen edebiyat akımıdır."
+     "relation": "This work belongs to the Pre-romanticism movement.",
+     "summary": "literary movement developed in Europe in the last third of the century XVIII",
+     "lang": "en"
     },
     {
      "code": "C13",
@@ -2017,21 +2053,23 @@
      "hop": 1,
      "prior": 1.0,
      "hub": false,
-     "relation": "Bu eserin konusuyla ilgili: Brook Watson.",
-     "summary": "Sir Brook Watson, 1. Baronet, 1796–1797 yıllarında Londra Belediye Başkanı olarak görev yapmış İngiliz tüccar ve politikacıdır. En çok, gençliğinde Havana'da uğradığı ve bacağını kaybetmesine yol açan köpekbalığı saldırısını konu alan, John Singleton Copley'nin Watson ve Köpekbalığı adlı tablosunun konusu olarak bilinir."
+     "relation": "Part of what this work shows or is about: Brook Watson.",
+     "summary": "Sir Brook Watson, 1st Baronet (7 February 1735 – 2 October 1807), was a British merchant and politician who served as the Lord Mayor of London from 1796 to 1797. He is perhaps best known as the subject of John Singleton Copley's painting Watson and the Shark, which depicts a shark attack on Watson as a young man in Havana that resulted in the loss of his right leg below the knee.",
+     "lang": "en"
     },
     {
      "code": "C72",
      "context_qid": "Q2269",
-     "label": "Sanayi Devrimi",
+     "label": "Industrial Revolution",
      "label_en": "Industrial Revolution",
      "type": "HistoricalContext",
      "layer": 2,
      "hop": 1,
      "prior": 0.06,
      "hub": false,
-     "relation": "Bu eserin tarihsel bağlamı: Sanayi Devrimi.",
-     "summary": "Sanayi Devrimi, küresel ekonominin daha yaygın, verimli ve istikrarlı üretim süreçlerine geçtiği bir dönemdir. 1760 civarında Büyük Britanya'da başlamış, 1840'a doğru kıta Avrupası'na ve Amerika Birleşik Devletleri'ne yayılmıştır."
+     "relation": "Historical context of this work: Industrial Revolution.",
+     "summary": "The Industrial Revolution, sometimes called the First Industrial Revolution in contrast to the subsequent Second Industrial Revolution, was a transitional period of the global economy toward more widespread, efficient and stable manufacturing processes, succeeding the Second Agricultural Revolution. Beginning in Great Britain around 1760, the Industrial Revolution had spread to continental Europe and the United States by about 1840.",
+     "lang": "en"
     },
     {
      "code": "C27",
@@ -2043,21 +2081,23 @@
      "hop": 1,
      "prior": 0.341,
      "hub": false,
-     "relation": "Bu eseri yapan sanatçı: John Singleton Copley.",
-     "summary": "John Singleton Copley, hem On Üç Koloni'de hem de İngiltere'de çalışmış, Amerika doğumlu İngiliz ressamdır. Her ikisi de İngiliz-İrlandalı olan Richard ve Mary Singleton Copley'nin oğlu olarak, Massachusetts Bay Eyaleti'nin Boston kentinde doğduğu düşünülmektedir."
+     "relation": "The artist who made this work: John Singleton Copley.",
+     "summary": "John Singleton Copley   (July 3, 1738 – September 9, 1815) was an American-born British painter active in both the Thirteen Colonies and England. He is believed to have been born in Boston, Province of Massachusetts Bay, to Richard and Mary Singleton Copley, both Anglo-Irish.",
+     "lang": "en"
     },
     {
      "code": "C73",
      "context_qid": "Q742333",
-     "label": "Tarih resmi",
+     "label": "history painting",
      "label_en": "history painting",
      "type": "Genre",
      "layer": 1,
      "hop": 1,
      "prior": 0.0989,
      "hub": false,
-     "relation": "Bu eserin türü: Tarih resmi.",
-     "summary": "Tarih resmi, herhangi bir sanatsal üslup ya da dönemden çok konusuyla tanımlanan bir resim türüdür. Tarih resimleri, portre, natürmort ve manzara resmindeki gibi sabit bir konunun aksine, bir anlatının bir anını tasvir eder; bu anlatılar çoğunlukla Yunan ve Roma mitolojisinden ve Kutsal Kitap'tan alınır."
+     "relation": "The genre of this work: history painting.",
+     "summary": "History painting is a genre in painting defined by its subject matter rather than any artistic style or specific period. History paintings depict a moment in a narrative story, most often (but not exclusively) Greek and Roman mythology and Bible stories, opposed to a specific and static subject, as in portrait, still life, and landscape painting.",
+     "lang": "en"
     }
    ],
    "graph": [
@@ -2137,7 +2177,7 @@
   },
   {
    "qid": "Q1219263",
-   "title": "Uyuyan Çingene",
+   "title": "The Sleeping Gypsy",
    "title_en": "The Sleeping Gypsy",
    "artist": "Henri Rousseau",
    "year": "1897",
@@ -2148,15 +2188,16 @@
     {
      "code": "C77",
      "context_qid": "Q296955",
-     "label": "Yağlı boya",
+     "label": "oil paint",
      "label_en": "oil paint",
      "type": "MaterialTechnique",
      "layer": 3,
      "hop": 1,
      "prior": 0.1578,
      "hub": true,
-     "relation": "Bu eserde kullanılan malzeme / teknik: Yağlı boya.",
-     "summary": "Yağlı boya, pigment parçacıklarının genellikle keten tohumu yağı olan kuruyan bir yağ içinde askıda tutulmasıyla elde edilen, yavaş kuruyan bir boya türüdür. Yağlı boya, su geçirmez olması başta olmak üzere diğer boyalara göre pratik avantajlara da sahiptir."
+     "relation": "A material or technique used in this work: oil paint.",
+     "summary": "Oil paint is a type of slow-drying paint that consists of particles of pigment suspended in a drying oil, commonly linseed oil. Oil paint also has practical advantages over other paints, mainly because it is waterproof.",
+     "lang": "en"
     },
     {
      "code": "C33",
@@ -2168,8 +2209,9 @@
      "hop": 1,
      "prior": 1.0,
      "hub": false,
-     "relation": "Bu eseri yapan sanatçı: Henri Rousseau.",
-     "summary": "Henri Julien Félix Rousseau, Naif ya da İlkel üslupta çalışan Fransız post-empresyonist ressamdır. Vergi ve gümrük tahsildarı olarak yaptığı işe esprili bir göndermeyle Le Douanier (Gümrükçü) olarak da bilinirdi."
+     "relation": "The artist who made this work: Henri Rousseau.",
+     "summary": "Henri Julien Félix Rousseau (French: [ɑ̃ʁi ʒyljɛ̃ feliks ʁuso]; 21 May 1844 – 2 September 1910) was a French post-Impressionist painter in the Naïve or Primitive manner. He was also known as Le Douanier (the customs officer), a humorous description of his occupation as a toll and tax collector.",
+     "lang": "en"
     },
     {
      "code": "C15",
@@ -2181,34 +2223,37 @@
      "hop": 1,
      "prior": 0.1348,
      "hub": false,
-     "relation": "Bu eserin tarihsel bağlamı: Belle Époque.",
-     "summary": "Belle Époque (Fransızca 'Güzel Dönem'), 1871'de Fransa-Prusya Savaşı'nın sona ermesinden sonra başlayıp 1914'te Birinci Dünya Savaşı'nın patlak vermesine kadar süren bir Fransız ve Avrupa tarihi dönemidir. Üçüncü Fransız Cumhuriyeti döneminde yaşanan bu dönem; iyimserlik, aydınlanma, bölgesel barış, ekonomik refah ve milliyetçilikle öne çıkar."
+     "relation": "Historical context of this work: Belle Époque.",
+     "summary": "The Belle Époque (French pronunciation: [bɛlepɔk]) (French for 'Beautiful Era') was a period of French and European history that began after the end of the Franco-Prussian War in 1871 and continued until the outbreak of World War I in 1914. Occurring during the era of the Third French Republic, it was a period characterized by optimism, enlightenment, regional peace, economic prosperity, nationalism, colonial expansion, and technological, scientific and cultural innovations.",
+     "lang": "en"
     },
     {
      "code": "C39",
      "context_qid": "Q191163",
-     "label": "Manzara resmi",
+     "label": "landscape painting",
      "label_en": "landscape painting",
      "type": "Genre",
      "layer": 1,
      "hop": 1,
      "prior": 0.2599,
      "hub": false,
-     "relation": "Bu eserin türü: Manzara resmi.",
-     "summary": "Manzara resmi ya da manzara sanatı, dağlar, vadiler, nehirler, ağaçlar ve ormanlar gibi doğal manzaraların resimde tasviridir; özellikle ana konunun, öğeleri tutarlı bir kompozisyon içinde düzenlenmiş geniş bir görünüm olduğu durumlarda kullanılır. Başka eserlerde de figürlerin arkasındaki manzara arka planları eserin önemli bir parçası olabilir."
+     "relation": "The genre of this work: landscape painting.",
+     "summary": "Landscape painting, also known as landscape art, is the depiction in painting of natural scenery such as mountains, valleys, rivers, trees, and forests, especially where the main subject is a wide view—with its elements arranged into a coherent composition. In other works, landscape backgrounds for figures can still form an important part of the work.",
+     "lang": "en"
     },
     {
      "code": "C14",
      "context_qid": "Q281108",
-     "label": "Naif sanat",
+     "label": "naïve art",
      "label_en": "naïve art",
      "type": "ArtMovement",
      "layer": 2,
      "hop": 1,
      "prior": 0.6169,
      "hub": false,
-     "relation": "Bu eser, Naif sanat akımı içinde yer alır.",
-     "summary": "Naif sanat genellikle, profesyonel bir sanatçının aldığı resmî eğitimden (anatomi, sanat tarihi, teknik, perspektif ve görme biçimleri konusunda) yoksun olan ya da bu eğitimi kullanmamayı seçen bir kişinin ürettiği görsel sanat olarak tanımlanır. Bu estetik eğitimli bir sanatçı tarafından taklit edildiğinde, sonuca bazen primitivizm ya da sahte naif sanat denir."
+     "relation": "This work belongs to the naïve art movement.",
+     "summary": "Naïve art is usually defined as visual art that is created by a person who lacks, or chooses not to use, the formal education and training that a professional artist undergoes (in anatomy, art history, technique, perspective, and ways of seeing).  When this aesthetic is emulated by a trained artist, the result is sometimes called primitivism, pseudo-naïve art, or faux naïve art.",
+     "lang": "en"
     }
    ],
    "graph": [
@@ -2289,12 +2334,12 @@
  ],
  "quiz": {
   "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Monet_-_Impression,_Sunrise.jpg?width=960",
-  "correct": "İzlenimcilik (Empresyonizm)",
+  "correct": "Impressionism",
   "choices": [
-   "Barok",
-   "İzlenimcilik (Empresyonizm)",
-   "Kübizm",
-   "Rönesans"
+   "Baroque",
+   "Impressionism",
+   "Cubism",
+   "Renaissance"
   ]
  }
 }

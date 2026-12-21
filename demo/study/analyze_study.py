@@ -12,9 +12,9 @@ Output (folder study_results/ next to this script, or --out):
     positive_by_artwork.png  chart (if matplotlib is installed)
 
 What is compared (unit = participant, so heavy swipers do not dominate):
-    positive swipe  = "Tam bana göre" (just_right) or "Daha derine" (deep_dive)
-    depth mismatch  = "Önce temeller" (need_basics) or "Çok basit" (too_basic)
-    pass            = "Geç"
+    positive swipe  = "Just right" (just_right) or "Go deeper" (deep_dive)
+    depth mismatch  = "Basics first" (need_basics) or "Too basic" (too_basic)
+    pass            = "Pass"
  1. Positive rate, ON minus OFF, with a bootstrap 95% CI over participants and a permutation p-value.
  2. Learning over the task: rate at artworks 6-10 minus 1-5, per group, and ON's change minus OFF's change
     (difference in differences). This is the part that shows personalisation: both groups start the same,
@@ -192,7 +192,7 @@ def main():
         matplotlib.use("Agg")
         import matplotlib.pyplot as plt
         fig, ax = plt.subplots(figsize=(7, 4))
-        for grp, col, lab in (("on", "#d9822b", "Geri bildirim AÇIK (ON)"), ("off", "#5b7fa6", "KAPALI (OFF)")):
+        for grp, col, lab in (("on", "#d9822b", "Feedback ON"), ("off", "#5b7fa6", "Feedback OFF")):
             s = by[by.grp == grp].sort_values("art_index")
             ax.plot(s.art_index, s.pos_rate, "o-", color=col, label=lab)
             ax.fill_between(s.art_index, s.ci_low, s.ci_high, color=col, alpha=0.15)

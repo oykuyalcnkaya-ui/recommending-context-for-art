@@ -160,28 +160,28 @@ export default function GraphView({ engine, art, byQid, seenContexts = {}, cards
     <div className="relative flex min-h-0 flex-1 flex-col">
       <div className="flex flex-wrap items-end justify-between gap-4 px-6 pt-6 sm:px-8">
         <div>
-          <button onClick={onBack} className="text-sm text-mute hover:text-ivory">← Kartlara dön</button>
-          <h2 className="mt-2 font-display text-[clamp(28px,3.4vw,42px)] leading-[1.05] font-semibold">Bilgi grafı</h2>
+          <button onClick={onBack} className="text-sm text-mute hover:text-ivory">← Back to the cards</button>
+          <h2 className="mt-2 font-display text-[clamp(28px,3.4vw,42px)] leading-[1.05] font-semibold">Knowledge graph</h2>
           <p className="mt-1 max-w-2xl text-sm text-mute">
             {mode === 'map'
-              ? 'Koleksiyondaki tüm eserler: her eser, en çok bağlam paylaştığı eserlere bağlı ve akımına göre renkli. Sürükleyerek döndür, bir esere tıklayıp ona git.'
-              : <><span className="text-ivory">{art.title}</span>, bağlamları ve bağlam paylaştığı eserler. Başka bir esere tıklayınca graf onun komşularıyla büyür; şu an {nArts} eser görünüyor.</>}
+              ? 'Every artwork in the collection, linked to the artworks it shares the most contexts with and coloured by movement. Drag to rotate; click an artwork to go to it.'
+              : <><span className="text-ivory">{art.title}</span>, its contexts, and the artworks that share them. Click another artwork and the graph grows with its neighbours; {nArts} artworks are shown now.</>}
           </p>
         </div>
         <div className="flex flex-wrap gap-2">
           <div className="flex rounded-full bg-wall-2 p-1 text-sm">
-            {[['2d', 'Komşuluk 2B'], ['3d', 'Komşuluk 3B'], ['map', 'Koleksiyon 3B']].map(([k, t]) => (
+            {[['2d', 'Neighbourhood 2D'], ['3d', 'Neighbourhood 3D'], ['map', 'Collection 3D']].map(([k, t]) => (
               <button key={k} onClick={() => setMode(k)} className={`rounded-full px-3 py-1 sm:px-4 ${mode === k ? 'bg-ivory text-wall' : 'text-mute hover:text-ivory'}`}>{t}</button>
             ))}
           </div>
-          {mode === '3d' && <button onClick={() => setTour(!tour)} className={`rounded-full border px-4 py-1.5 text-sm ${tour ? 'border-ivory bg-ivory text-wall' : 'border-line hover:border-mute'}`}>{tour ? 'Turu durdur' : 'Komşulara tur'}</button>}
-          {mode === '2d' && <><button onClick={focus} className="rounded-full border border-line px-4 py-1.5 text-sm hover:border-mute">Bu esere yakınlaş</button>
-            <button onClick={() => fg.current?.zoomToFit(700, 40)} className="rounded-full border border-line px-4 py-1.5 text-sm hover:border-mute">Tümünü göster</button></>}
+          {mode === '3d' && <button onClick={() => setTour(!tour)} className={`rounded-full border px-4 py-1.5 text-sm ${tour ? 'border-ivory bg-ivory text-wall' : 'border-line hover:border-mute'}`}>{tour ? 'Stop the tour' : 'Tour the neighbours'}</button>}
+          {mode === '2d' && <><button onClick={focus} className="rounded-full border border-line px-4 py-1.5 text-sm hover:border-mute">Zoom to this artwork</button>
+            <button onClick={() => fg.current?.zoomToFit(700, 40)} className="rounded-full border border-line px-4 py-1.5 text-sm hover:border-mute">Show all</button></>}
         </div>
         {mode !== 'map' && (
           <div className="flex w-full flex-wrap gap-1.5">
             {Object.keys(TYPES).map((t) => <TypeChip key={t} type={t} />)}
-            <span className="ml-1 self-center text-xs text-mute">Beyaz halkalı eserleri gezdin{loading ? ' · yükleniyor…' : ''}</span>
+            <span className="ml-1 self-center text-xs text-mute">White rings mark artworks you visited{loading ? ' · loading…' : ''}</span>
           </div>
         )}
       </div>
@@ -204,7 +204,7 @@ export default function GraphView({ engine, art, byQid, seenContexts = {}, cards
             cooldownTicks={200}
           />
         ) : (
-          <Suspense fallback={<div className="grid h-full place-items-center text-mute">3B görünüm yükleniyor…</div>}>
+          <Suspense fallback={<div className="grid h-full place-items-center text-mute">Loading the 3D view…</div>}>
             {mode === '3d'
               ? <Graph3D graph={graph} cur={cur} size={size} seen={seen} isCard={isCard} visited={wasVisited} onPick={onPick} onSelect={setSel} />
               : <CollectionMap engine={engine} cur={cur} byQid={byQid} visited={wasVisited} size={size} onOpen={onOpen} />}
@@ -215,10 +215,10 @@ export default function GraphView({ engine, art, byQid, seenContexts = {}, cards
             <div className="flex flex-wrap gap-2"><TypeChip type={sel.type} /><LayerBadge layer={sel.layer} /></div>
             <h3 className="mt-3 font-display text-2xl leading-tight">{sel.label}</h3>
             {selCard ? <p className="mt-2 text-sm text-ivory/80">{selCard.relation}</p>
-              : <p className="mt-2 text-sm text-mute">{isMine(sel) ? 'Bu eserin bağlamı.' : `${art.title} ile doğrudan bağlantısı yok.`}</p>}
+              : <p className="mt-2 text-sm text-mute">{isMine(sel) ? 'A context of this artwork.' : `Not directly linked to ${art.title}.`}</p>}
             {sharedWith.length > 0 && (
               <div className="mt-3 text-sm">
-                <p className="text-xs text-mute">Bu bağlam şu eserlerde de var</p>
+                <p className="text-xs text-mute">This context also appears in</p>
                 <div className="mt-1.5 flex flex-wrap gap-1.5">
                   {sharedWith.slice(0, 8).map((a) => (
                     <button key={a.qid} onClick={() => onPick(a.qid)} className="rounded-full bg-wall-3 px-3 py-1 hover:bg-line">{a.title}</button>
@@ -226,7 +226,7 @@ export default function GraphView({ engine, art, byQid, seenContexts = {}, cards
                 </div>
               </div>
             )}
-            <button onClick={() => setSel(null)} className="mt-4 text-xs text-mute hover:text-ivory">Kapat</button>
+            <button onClick={() => setSel(null)} className="mt-4 text-xs text-mute hover:text-ivory">Close</button>
           </div>
         )}
       </div>

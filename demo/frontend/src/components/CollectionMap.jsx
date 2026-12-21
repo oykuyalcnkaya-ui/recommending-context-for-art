@@ -44,7 +44,7 @@ export default function CollectionMap({ engine, cur, byQid, visited, size, onOpe
   const matches = q.trim().length > 1 && data
     ? data.nodes.filter((n) => `${n.title} ${n.artist}`.toLocaleLowerCase('tr').includes(q.toLocaleLowerCase('tr'))).slice(0, 6) : []
 
-  if (!data) return <div className="grid h-full place-items-center text-mute">Koleksiyon haritası yükleniyor…</div>
+  if (!data) return <div className="grid h-full place-items-center text-mute">Loading the collection map…</div>
   return (
     <div className="relative h-full w-full">
       <ForceGraph3D
@@ -68,7 +68,7 @@ export default function CollectionMap({ engine, cur, byQid, visited, size, onOpe
         onEngineStop={() => { if (!sel) flyTo(cur, 2000) }}
       />
       <div className="absolute top-4 left-4 w-[min(320px,calc(100%-2rem))]">
-        <input id="map-search" type="search" value={q} onChange={(e) => setQ(e.target.value)} placeholder="Haritada eser ara"
+        <input id="map-search" type="search" value={q} onChange={(e) => setQ(e.target.value)} placeholder="Find an artwork on the map"
           className="w-full rounded-full border border-line bg-wall-2/90 px-4 py-2 text-[16px] backdrop-blur placeholder:text-mute focus:border-mute focus:outline-none" />
         {matches.length > 0 && (
           <div className="mt-2 overflow-hidden rounded-2xl border border-line bg-wall-2/95 backdrop-blur">
@@ -87,17 +87,17 @@ export default function CollectionMap({ engine, cur, byQid, visited, size, onOpe
           </span>
         ))}
         <span className="inline-flex items-center gap-1.5 rounded-full bg-wall-2/80 px-2.5 py-0.5 text-xs text-ivory">
-          <span className="h-1.5 w-1.5 rounded-full bg-ivory" />Gezdiklerin
+          <span className="h-1.5 w-1.5 rounded-full bg-ivory" />Visited
         </span>
       </div>
       {sel && (
         <div className="absolute right-4 bottom-4 w-[min(340px,calc(100%-2rem))] rounded-3xl border border-line bg-wall-2/95 p-5 shadow-2xl backdrop-blur">
-          <p className="text-xs text-mute">{sel.movement !== 'unknown' ? sel.movement : 'Akım bilinmiyor'}</p>
+          <p className="text-xs text-mute">{sel.movement !== 'unknown' ? sel.movement : 'Movement unknown'}</p>
           <h3 className="mt-1 font-display text-2xl leading-tight">{sel.title}</h3>
           <p className="mt-1 text-sm text-mute">{sel.artist}</p>
           <div className="mt-4 flex gap-2">
-            {byQid[sel.id] && <button onClick={() => onOpen(sel.id)} className="rounded-full bg-ivory px-4 py-2 text-sm font-medium text-wall">Bu esere git →</button>}
-            <button onClick={() => setSel(null)} className="rounded-full px-3 py-2 text-sm text-mute hover:text-ivory">Kapat</button>
+            {byQid[sel.id] && <button onClick={() => onOpen(sel.id)} className="rounded-full bg-ivory px-4 py-2 text-sm font-medium text-wall">Go to this artwork →</button>}
+            <button onClick={() => setSel(null)} className="rounded-full px-3 py-2 text-sm text-mute hover:text-ivory">Close</button>
           </div>
         </div>
       )}

@@ -1,12 +1,12 @@
-# Real-user study: put the app online and collect data
+# Real-user study: put the app online and collect data (app name: ArtContext, English UI)
 
 The study compares two groups. People in the **ON** group use the full model, which learns from every swipe. People in the **OFF** group see the same app, but their swipes do not change the model. The server puts each person in a group at random and keeps the two groups the same size. Nobody can tell which group they are in, because the app looks identical for both.
 
 What a participant does (about 10 minutes):
-1. Reads a short intro, ticks the consent box and, if they like, types a nickname. There is no login, name or email.
+1. Reads a short English intro, ticks the consent box and, if they like, types a nickname. There is no login, name or email.
 2. Answers the 3 onboarding questions.
 3. Sees **10 artworks**. The first one is one of the 9 survey artworks, and the app picks each next one. On each artwork they swipe or rate the cards, and they can move on at any time.
-4. Gives an optional 1–5 rating ("Kartlar ne kadar faydalıydı?") and an optional comment.
+4. Gives an optional 1–5 rating ("How useful were the cards?") and an optional comment.
 
 What gets saved: every artwork opened, every card shown and swiped (with its rank and score parts), every early skip, the time, the group and the final rating. Each person has a random code.
 
@@ -45,7 +45,7 @@ Render deploys from a GitHub repository, so the code has to be there first.
    Click **Apply** (or **Deploy Blueprint**).
 4. The first build takes about 5–10 minutes. Open the **baglam** service and watch **Logs**. It is ready when you see:
    ```
-   Bağlam API (final v2 (click-learned type prior)): 1112 artworks, 14378 cards loaded ...
+   ArtContext API (final v2 (click-learned type prior)): 1112 artworks, 14378 cards loaded ...
    Study data: Postgres (DATABASE_URL)
    Serving the app from /app/demo/frontend/dist
    ```
@@ -58,8 +58,8 @@ The normal demo (gallery, graph, level panel) is still available at `https://bag
 
 ## 3. Run the study
 
-- Send the participant link to 10–20 people (more is better). Each person should finish in one go. If they reload the page, they can press "Yarım kalan çalışmana devam et" to continue.
-- **Free-plan sleep:** after 15 minutes with no visitors, the service sleeps. The next visitor waits about a minute and sees "Sunucu uyanıyor…". No data is lost. If you run a session with a group, open the link yourself a minute before.
+- Send the participant link to 10–20 people (more is better). Each person should finish in one go. If they reload the page, they can press "Continue where you left off" to continue.
+- **Free-plan sleep:** after 15 minutes with no visitors, the service sleeps. The next visitor waits about a minute and sees "Waking up the server…". No data is lost. If you run a session with a group, open the link yourself a minute before.
 - **The free database is deleted 30 days after you create it**, with a 14-day grace period. Download the data (step 4) as soon as the study ends, and once in between to be safe.
 - If you change the code, commit and **Push origin** in GitHub Desktop. Render rebuilds and redeploys automatically, and the database keeps its data.
 
@@ -73,9 +73,9 @@ python demo/study/analyze_study.py --url https://baglam-xxxx.onrender.com --toke
 
 It downloads both CSV files and writes everything to `demo/study/study_results/`:
 - `study_report.md`: the results.
-  - ON vs OFF positive-swipe rate ("Tam bana göre" + "Daha derine"), with a 95% bootstrap CI and a permutation p-value.
+  - ON vs OFF positive-swipe rate ("Just right" + "Go deeper"), with a 95% bootstrap CI and a permutation p-value.
   - **Change from artworks 1–5 to 6–10 in each group**. This is the main personalisation test: both groups start with the same untrained model, and only ON learns.
-  - Depth-mismatch rate ("Çok basit" + "Önce temeller"), the top-ranked card only, skips, and the end rating.
+  - Depth-mismatch rate ("Too basic" + "Basics first"), the top-ranked card only, skips, and the end rating.
 - `by_artwork.csv` and `positive_by_artwork.png`: the rate at artwork 1, 2, …, 10 for each group.
 - `per_participant.csv`, `participants_raw.csv` and `events_raw.csv`: the raw data (comments are in `participants_raw.csv`).
 

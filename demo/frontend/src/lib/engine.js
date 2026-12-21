@@ -54,8 +54,9 @@ function offlineEngine(data) {
     progress: Object.fromEntries(data.artworks.map((a) => [a.qid, { shown: a.cards.filter((c) => user.seen.includes(c.code)).length, total: a.cards.length }])),
     seenContexts: Object.fromEntries(data.artworks.map((a) => [a.qid, a.cards.filter((c) => user.seen.includes(c.code)).map((c) => c.context_qid)])),
   })
-  const cards = (art) => recommend(art, user).map((c) => ({ ...c, lang: 'tr', why: { ...c.why, taste: 0, motif: 0, repeat: -c.why.penalty } }))
-  const arts = data.artworks.map((a) => ({ ...a, local: true, curated: true, total: a.cards.length, movement: movementOf(a) }))
+  const cards = (art) => recommend(art, user).map((c) => ({ ...c, wiki: wiki(c.context_qid), lang: 'en', why: { ...c.why, taste: 0, motif: 0, repeat: -c.why.penalty } }))
+  const wiki = (q) => `https://www.wikidata.org/wiki/Special:GoToLinkedPage/enwiki/${q}`
+  const arts = data.artworks.map((a) => ({ ...a, wiki: wiki(a.qid), local: true, curated: true, total: a.cards.length, movement: movementOf(a) }))
   return {
     mode: 'offline',
     async artworks() { return arts },
@@ -80,13 +81,13 @@ export async function probe(timeoutMs = 6000) {
     const t = setTimeout(() => ctl.abort(), timeoutMs)
     const r = await fetch(API + '/health', { signal: ctl.signal })
     clearTimeout(t)
-    if (r.status === 502 || r.status === 503 || r.status === 504) return { ok: false, reason: 'Backend çalışmıyor ya da 8000 portunda değil.' }
-    if (!r.ok) return { ok: false, reason: `Sunucu ${r.status} hatası verdi (${API}/health).` }
+    if (r.status === 502 || r.status === 503 || r.status === 504) return { ok: false, reason: 'The backend is not running, or not on port 8000.' }
+    if (!r.ok) return { ok: false, reason: `The server returned error ${r.status} (${API}/health).` }
     const info = await r.json().catch(() => null)
-    if (!info?.ok) return { ok: false, reason: `${API}/health beklenen yanıtı vermedi. Port 8000'de başka bir program mı çalışıyor?` }
+    if (!info?.ok) return { ok: false, reason: `${API}/health did not answer as expected. Is another program using port 8000?` }
     return { ok: true, info }
   } catch (e) {
-    return { ok: false, reason: e.name === 'AbortError' ? `${API} zamanında yanıt vermedi.` : `${API} adresine bağlanılamadı (sunucu çalışmıyor olabilir).` }
+    return { ok: false, reason: e.name === 'AbortError' ? `${API} did not answer in time.` : `Could not connect to ${API} (the server may not be running).` }
   }
 }
 

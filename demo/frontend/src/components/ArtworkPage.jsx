@@ -7,7 +7,7 @@ import { typeColor, typeName } from '../lib/theme'
 
 // `cards` = the engine's current ranking of this artwork's remaining cards (best first).
 // `study` (real-user test): { index, total } -> no graph, no scores, no 'learned' wording, same for both groups.
-export default function ArtworkPage({ art, cards: ranked, progress = { shown: 0, total: 5 }, busy, onFeedback, next, nextReason, onSkip, onGraph, study }) {
+export default function ArtworkPage({ art, cards: ranked, progress = { shown: 0, total: 5 }, busy, onFeedback, next, nextReason, onSkip, onGraph, study, onWiki }) {
   const top = ranked[0]
   const last = study && study.index >= study.total
 
@@ -36,15 +36,16 @@ export default function ArtworkPage({ art, cards: ranked, progress = { shown: 0,
           <h2 className="font-display text-[clamp(30px,4vw,48px)] leading-[1.05] font-semibold">{art.title}</h2>
           <p className="mt-1 text-ivory/75">{[art.artist, art.year].filter(Boolean).join(', ')}</p>
           <div className="mt-4 flex flex-wrap gap-2 text-sm">
-            {!study && <button onClick={onGraph} className="rounded-full bg-ivory/10 px-4 py-2 backdrop-blur hover:bg-ivory/20">Bilgi grafını keşfet</button>}
-            <span className="rounded-full px-1 py-2 text-ivory/50">{art.n_context} bağlam düğümü · {progress.total} kart</span>
+            {!study && <button onClick={onGraph} className="rounded-full bg-ivory/10 px-4 py-2 backdrop-blur hover:bg-ivory/20">Explore the knowledge graph</button>}
+            {art.wiki && <a href={art.wiki} target="_blank" rel="noopener noreferrer" onClick={() => onWiki?.(art, null)} className="rounded-full bg-ivory/10 px-4 py-2 backdrop-blur hover:bg-ivory/20">Read on Wikipedia ↗</a>}
+            <span className="rounded-full px-1 py-2 text-ivory/50">{art.n_context} context nodes · {progress.total} cards</span>
           </div>
         </div>
       </section>
 
       <section className="flex flex-col px-5 lg:min-h-0 lg:overflow-y-auto scrollbar-thin py-6 sm:px-8">
         <div className="flex items-center justify-between text-sm text-mute">
-          <span>Bu eser için {progress.shown} / {progress.total} kart</span>
+          <span>{progress.shown} / {progress.total} cards for this artwork</span>
           <div className="flex gap-1">
             {Array.from({ length: progress.total }, (_, i) => (
               <span key={i} className={`h-1.5 w-5 rounded-full ${i < progress.shown ? 'bg-ivory' : 'bg-line'}`} />
@@ -57,16 +58,16 @@ export default function ArtworkPage({ art, cards: ranked, progress = { shown: 0,
             {top ? (
               <>
                 {ranked.slice(1, 3).map((c, i) => <SwipeCard key={c.code + 'b'} card={c} depth={i + 1} />)}
-                <SwipeCard key={top.code} card={top} study={!!study} onFeedback={(k) => onFeedback(top, k)} />
+                <SwipeCard key={top.code} card={top} study={!!study} onWiki={(c) => onWiki?.(art, c)} onFeedback={(k) => onFeedback(top, k)} />
               </>
             ) : busy ? (
-              <div className="absolute inset-0 grid place-items-center rounded-[28px] border border-line bg-wall-2 text-mute">Kartlar sıralanıyor…</div>
+              <div className="absolute inset-0 grid place-items-center rounded-[28px] border border-line bg-wall-2 text-mute">Ranking the cards…</div>
             ) : (
               <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="absolute inset-0 grid place-items-center rounded-[28px] border border-dashed border-line p-8 text-center">
                 <div>
-                  <p className="font-display text-3xl">Bu eserin kartları bitti</p>
-                  {!study && <p className="mt-2 text-mute">Öğrendiklerimiz (seviyen, sevdiğin türler ve bağlamlar) sonraki eserlere taşınır.</p>}
-                  <button onClick={onSkip} className="mt-6 rounded-full bg-ivory px-6 py-3 font-medium text-wall">{last ? 'Bitir ve değerlendir →' : `Sıradaki: ${next?.title ?? 'eser'} →`}</button>
+                  <p className="font-display text-3xl">No more cards for this artwork</p>
+                  {!study && <p className="mt-2 text-mute">What we learned (your level, the card types and contexts you like) carries over to the next artworks.</p>}
+                  <button onClick={onSkip} className="mt-6 rounded-full bg-ivory px-6 py-3 font-medium text-wall">{last ? 'Finish and rate →' : `Next: ${next?.title ?? 'artwork'} →`}</button>
                 </div>
               </motion.div>
             )}
@@ -76,23 +77,23 @@ export default function ArtworkPage({ art, cards: ranked, progress = { shown: 0,
         {top && (
           <div className="mx-auto mt-6 w-full max-w-[480px]">
             <div className="grid grid-cols-3 gap-2">
-              <FbButton onClick={() => onFeedback(top, 'pass')} label="Geç" hint="←" />
-              <FbButton onClick={() => onFeedback(top, 'deep_dive')} label="Daha derine" hint="↑" accent="#6fa3e0" />
-              <FbButton onClick={() => onFeedback(top, 'just_right')} label="Tam bana göre" hint="→" accent="#8cc084" />
+              <FbButton onClick={() => onFeedback(top, 'pass')} label="Pass" hint="←" />
+              <FbButton onClick={() => onFeedback(top, 'deep_dive')} label="Go deeper" hint="↑" accent="#6fa3e0" />
+              <FbButton onClick={() => onFeedback(top, 'just_right')} label="Just right" hint="→" accent="#8cc084" />
             </div>
             <div className="mt-2 grid grid-cols-2 gap-2">
-              <FbButton small onClick={() => onFeedback(top, 'too_basic')} label="Çok basit" hint="1" />
-              <FbButton small onClick={() => onFeedback(top, 'need_basics')} label="Önce temeller" hint="2" />
+              <FbButton small onClick={() => onFeedback(top, 'too_basic')} label="Too basic" hint="1" />
+              <FbButton small onClick={() => onFeedback(top, 'need_basics')} label="Basics first" hint="2" />
             </div>
             <button onClick={onSkip} className="mt-3 w-full rounded-2xl border border-dashed border-line py-2.5 text-sm text-mute transition hover:border-mute hover:text-ivory">
-              {last ? <>Bu eserden sıkıldın mı? <span className="text-ivory">Bitir</span></> : <>Bu eserden sıkıldın mı? <span className="text-ivory">{next?.title}</span> eserine geç</>} <kbd className="ml-1 hidden rounded-md border border-line px-1.5 text-[11px] sm:inline">N</kbd>
+              {last ? <>Had enough of this artwork? <span className="text-ivory">Finish</span></> : <>Had enough of this artwork? Go to <span className="text-ivory">{next?.title}</span></>} <kbd className="ml-1 hidden rounded-md border border-line px-1.5 text-[11px] sm:inline">N</kbd>
             </button>
           </div>
         )}
 
         {!study && ranked.length > 1 && (
           <div className="mx-auto mt-6 w-full max-w-[480px]">
-            <p className="text-xs text-mute">Sıradaki kartlar (her kaydırmada yeniden sıralanır)</p>
+            <p className="text-xs text-mute">Next cards (re-ranked after every swipe)</p>
             <ol className="mt-2 space-y-1">
               {ranked.slice(1).map((c) => (
                 <motion.li layout key={c.code} className="flex items-center gap-3 rounded-xl px-3 py-2 text-sm odd:bg-wall-2">
@@ -135,10 +136,10 @@ function NextChip({ next, reason, onSkip }) {
     >
       <ArtImage art={next} compact className="h-12 w-12 shrink-0 rounded-xl object-cover" />
       <span>
-        <span className="block max-w-[110px] truncate text-[11px] text-ivory/60 sm:max-w-[180px]">{reason ? `Ortak bağlam: ${reason}` : 'Sıradaki eser'}</span>
+        <span className="block max-w-[110px] truncate text-[11px] text-ivory/60 sm:max-w-[180px]">{reason ? `Shared context: ${reason}` : 'Next artwork'}</span>
         <span className="block max-w-[110px] truncate sm:max-w-[180px] text-sm font-medium">{next.title}</span>
       </span>
-      <span className="ml-1 rounded-full bg-ivory px-3 py-1 text-xs font-medium text-wall">Sıradaki →</span>
+      <span className="ml-1 rounded-full bg-ivory px-3 py-1 text-xs font-medium text-wall">Next →</span>
     </motion.button>
   )
 }

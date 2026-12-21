@@ -53,6 +53,7 @@ export function studyEngine(nickname, resume = null) {
       return withCards(await post('/study/feedback', { pid, artwork: art.qid, row: card.row, event: kind, ms }))
     },
     skip: (art) => post('/study/skip', { pid, artwork: art.qid }),
+    wiki: (art, card) => post('/study/wiki', { pid, artwork: art.qid, row: card?.row ?? null }),
     async finish(usefulness, comment) {
       const r = await post('/study/finish', { pid, usefulness, comment })
       localStorage.removeItem(KEY)
