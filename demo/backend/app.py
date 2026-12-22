@@ -237,13 +237,14 @@ class DemoSession:
         return cards
 
     def l3_slot(self, art, parts):
-        """Depth guarantee (display rule, the same for both study groups; on unless BAGLAM_L3_SLOT=0).
+        """Depth guarantee (on unless BAGLAM_L3_SLOT=0). It reacts to swipes, so it is part of the feedback
+        loop and runs only when feedback is on (the study OFF group never gets it).
         Normally the order is the model's own (user level + prior + feedback). Only when the person keeps
         asking for depth on this artwork (at least 2 swipes so far, and more than half of them "More detail")
         and no L3 card has been shown here yet, the best-ranked L3 card is placed so that it is shown at the
         latest as the artwork's last (5th) card. Without this, L3 cards can stay out of the 5 cards, because the
         click-learned type prior gives technique and influence cards ~1% weight."""
-        if not L3_SLOT or parts.empty:
+        if not L3_SLOT or not self.feedback_on or parts.empty:   # reacts to swipes: feedback-ON only
             return parts
         shown = self.shown.get(art, [])
         if len(shown) < 2 or any(int(df.at[r, "layer"]) == 3 for r in shown):
