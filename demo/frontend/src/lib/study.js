@@ -36,7 +36,8 @@ export function studyEngine(nickname, resume = null) {
     start: resume?.start ?? null,
     async artworks() { return (await call('/artworks')).artworks },
     async onboard(answers) {
-      started ??= post('/study/start', { nickname, ...(answers ?? {}) }).then((r) => {
+      const force = new URLSearchParams(location.search).get('group')   // tests only: ?group=on or ?group=off
+      started ??= post('/study/start', { nickname, ...(answers ?? {}), ...(force === 'on' || force === 'off' ? { force_group: force } : {}) }).then((r) => {
         pid = r.pid
         this.start = r.start
         remember({ start: r.start })

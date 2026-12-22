@@ -533,6 +533,7 @@ def log_cards(d, art, cards):
 
 class StudyStartIn(BaseModel):
     nickname: Optional[str] = None
+    force_group: Optional[Literal["on", "off"]] = None   # for your own tests: open the app with ?group=on
     q1: Optional[int] = None
     q2: Optional[int] = None
     q3: Optional[int] = None
@@ -562,7 +563,7 @@ def study_start(body: StudyStartIn, request: Request):
     answers = None if body.q1 is None else (body.q1, body.q2 or 0, body.q3 or 1)
     pid = uuid.uuid4().hex[:10]
     with _assign_lock:
-        grp = assign_group()
+        grp = body.force_group or assign_group()
         start = random.choice([q for q in CURATED if q in ART_INDEX])
         d = DemoSession(answers, feedback_on=grp == "on")
         d.pid, d.grp, d.top_logged = pid, grp, set()
