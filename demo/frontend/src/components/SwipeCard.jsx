@@ -3,9 +3,19 @@ import { motion, useMotionValue, useTransform, animate } from 'framer-motion'
 import { TypeChip, LayerBadge } from './Badges'
 import { typeColor } from '../lib/theme'
 
-const firstSentences = (text, n = 2) => {
-  const parts = text.match(/[^.!?]+[.!?]+(\s|$)/g) ?? [text]
-  return parts.slice(0, n).join('').trim()
+// Short preview: whole sentences until about 30 words. A full stop after an abbreviation ("bapt.", "c.",
+// "abbr.", "St.", an initial like "J.") does not end a sentence, so names and dates are not cut in half.
+const ABBR = /(?:\b(?:bapt|abbr|c|ca|fl|b|d|St|Mt|Dr|Mr|Mrs|Jr|Sr|no|vol|ed|cf|e\.g|i\.e|approx)|\b[A-Z])\.$/
+const firstSentences = (text, minWords = 30) => {
+  const parts = text.split(/(?<=[.!?])\s+/)
+  let out = ''
+  for (const p of parts) {
+    out += (out ? ' ' : '') + p
+    const t = out.trim()
+    if (ABBR.test(t)) continue
+    if (t.split(/\s+/).length >= minWords) break
+  }
+  return out.trim()
 }
 
 // Top card of the deck. Drag right = just_right, left = pass, up = deep_dive.

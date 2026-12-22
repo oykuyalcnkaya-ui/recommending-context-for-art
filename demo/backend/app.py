@@ -44,6 +44,11 @@ import feedback_motifs as fm                    # noqa: E402  cell O (Session, m
 from final_model_v2 import FINAL_V2 as FINAL, final_prior_v2 as final_prior, start_level, TYPE_W  # noqa: E402
 MODEL_VERSION = "final v2 (click-learned type prior)" if TYPE_W else "final v2 WITHOUT type weights (type_prior_clicks.csv missing)"
 
+VARY = os.environ.get("BAGLAM_VARY", "1") == "1"         # see DemoSession.vary
+ERA_W = float(os.environ.get("BAGLAM_ERA_W", "0.05"))     # period spread in suggest_next
+LIKED_IN_A_ROW = os.environ.get("BAGLAM_LIKED_IN_A_ROW", "1") == "1"
+VARY_FRESH = VARY and os.environ.get("BAGLAM_VARY_FRESH", "0") == "1"   # off: it cancelled the ON-group taste effect
+VARY_NEXT = VARY and os.environ.get("BAGLAM_VARY_NEXT", "1") == "1"   # period / fresh-context terms in suggest_next
 L3_SLOT = os.environ.get("BAGLAM_L3_SLOT", "1") == "1"   # see DemoSession.l3_slot (user chose on, 2026-12-22)
 CARDS_PER_ARTWORK = fm.K                         # 5, as in the evaluation
 SESSION_KEYS = ("lam0", "lam_min", "decay", "lam_fixed", "sigma_l", "gamma_div", "max_per_type",
@@ -68,6 +73,13 @@ TR_LABEL = {}
 # English Wikipedia article titles (Wikidata sitelinks, cached in data/enwiki.json) for "Read on Wikipedia"
 _ENWIKI_JSON = Path(__file__).resolve().parent / "data" / "enwiki.json"
 ENWIKI = json.loads(_ENWIKI_JSON.read_text(encoding="utf-8")) if _ENWIKI_JSON.exists() else {}
+
+
+# Fuller display texts for context cards whose stored summary is only a few words (English Wikipedia leads,
+# fetched by demo/scripts/fill_thin_texts.py). Display only: the model's scores use the precomputed
+# S_text / S_PPR columns, never this text, so rankings and evaluation numbers do not change.
+_OVERRIDE_JSON = Path(__file__).resolve().parent / "data" / "card_text_override.json"
+CARD_TEXT = json.loads(_OVERRIDE_JSON.read_text(encoding="utf-8")) if _OVERRIDE_JSON.exists() else {}
 
 
 def wiki_url(qid):
@@ -135,6 +147,19 @@ SIM_NOART = (B_NOART * IDF) @ (B_NOART * IDF).T
 np.fill_diagonal(SIM_NOART, 0.0)
 ART_ARTIST = np.array([ARTIST.get(q, "") or f"?{q}" for q in ART_QIDS])
 ART_MOV = np.array([model.art_mov.get(q, "unknown") for q in ART_QIDS])
+def _year(q):
+    y = (META.get(q) or {}).get("year") or (CURATED.get(q) or {}).get("year")
+    try:
+        return float(str(y)[:5])
+    except (TypeError, ValueError):
+        return np.nan
+
+
+ART_YEAR = np.array([_year(q) for q in ART_QIDS])
+B_ALL = np.zeros((len(ART_QIDS), len(model.nodes)))   # artwork x context, every card (for tour variety)
+B_ALL[_a, model.node_id] = 1.0
+N_CTX_ART = B_ALL.sum(axis=1)
+NODE_INDEX = {c: j for j, c in enumerate(model.nodes)}
 HAS_IMAGE = np.array([bool((META.get(q) or {}).get("image_file")) or q in CURATED for q in ART_QIDS])
 
 
@@ -191,6 +216,9 @@ def card_payload(s, art, part):
                     or tmpl.format(x=label, artist=ARTIST.get(art, "the painter")))
         summary = str(r.get("summary_card") or "")
         summary = summary.split(": ", 1)[1] if summary.startswith(f"{label}: ") else summary
+        o = CARD_TEXT.get(r["context_qid"])
+        if o and len(o["text"].split()) > len(summary.split()):
+            summary = o["text"]
         lang = "en"
     return dict(
         code=str(row), row=row, context_qid=r["context_qid"], label=label, type=r["relation_type"],
@@ -231,10 +259,39 @@ class DemoSession:
         if left <= 0:
             return []
         _, parts = self.s.rank(art, k=None)            # all unseen cards, best first (greedy MMR)
+        parts = self.vary(art, parts, left)
         parts = self.l3_slot(art, parts)
         cards = [card_payload(self.s, art, p) for _, p in parts.head(left).iterrows()]
         self.last_rank = {c["row"]: (i + 1, c["why"]) for i, c in enumerate(cards)}
         return cards
+
+    def liked_contexts(self):
+        """Contexts the person gave positive feedback (Good fit / More detail). Empty when feedback is off."""
+        return {model.nodes[j] for j, w in self.s.node_w.items() if w > 0}
+
+    def vary(self, art, parts, left):
+        """Tour variety (display rule, identical for both study groups; off with BAGLAM_VARY=0): a context card
+        the person already saw on the previous artwork, or on 2 earlier artworks, is moved behind the others,
+        so it only comes back when this artwork has nothing else left. Stops e.g. "Romanticism" showing up on
+        artwork after artwork. The model's scores are unchanged; this only reorders what is displayed."""
+        if not VARY or parts.empty:
+            return parts
+        prev = self.visited[self.visited.index(art) - 1] if art in self.visited and self.visited.index(art) > 0 else None
+        last = {df.at[r, "context_qid"] for r in self.shown.get(prev, [])} if prev else set()
+        count = {}
+        for a_, rows in self.shown.items():
+            if a_ == art:
+                continue
+            for c_ in {df.at[r, "context_qid"] for r in rows}:
+                count[c_] = count.get(c_, 0) + 1
+        ctx = df.loc[parts["row"].astype(int), "context_qid"].to_numpy()
+        liked = self.liked_contexts()          # liked themes may come back, on up to 3 artworks
+        tired = np.array([(c_ in last and not LIKED_IN_A_ROW) or count.get(c_, 0) >= (3 if c_ in liked else 2)
+                          if c_ in liked else ((c_ in last) or count.get(c_, 0) >= 2) for c_ in ctx])
+        if not tired.any():
+            return parts
+        order = list(np.flatnonzero(~tired)) + list(np.flatnonzero(tired))
+        return parts.iloc[order]
 
     def l3_slot(self, art, parts):
         """Depth guarantee (on unless BAGLAM_L3_SLOT=0). It reacts to swipes, so it is part of the feedback
@@ -284,6 +341,19 @@ class DemoSession:
         for m_, k_ in movs.items():                    # spread the tour over movements
             score = score - 0.3 * k_ * (ART_MOV == m_)
         score = score - 5.0 * (ART_ARTIST == ARTIST.get(art, "?"))
+        if VARY_NEXT:                                  # spread the tour over periods (±40 years of earlier stops)
+            yrs = [ART_YEAR[ART_INDEX[q]] for q in self.visited if not np.isnan(ART_YEAR[ART_INDEX[q]])]
+            if yrs:
+                near = sum(np.abs(ART_YEAR - y) <= 40 for y in yrs)
+                score = score - ERA_W * np.nan_to_num(near)
+        if VARY_FRESH:                                 # prefer artworks with enough new contexts to show
+            seen_ctx = {df.at[r, "context_qid"] for rows in self.shown.values() for r in rows} - self.liked_contexts()
+            if seen_ctx:
+                seen_vec = np.zeros(len(model.nodes))
+                seen_vec[[NODE_INDEX[c_] for c_ in seen_ctx if c_ in NODE_INDEX]] = 1.0
+                old = (B_ALL @ seen_vec)
+                fresh = N_CTX_ART - old
+                score = score - 0.8 * (fresh < CARDS_PER_ARTWORK) - 0.4 * old / np.maximum(N_CTX_ART, 1)
         earlier = [ART_INDEX[q] for q in self.visited if q != art]
         if earlier:                                    # MMR over artworks: move away from earlier stops
             red = SIM_NOART[earlier].max(axis=0)
