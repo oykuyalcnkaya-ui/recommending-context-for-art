@@ -21,7 +21,7 @@ import meta  # noqa: E402  (User-Agent and certificate handling)
 import pandas as pd  # noqa: E402
 
 OUT = BACK / "data" / "card_text_override.json"
-SKIP = {"Q1137547"}   # Venus Anadyomene: its Wikidata page is Ingres's painting, not the subject
+SKIP = set()
 
 
 def get(url):
