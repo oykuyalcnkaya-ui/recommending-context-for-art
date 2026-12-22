@@ -44,7 +44,7 @@ import feedback_motifs as fm                    # noqa: E402  cell O (Session, m
 from final_model_v2 import FINAL_V2 as FINAL, final_prior_v2 as final_prior, start_level, TYPE_W  # noqa: E402
 MODEL_VERSION = "final v2 (click-learned type prior)" if TYPE_W else "final v2 WITHOUT type weights (type_prior_clicks.csv missing)"
 
-L3_SLOT = os.environ.get("BAGLAM_L3_SLOT", "0") == "1"   # see DemoSession.l3_slot
+L3_SLOT = os.environ.get("BAGLAM_L3_SLOT", "1") == "1"   # see DemoSession.l3_slot (user chose on, 2026-12-22)
 CARDS_PER_ARTWORK = fm.K                         # 5, as in the evaluation
 SESSION_KEYS = ("lam0", "lam_min", "decay", "lam_fixed", "sigma_l", "gamma_div", "max_per_type",
                 "eta_global", "eta_local", "generic_rule")
@@ -237,18 +237,24 @@ class DemoSession:
         return cards
 
     def l3_slot(self, art, parts):
-        """Depth slot (display rule, same for both study groups; off unless BAGLAM_L3_SLOT=1): if none of the
-        first cards of this artwork was an L3 (deep) card, the best-ranked L3 card is moved up so it is at
-        the latest the 3rd card shown. Without it L3 cards sit at places 4-5, because the click-learned type
-        prior gives technique and influence cards ~1% weight and the start level is at most 2."""
+        """Depth guarantee (display rule, the same for both study groups; on unless BAGLAM_L3_SLOT=0).
+        Normally the order is the model's own (user level + prior + feedback). Only when the person keeps
+        asking for depth on this artwork (at least 2 swipes so far, and more than half of them "More detail")
+        and no L3 card has been shown here yet, the best-ranked L3 card is placed so that it is shown at the
+        latest as the artwork's last (5th) card. Without this, L3 cards can stay out of the 5 cards, because the
+        click-learned type prior gives technique and influence cards ~1% weight."""
         if not L3_SLOT or parts.empty:
             return parts
         shown = self.shown.get(art, [])
-        if any(int(df.at[r, "layer"]) == 3 for r in shown):
+        if len(shown) < 2 or any(int(df.at[r, "layer"]) == 3 for r in shown):
             return parts
+        ev = [e["event"] for e in self.s.log if df.at[int(e["row"]), "artwork_qid"] == art]
+        if sum(e == "deep_dive" for e in ev) * 2 <= len(ev):
+            return parts
+        left = CARDS_PER_ARTWORK - len(shown)
         layers = df.loc[parts["row"].astype(int), "layer"].to_numpy()
         idx = np.flatnonzero(layers == 3)
-        target = max(0, 2 - len(shown))
+        target = left - 1                              # the artwork's last card
         if not len(idx) or idx[0] <= target:
             return parts
         order = list(range(len(parts)))
