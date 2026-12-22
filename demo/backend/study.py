@@ -147,3 +147,23 @@ class Store:
         e = self._rows("SELECT COUNT(*) AS n FROM events")
         return dict(storage=self.where, groups={r["grp"]: dict(n=int(r["n"]), finished=int(r["finished"])) for r in p},
                     events=int(e[0]["n"]))
+
+
+def _delete(self, pids):
+    """Remove participants and all their events (used by the /admin/reset page)."""
+    pids = list(pids)
+    if not pids:
+        return 0
+    marks = ", ".join("?" * len(pids))
+    self._exec(f"DELETE FROM events WHERE pid IN ({marks})", pids)
+    self._exec(f"DELETE FROM participants WHERE pid IN ({marks})", pids)
+    return len(pids)
+
+
+def _participants(self):
+    return self._rows("SELECT pid, nickname, grp, created_at, finished_at, n_artworks FROM participants "
+                      "ORDER BY created_at")
+
+
+Store.delete = _delete
+Store.participants = _participants

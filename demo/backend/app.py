@@ -25,7 +25,7 @@ from typing import Literal, Optional
 
 import numpy as np
 from fastapi import FastAPI, HTTPException, Request
-from fastapi.responses import PlainTextResponse
+from fastapi.responses import HTMLResponse, PlainTextResponse
 from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel
 
@@ -666,6 +666,49 @@ def export(table: Literal["participants", "events"], request: Request, token: st
 def export_summary(request: Request, token: str = ""):
     _check_token(request, token)
     return STORE.summary()
+
+
+# ------------------------------------------------------------------ admin: delete test runs
+@app.get("/admin/reset", response_class=HTMLResponse)
+def admin_reset_page(request: Request, token: str = ""):
+    """A small page that lists every participant and deletes the ticked ones (e.g. your own test runs)."""
+    _check_token(request, token)
+    import html as _h
+    import datetime as _dt
+    rows = STORE.participants()
+    fmt = lambda t: _dt.datetime.fromtimestamp(t).strftime("%d %b %H:%M") if t else "not finished"  # noqa: E731
+    trs = "".join(
+        f"<tr><td><input type=checkbox name=pid value='{_h.escape(r['pid'])}' checked></td>"
+        f"<td>{_h.escape(r['nickname'] or '(no nickname)')}</td><td>{r['grp']}</td>"
+        f"<td>{fmt(r['created_at'])}</td><td>{fmt(r['finished_at'])}</td><td>{r['n_artworks'] or ''}</td></tr>"
+        for r in rows)
+    body = (f"<h1>Study data: {len(rows)} participants</h1>"
+            "<p>Untick anyone who is a real participant. The ticked rows and all their swipes are deleted for good. "
+            f"To keep a copy first, download <a href='/export/participants.csv?token={_h.escape(token)}'>participants.csv</a>"
+            f" and <a href='/export/events.csv?token={_h.escape(token)}'>events.csv</a>.</p>"
+            f"<form method=post action='/admin/reset?token={_h.escape(token)}'>"
+            "<table><tr><th></th><th>Nickname</th><th>Group</th><th>Started</th><th>Finished</th><th>Artworks</th></tr>"
+            f"{trs}</table><p><label><input type=checkbox name=sure value=yes required> Yes, delete the ticked participants"
+            "</label></p><button>Delete</button></form>") if rows else "<h1>No participants yet. Nothing to delete.</h1>"
+    return HTMLResponse("<!doctype html><meta charset=utf-8><meta name=viewport content='width=device-width'>"
+                        "<title>Reset study data</title><style>body{font:16px system-ui;max-width:760px;margin:40px auto;"
+                        "padding:0 16px}td,th{padding:4px 10px;text-align:left;border-bottom:1px solid #ddd}"
+                        "button{font-size:16px;padding:8px 18px}</style>" + body)
+
+
+@app.post("/admin/reset", response_class=HTMLResponse)
+async def admin_reset(request: Request, token: str = ""):
+    _check_token(request, token)
+    from urllib.parse import parse_qs
+    form = parse_qs((await request.body()).decode("utf-8"))
+    if form.get("sure") != ["yes"]:
+        raise HTTPException(400, "Tick the confirmation box.")
+    pids = form.get("pid", [])
+    n = STORE.delete(pids)
+    for pid in pids:
+        STUDY_SESSIONS.pop(pid, None)
+    return HTMLResponse(f"<!doctype html><meta charset=utf-8><p style='font:16px system-ui;margin:40px'>Deleted {n} "
+                        f"participant(s). <a href='/admin/reset?token={token}'>Back</a></p>")
 
 
 # ------------------------------------------------------------------ built frontend (one server for everything)
