@@ -44,6 +44,7 @@ import feedback_motifs as fm                    # noqa: E402  cell O (Session, m
 from final_model_v2 import FINAL_V2 as FINAL, final_prior_v2 as final_prior, start_level, TYPE_W  # noqa: E402
 MODEL_VERSION = "final v2 (click-learned type prior)" if TYPE_W else "final v2 WITHOUT type weights (type_prior_clicks.csv missing)"
 
+L3_SLOT = os.environ.get("BAGLAM_L3_SLOT", "0") == "1"   # see DemoSession.l3_slot
 CARDS_PER_ARTWORK = fm.K                         # 5, as in the evaluation
 SESSION_KEYS = ("lam0", "lam_min", "decay", "lam_fixed", "sigma_l", "gamma_div", "max_per_type",
                 "eta_global", "eta_local", "generic_rule")
@@ -230,9 +231,29 @@ class DemoSession:
         if left <= 0:
             return []
         _, parts = self.s.rank(art, k=None)            # all unseen cards, best first (greedy MMR)
+        parts = self.l3_slot(art, parts)
         cards = [card_payload(self.s, art, p) for _, p in parts.head(left).iterrows()]
         self.last_rank = {c["row"]: (i + 1, c["why"]) for i, c in enumerate(cards)}
         return cards
+
+    def l3_slot(self, art, parts):
+        """Depth slot (display rule, same for both study groups; off unless BAGLAM_L3_SLOT=1): if none of the
+        first cards of this artwork was an L3 (deep) card, the best-ranked L3 card is moved up so it is at
+        the latest the 3rd card shown. Without it L3 cards sit at places 4-5, because the click-learned type
+        prior gives technique and influence cards ~1% weight and the start level is at most 2."""
+        if not L3_SLOT or parts.empty:
+            return parts
+        shown = self.shown.get(art, [])
+        if any(int(df.at[r, "layer"]) == 3 for r in shown):
+            return parts
+        layers = df.loc[parts["row"].astype(int), "layer"].to_numpy()
+        idx = np.flatnonzero(layers == 3)
+        target = max(0, 2 - len(shown))
+        if not len(idx) or idx[0] <= target:
+            return parts
+        order = list(range(len(parts)))
+        order.insert(target, order.pop(int(idx[0])))
+        return parts.iloc[order]
 
     def suggest_next(self, art):
         """Next artwork: related to this one through shared contexts (not counting the artist, which made the

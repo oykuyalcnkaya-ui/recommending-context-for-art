@@ -134,7 +134,7 @@ function Intro({ saved, onStart, onResume }) {
         <p className="mt-2 text-lg text-ivory/80">Context recommendations for understanding art</p>
         <div className="mt-6 space-y-3 text-[15px] leading-relaxed text-mute">
           <p>This short study is part of a course project for VBA343E Recommender Systems. It takes about <b className="text-ivory">10 minutes</b>.</p>
-          <p>First there are 3 short questions, then you will see <b className="text-ivory">10 paintings</b>. Each painting comes with a few context cards (the painter, the movement, history, technique…). Swipe each card or rate it with the buttons: <i>Just right</i>, <i>Go deeper</i>, <i>Pass</i>, <i>Too basic</i>, <i>Basics first</i>. If you get bored, you can move on to the next painting before finishing its cards.</p>
+          <p>First there are 3 short questions, then you will see <b className="text-ivory">10 paintings</b>. Each painting comes with a few context cards (the painter, the movement, history, technique…). Swipe each card or rate it with the buttons: <i>Good fit</i>, <i>More detail</i>, <i>Pass</i>, <i>Too basic</i>, <i>Basics first</i>. If you get bored, you can move on to the next painting before finishing its cards.</p>
           <p>No name, email or login is needed. Only your answers and which card you rated when are saved, anonymously under a random code, and used only for this course project. You can stop at any time.</p>
         </div>
         <label className="mt-6 block text-sm text-mute">Nickname (optional, don't use your real name)

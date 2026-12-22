@@ -12,7 +12,7 @@ Output (folder study_results/ next to this script, or --out):
     positive_by_artwork.png  chart (if matplotlib is installed)
 
 What is compared (unit = participant, so heavy swipers do not dominate):
-    positive swipe  = "Just right" (just_right) or "Go deeper" (deep_dive)
+    positive swipe  = "Good fit" (just_right) or "More detail" (deep_dive)
     depth mismatch  = "Basics first" (need_basics) or "Too basic" (too_basic)
     pass            = "Pass"
  1. Positive rate, ON minus OFF, with a bootstrap 95% CI over participants and a permutation p-value.

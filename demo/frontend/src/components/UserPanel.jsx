@@ -69,7 +69,7 @@ export default function UserPanel({ state, log, live, showMovement = true }) {
               <span key={m.label} className="rounded-full bg-wall-3 px-2.5 py-1 text-xs" style={{ opacity: 1 - i * 0.08 }}>{m.label}</span>
             ))}
           </div>
-          <p className="mt-2 text-xs leading-relaxed text-mute">Cards close in the graph to contexts you marked "Go deeper" move up on later artworks.</p>
+          <p className="mt-2 text-xs leading-relaxed text-mute">Cards close in the graph to contexts you marked "More detail" move up on later artworks.</p>
         </div>
       )}
 

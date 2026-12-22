@@ -73,7 +73,7 @@ python demo/study/analyze_study.py --url https://baglam-xxxx.onrender.com --toke
 
 It downloads both CSV files and writes everything to `demo/study/study_results/`:
 - `study_report.md`: the results.
-  - ON vs OFF positive-swipe rate ("Just right" + "Go deeper"), with a 95% bootstrap CI and a permutation p-value.
+  - ON vs OFF positive-swipe rate ("Good fit" + "More detail"), with a 95% bootstrap CI and a permutation p-value.
   - **Change from artworks 1–5 to 6–10 in each group**. This is the main personalisation test: both groups start with the same untrained model, and only ON learns.
   - Depth-mismatch rate ("Too basic" + "Basics first"), the top-ranked card only, skips, and the end rating.
 - `by_artwork.csv` and `positive_by_artwork.png`: the rate at artwork 1, 2, …, 10 for each group.
