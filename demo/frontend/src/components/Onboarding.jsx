@@ -26,33 +26,7 @@ function Choice({ active, onClick, title, desc }) {
   )
 }
 
-// Broad kinds of art for the "what do you want to see first?" choice (only picks the first artwork).
-const yr = (a) => Number(String(a.year).slice(0, 4)) || 0
-const NOT_FIRST = /Origine du monde/   // too explicit as an unchosen first artwork
-const GENRES = [
-  ['renaissance', 'Renaissance', 'Italy and the North, 1400s–1500s', (a) => /Renaissance|Mannerism|Venetian|Sienese|Gothic|Netherlandish/.test(a.movement)],
-  ['baroque', 'Baroque & Dutch Golden Age', 'Rembrandt, Vermeer, Rubens, 1600s', (a) => /Baroque|Golden Age|Caravagg|Rococo|^Classicism/.test(a.movement) && yr(a) < 1760],
-  ['romantic', 'Romanticism & Realism', 'Revolutions, landscapes, everyday life, 1750–1880', (a) => /Neoclassic|Romantic|[Rr]ealism|academic|Pre-Raphaelite|Hudson|Orientalism|English painting|Baroque/.test(a.movement) && yr(a) >= 1750 && yr(a) < 1900],
-  ['impressionism', 'Impressionism & after', 'Monet, Degas, Van Gogh, 1860–1900', (a) => /[Ii]mpression|pointillism|Pont-Aven|Japonisme|Symbolism/.test(a.movement) && yr(a) < 1910],
-  ['modern', 'Modern art', 'The 20th century', (a) => yr(a) >= 1900],
-]
-
-// First artwork for a genre: one of the best-connected works with a free image, picked at random.
-export function pickStart(artworks, genre, user) {
-  const withImg = (artworks ?? []).filter((a) => (a.image || a.local) && !NOT_FIRST.test(a.title_en ?? a.title))
-  const g = GENRES.find((x) => x[0] === genre)
-  if (!g) {
-    // "Not sure": beginners start with The Starry Night; others with a random survey artwork.
-    const starry = withImg.find((a) => /Starry Night/.test(a.title_en ?? a.title))
-    const curated = withImg.filter((a) => a.curated)
-    if ((user?.u0 ?? 1) < 1.5 || !curated.length) return (starry ?? withImg[0])?.qid
-    return curated[Math.floor(Math.random() * curated.length)].qid
-  }
-  const pool = withImg.filter(g[3]).sort((a, b) => (b.curated - a.curated) || (b.n_context - a.n_context)).slice(0, 12)
-  return pool.length ? pool[Math.floor(Math.random() * pool.length)].qid : withImg[0]?.qid
-}
-
-export default function Onboarding({ data, engine, onDone, study = false, artworks = null }) {
+export default function Onboarding({ data, engine, onDone, study = false }) {
   const [step, setStep] = useState(0)
   const [a, setA] = useState({ q1: null, q2: null, q3: null })
   const hero = data.artworks[0]
@@ -141,7 +115,7 @@ export default function Onboarding({ data, engine, onDone, study = false, artwor
                   </div>
                 </>
               ) : (
-                user ? <Result user={user} skipped={skipped} study={study} artworks={artworks} onStart={(start) => onDone(user, start)} onBack={() => { setSkipped(false); setStep(skipped ? 0 : 2) }} /> : <p className="text-mute">{slow ? 'The server is waking up, this can take up to a minute…' : 'Working out your level…'}</p>
+                user ? <Result user={user} skipped={skipped} study={study} onStart={() => onDone(user)} onBack={() => { setSkipped(false); setStep(skipped ? 0 : 2) }} /> : <p className="text-mute">{slow ? 'The server is waking up, this can take up to a minute…' : 'Working out your level…'}</p>
               )}
             </motion.div>
           </AnimatePresence>
@@ -151,9 +125,7 @@ export default function Onboarding({ data, engine, onDone, study = false, artwor
   )
 }
 
-function Result({ user, skipped, onStart, onBack, study, artworks }) {
-  const [genre, setGenre] = useState(null)
-  const ask = !study && artworks?.length > 0
+function Result({ user, skipped, onStart, onBack, study }) {
   const pct = ((user.u0 - 1) / 2) * 100
   const layer = Math.round(user.u0)
   return (
@@ -172,18 +144,9 @@ function Result({ user, skipped, onStart, onBack, study, artworks }) {
           ? `You will now see ${study.total ?? 10} artworks. For each one, swipe through its context cards and say whether each card suits you. You can move on to the next artwork at any time.`
           : "At first the cards mostly follow the artwork's strongest links in the knowledge graph. With every swipe the system learns a little more about you and re-ranks the cards for your level."}
       </p>
-      {ask && (
-        <div className="mt-8">
-          <p className="text-sm font-medium">What would you like to see first?</p>
-          <div className="mt-3 grid grid-cols-1 gap-2 sm:grid-cols-2">
-            {GENRES.map(([k, t, d]) => <Choice key={k} active={genre === k} onClick={() => setGenre(k)} title={t} desc={d} />)}
-            <Choice active={genre === 'any'} onClick={() => setGenre('any')} title="Not sure, you pick" desc="We choose a good first artwork for your level" />
-          </div>
-        </div>
-      )}
       <div className="mt-8 flex justify-between">
         <button onClick={onBack} className="rounded-full px-5 py-3 text-mute">Back</button>
-        <button disabled={ask && !genre} onClick={() => onStart(ask ? pickStart(artworks, genre, user) : null)} className="rounded-full bg-ivory px-6 py-3 font-medium text-wall disabled:opacity-30">Start exploring</button>
+        <button onClick={onStart} className="rounded-full bg-ivory px-6 py-3 font-medium text-wall">Start exploring</button>
       </div>
     </div>
   )

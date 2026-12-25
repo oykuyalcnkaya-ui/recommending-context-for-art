@@ -21,6 +21,7 @@ export default function App() {
   const [skips, setSkips] = useState([])
   const [view, setView] = useState('artwork')
   const [cur, setCur] = useState(null)
+  const [chosen, setChosen] = useState(false)   // false until the person opens an artwork (the app starts on the gallery)
   const [panel, setPanel] = useState(false)
   const req = useRef(0)
   const [server, setServer] = useState(null)      // latest /health answer (live) or probe result (offline)
@@ -54,12 +55,12 @@ export default function App() {
   // (Re)load the ranked cards whenever the artwork changes.
   const started = state !== null
   useEffect(() => {
-    if (!engine || !started || !art) return
+    if (!engine || !started || !art || !chosen) return
     const id = ++req.current
     setBusy(true)
     engine.recommend(art).then((r) => { if (id === req.current) { setCards(r.cards); setState(r.state); setError(null) } })
       .catch((e) => setError(e.message)).finally(() => id === req.current && setBusy(false))
-  }, [engine, started, art])
+  }, [engine, started, art, chosen])
 
   const onFeedback = useCallback((card, kind) => {
     if (busy) return
@@ -74,7 +75,15 @@ export default function App() {
   const next = !state || !art ? null
     : state.next ? { art: byQid[state.next.qid], reason: state.next.reason }
     : { art: artworks[nextArtwork(data, state.progress, idx)], reason: null }
-  const go = (qid) => setCur(qid)
+  const go = (qid) => { setCur(qid); setChosen(true) }
+  // Artwork or Graph tab before any artwork was picked: a random artwork that has a free image.
+  const openView = (k) => {
+    if (k !== 'gallery' && !chosen) {
+      const pool = artworks.filter((a) => a.image || a.local)
+      go(pool[Math.floor(Math.random() * pool.length)].qid)
+    }
+    setView(k)
+  }
   const onSkip = () => {
     const p = progressOf(art)
     if (p.shown < p.total) setSkips((s) => [{ n: `skip-${s.length}`, card: art.title, type: null, kind: 'skip_artwork', before: state.uEff, after: state.uEff }, ...s])
@@ -86,7 +95,7 @@ export default function App() {
 
   const banner = <ServerBanner engine={engine} server={server} />
   if (!engine || !art) return <div className="grid h-full place-items-center text-mute">Checking the server…</div>
-  if (!state) return <div className="flex h-full flex-col">{banner}<div className="min-h-0 flex-1 overflow-y-auto"><Onboarding data={data} engine={engine} artworks={engine.mode === 'live' ? artworks : null} onDone={(u, start) => { if (start) setCur(start); setState(u) }} /></div></div>
+  if (!state) return <div className="flex h-full flex-col">{banner}<div className="min-h-0 flex-1 overflow-y-auto"><Onboarding data={data} engine={engine} onDone={(u) => { setState(u); setView('gallery') }} /></div></div>
 
   const log = [...skips, ...state.log].slice(0, 30)
   const nav = [['gallery', 'Gallery'], ['artwork', 'Artwork'], ['graph', 'Graph']]
@@ -96,7 +105,7 @@ export default function App() {
         <span className="font-display text-xl font-semibold sm:text-2xl">ArtContext</span>
         <nav className="flex gap-1 rounded-full bg-wall-2 p-1 text-sm">
           {nav.map(([k, t]) => (
-            <button key={k} onClick={() => setView(k)} className={`rounded-full px-3 py-1.5 sm:px-4 ${view === k ? 'bg-ivory text-wall' : 'text-mute hover:text-ivory'}`}>{t}</button>
+            <button key={k} onClick={() => openView(k)} className={`rounded-full px-3 py-1.5 sm:px-4 ${view === k ? 'bg-ivory text-wall' : 'text-mute hover:text-ivory'}`}>{t}</button>
           ))}
         </nav>
         <span title={engine.mode === 'live' ? 'Recommendations come from the final model on the FastAPI server' : 'No server found: using the simple in-browser model and the 9 survey artworks'}
@@ -104,7 +113,7 @@ export default function App() {
           <span className={`h-1.5 w-1.5 rounded-full ${engine.mode === 'live' ? 'bg-[#8cc084]' : 'bg-mute'}`} />
           {engine.mode === 'live' ? `Live model · ${artworks.length} artworks` : 'Offline demo · 9 artworks'}
         </span>
-        {view !== 'gallery' && (
+        {view !== 'gallery' && chosen && (
           <div className="ml-auto hidden items-center gap-2 text-sm sm:flex">
             <button onClick={() => step(-1)} className="rounded-full px-3 py-1.5 text-mute hover:text-ivory" aria-label="Previous artwork">←</button>
             <span className="text-mute">{idx + 1} / {artworks.length}</span>
@@ -118,7 +127,7 @@ export default function App() {
 
       <div className="flex min-h-0 flex-1">
         <main className="flex min-h-0 min-w-0 flex-1 flex-col overflow-x-hidden overflow-y-auto lg:overflow-hidden">
-          {view === 'gallery' && <Gallery artworks={artworks} progress={state.progress} visited={state.visited} current={cur} onPick={(q) => { go(q); setView('artwork') }} />}
+          {view === 'gallery' && <Gallery artworks={artworks} progress={state.progress} visited={state.visited} current={chosen ? cur : null} onPick={(q) => { go(q); setView('artwork') }} />}
           {view === 'artwork' && <ArtworkPage art={art} cards={cards} progress={progressOf(art)} busy={busy} onFeedback={onFeedback} next={next?.art} nextReason={next?.reason} onSkip={onSkip} onGraph={() => setView('graph')} />}
           {view === 'graph' && <GraphView engine={engine} art={art} byQid={byQid} seenContexts={state.seenContexts} cards={cards} visited={state.visited} onPick={go} onOpen={(q) => { go(q); setView('artwork') }} onBack={() => setView('artwork')} />}
         </main>
