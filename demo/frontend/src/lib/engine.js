@@ -24,22 +24,29 @@ function liveState(s) {
 
 function liveEngine() {
   let sid = null
+  let answers = null
+  // The server keeps demo sessions in memory, so a restart (redeploy, or the free plan waking up) forgets them.
+  // Then start a new session with the same onboarding answers and carry on (what was learned so far is lost).
+  const lost = (e) => /: 404 .*Unknown session/.test(String(e?.message))
+  const renew = async () => { sid = (await call('/onboard', { method: 'POST', body: JSON.stringify(answers ?? {}) })).session_id }
+  const withSession = async (fn) => { try { return await fn() } catch (e) { if (!lost(e)) throw e; await renew(); return fn() } }
   return {
     mode: 'live',
     async artworks() { return (await call('/artworks')).artworks },
     graph: (art) => call(`/graph?artwork=${art.qid}`),
     collection: () => call('/collection'),
-    async onboard(answers) {
+    async onboard(a) {
+      answers = a ?? null
       const r = await call('/onboard', { method: 'POST', body: JSON.stringify(answers ?? {}) })
       sid = r.session_id
       return liveState(r.state)
     },
     async recommend(art) {
-      const r = await call(`/recommend?session_id=${sid}&artwork=${art.qid}`)
+      const r = await withSession(() => call(`/recommend?session_id=${sid}&artwork=${art.qid}`))
       return { cards: r.cards, state: liveState(r.state) }
     },
     async feedback(art, card, kind) {
-      const r = await call('/feedback', { method: 'POST', body: JSON.stringify({ session_id: sid, artwork: art.qid, row: card.row, event: kind }) })
+      const r = await withSession(() => call('/feedback', { method: 'POST', body: JSON.stringify({ session_id: sid, artwork: art.qid, row: card.row, event: kind }) }))
       return { cards: r.cards, state: liveState(r.state) }
     },
   }
