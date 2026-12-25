@@ -54,6 +54,8 @@ L3_SLOT = os.environ.get("BAGLAM_L3_SLOT", "1") == "1"   # see DemoSession.l3_sl
 CARDS_PER_ARTWORK = fm.K                         # 5, as in the evaluation
 # Generic material cards (oil paint, canvas, panel) are not shown in the app (BAGLAM_HIDE_GENERIC=0 shows them).
 HIDE_GENERIC = os.environ.get("BAGLAM_HIDE_GENERIC", "1") != "0"
+# After this many "Not interested" on one context (e.g. Victorian era), its cards are no longer shown (0 = never).
+NOT_INTERESTED_HIDE = int(os.environ.get("BAGLAM_NOT_INTERESTED_HIDE", 2)) or 10**9
 SESSION_KEYS = ("lam0", "lam_min", "decay", "lam_fixed", "sigma_l", "gamma_div", "max_per_type",
                 "eta_global", "eta_local", "generic_rule")
 
@@ -258,6 +260,7 @@ class DemoSession:
         self.visited = []               # artworks opened, in order
         self.shown = {}                 # artwork -> card rows the user reacted to
         self.limit = {}                 # artwork -> cards allowed (5, +5 per "Show more cards")
+        self.not_interested = {}        # context qid -> "Not interested" count; at NOT_INTERESTED_HIDE its cards stop appearing
         self.history = [dict(n=0, u=self.u0)]
         self.log = []
         self.last_rank = {}             # row -> (rank, score parts) of the last list sent to the app
@@ -272,8 +275,18 @@ class DemoSession:
         if art not in self.visited:
             self.visited.append(art)
 
+    def available(self, art):
+        """Cards this artwork can still show: minus contexts the person marked Not interested (unless already seen)."""
+        dropped = {c for c, n in self.not_interested.items() if n >= NOT_INTERESTED_HIDE}
+        if not dropped:
+            return N_SHOWABLE[art]
+        seen = set(self.shown.get(art, []))
+        gone = sum(1 for r in model.rows[art] if int(r) not in seen and df.at[int(r), "context_qid"] in dropped
+                   and not (HIDE_GENERIC and model.generic[int(r)]))
+        return N_SHOWABLE[art] - gone
+
     def total(self, art):
-        return min(self.limit.get(art, CARDS_PER_ARTWORK), N_SHOWABLE[art])
+        return min(self.limit.get(art, CARDS_PER_ARTWORK), self.available(art))
 
     def ranked(self, art):
         left = self.total(art) - len(self.shown.get(art, []))
@@ -282,6 +295,9 @@ class DemoSession:
         _, parts = self.s.rank(art, k=None)            # all unseen cards, best first (greedy MMR)
         if HIDE_GENERIC and not parts.empty:
             parts = parts[~model.generic[parts["row"].astype(int).to_numpy()]]
+        dropped = {c for c, n in self.not_interested.items() if n >= NOT_INTERESTED_HIDE}
+        if dropped and not parts.empty:
+            parts = parts[~df.loc[parts["row"].astype(int), "context_qid"].isin(dropped).to_numpy()]
         parts = self.vary(art, parts, left)
         parts = self.l3_slot(art, parts)
         cards = [card_payload(self.s, art, p) for _, p in parts.head(left).iterrows()]
@@ -407,7 +423,7 @@ class DemoSession:
             p_type={str(t): float(p) for t, p in zip(model.types, s.p_type)},
             motifs=self.motifs(),
             history=self.history[-40:], log=self.log[:30],
-            progress={a: dict(shown=len(self.shown.get(a, [])), total=self.total(a), available=N_SHOWABLE[a])
+            progress={a: dict(shown=len(self.shown.get(a, [])), total=self.total(a), available=self.available(a))
                       for a in {*self.shown, art}},
             seen_contexts={a: [df.at[r, "context_qid"] for r in rows] for a, rows in self.shown.items()},
             visited=self.visited, next=self.suggest_next(art),
@@ -424,6 +440,9 @@ def apply_feedback(d, art, row, event):
     d.s.feedback(row, event)                         # seen filter + depth, type taste, node motif updates
     d.s._nodes_this_art.add(int(model.node_id[row]))
     d.shown.setdefault(art, []).append(row)
+    if event == "pass" and d.feedback_on:            # "Not interested" (feedback-ON sessions only)
+        c = df.at[row, "context_qid"]
+        d.not_interested[c] = d.not_interested.get(c, 0) + 1
     after = d.s.u_eff(art)
     d.history.append(dict(n=len(d.history), u=after))
     r = df.loc[row]

@@ -83,7 +83,7 @@ export default function ArtworkPage({ art, cards: ranked, progress = { shown: 0,
         {top && (
           <div className="mx-auto mt-6 w-full max-w-[480px]">
             <div className="grid grid-cols-3 gap-2">
-              <FbButton onClick={() => onFeedback(top, 'pass')} label="Pass" hint="←" />
+              <FbButton onClick={() => onFeedback(top, 'pass')} label="Not interested" hint="←" />
               <FbButton onClick={() => onFeedback(top, 'deep_dive')} label="More detail" hint="↑" accent="#6fa3e0" />
               <FbButton onClick={() => onFeedback(top, 'just_right')} label="Good fit" hint="→" accent="#8cc084" />
             </div>

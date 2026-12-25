@@ -69,7 +69,7 @@ export default function SwipeCard({ card, onFeedback, depth = 0, study = false, 
     >
       <div className="pointer-events-none absolute inset-0" style={{ background: `radial-gradient(120% 60% at 0% 0%, ${c}26, transparent 60%)` }} />
       <Stamp o={likeO} text="Good fit" cls="left-6 top-6 -rotate-6 border-[#8cc084] text-[#8cc084]" />
-      <Stamp o={passO} text="Pass" cls="right-6 top-6 rotate-6 border-mute text-mute" />
+      <Stamp o={passO} text="Not interested" cls="right-6 top-6 rotate-6 border-mute text-mute" />
       <Stamp o={deepO} text="More detail" cls="left-1/2 bottom-8 -translate-x-1/2 border-[#6fa3e0] text-[#6fa3e0]" />
 
       <div className="relative flex min-h-0 flex-1 flex-col pt-7">

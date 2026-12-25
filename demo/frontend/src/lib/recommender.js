@@ -52,7 +52,7 @@ export const FEEDBACK = {
   deep_dive:   { tr: 'More detail',   key: 'ArrowUp' },
   too_basic:   { tr: 'Too basic',     key: '1' },
   need_basics: { tr: 'Basics first',  key: '2' },
-  pass:        { tr: 'Pass',          key: 'ArrowLeft' },
+  pass:        { tr: 'Not interested',          key: 'ArrowLeft' },
   skip_artwork:{ tr: 'Artwork skipped', key: 'n' },
 }
 
