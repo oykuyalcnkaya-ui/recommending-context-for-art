@@ -53,7 +53,7 @@ export default function ArtworkPage({ art, cards: ranked, progress = { shown: 0,
           </div>
         </div>
 
-        <div className="relative mx-auto mt-5 h-[min(560px,62vh)] w-full max-w-[480px]">
+        <div className="relative mx-auto mt-5 h-[min(560px,62vh)] min-h-[440px] w-full max-w-[480px] shrink-0">
           <AnimatePresence>
             {top ? (
               <>

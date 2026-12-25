@@ -22,9 +22,9 @@ export function artImage(n) {
   return imgCache.get(n.id)
 }
 
-// Explore view. "Komşuluk" (2B / 3B): the current artwork, its contexts and its most related artworks
+// Explore view. "Neighbourhood" (2D / 3D): the current artwork, its contexts and its most related artworks
 // (shared contexts); every artwork you open is added, so the graph grows as you travel.
-// "Koleksiyon": all artworks as one 3D map, linked to their most related artworks.
+// "Collection": all artworks as one 3D map, linked to their most related artworks.
 export default function GraphView({ engine, art, byQid, seenContexts = {}, cards = [], visited = [], onPick, onOpen, onBack }) {
   const wrap = useRef(null)
   const fg = useRef(null)

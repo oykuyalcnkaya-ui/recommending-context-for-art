@@ -27,7 +27,7 @@ export default function UserPanel({ state, log, live, showMovement = true }) {
         <div className="mt-2 flex justify-between text-[11px] text-mute"><span>L1</span><span>L2</span><span>L3</span></div>
         <div className="mt-3 grid grid-cols-3 gap-2 text-center text-xs">
           <Stat k="Start" v={user.u0.toFixed(2)} />
-          <Stat k="Genel" v={user.uGlobal.toFixed(2)} />
+          <Stat k="Overall" v={user.uGlobal.toFixed(2)} />
           <Stat k="In this movement" v={(local >= 0 ? '+' : '') + local.toFixed(2)} />
         </div>
       </div>

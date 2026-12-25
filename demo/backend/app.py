@@ -15,6 +15,7 @@ Model pieces (nothing in final/, feedback/ or ablation/ is changed, they are imp
 """
 import json
 import os
+import re
 import random
 import time
 import sys
@@ -198,6 +199,16 @@ RELATION_OVERRIDE = {   # Wikidata lists Expressionism as a "genre" of The Starr
 }
 
 
+_PAREN_GAPS = [(re.compile(r"\(\s*[;,]\s*"), "("), (re.compile(r"\s*\(\s*\)"), ""), (re.compile(r"\s{2,}"), " "), (re.compile(r"\s+;"), ";")]
+
+
+def tidy_text(text):
+    """Wikipedia leads lose audio/respelling bits, leaving "( ; Spanish: ...)" or "( )": tidy those up."""
+    for rx, rep in _PAREN_GAPS:
+        text = rx.sub(rep, text)
+    return text.strip()
+
+
 def card_payload(s, art, part):
     """One card: Turkish texts when the survey has them, otherwise template + English Wikipedia summary."""
     row = int(part["row"])
@@ -219,6 +230,7 @@ def card_payload(s, art, part):
         o = CARD_TEXT.get(r["context_qid"])
         if o and len(o["text"].split()) > len(summary.split()):
             summary = o["text"]
+        summary = tidy_text(summary)
         lang = "en"
     return dict(
         code=str(row), row=row, context_qid=r["context_qid"], label=label, type=r["relation_type"],
