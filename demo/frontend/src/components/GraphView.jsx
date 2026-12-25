@@ -36,6 +36,15 @@ export default function GraphView({ engine, art, byQid, seenContexts = {}, cards
   const [mode, setMode] = useState('2d')
   const [tour, setTour] = useState(false)
   const [loading, setLoading] = useState(false)
+  const [types, setTypes] = useState(() => new Set())   // legend filter: highlight these card types (empty = all normal)
+  const toggleType = (t) => setTypes((old) => { const n = new Set(old); n.has(t) ? n.delete(t) : n.add(t); return n })
+  // Click = move the graph to that artwork; double-click (or a second click on it) = open its cards.
+  const lastClick = useRef({ id: null, t: 0 })
+  const clickArt = (id) => {
+    const now = Date.now(), l = lastClick.current
+    lastClick.current = { id, t: now }
+    if (l.id === id && now - l.t < 450) { setTour(false); onOpen(id) } else onPick(id)
+  }
   const cur = art.qid
 
   // Load the neighbourhood of the current artwork and merge it into what is already on screen
@@ -98,6 +107,8 @@ export default function GraphView({ engine, art, byQid, seenContexts = {}, cards
   const isMine = (n) => n.kind === 'ctx' && (n.owners ?? []).includes(cur)
   const isCard = (n) => isMine(n) && hi.has(n.id)
   const wasVisited = new Set(visited)
+  const filtering = types.size > 0
+  const onType = (n) => !filtering || types.has(n.type)
 
   const drawArt = (n, ctx, k) => {
     const isCur = n.id === cur
@@ -134,8 +145,11 @@ export default function GraphView({ engine, art, byQid, seenContexts = {}, cards
     const c = typeColor(n.type)
     const active = hover === n || sel === n
     ctx.beginPath(); ctx.arc(n.x, n.y, r, 0, 2 * Math.PI)
-    ctx.fillStyle = mine ? (card ? c : c + '88') : active ? c + '99' : DIM
+    ctx.save()
+    if (!onType(n) && !active) ctx.globalAlpha = 0.15
+    ctx.fillStyle = mine ? (card ? c : c + '88') : active ? c + '99' : filtering && onType(n) ? c + 'aa' : DIM
     ctx.fill()
+    ctx.restore()
     if (card) { ctx.lineWidth = 2 / k; ctx.strokeStyle = seen.has(n.id) ? '#f3efe7' : c; ctx.stroke() }
     if (active) { ctx.beginPath(); ctx.arc(n.x, n.y, r + 4, 0, 2 * Math.PI); ctx.lineWidth = 1.5 / k; ctx.strokeStyle = '#f3efe7'; ctx.stroke() }
     if ((mine && ((card && k > 0.7) || k > 1.6)) || active || (n.owners?.length > 1 && k > 1.3)) {
@@ -180,8 +194,14 @@ export default function GraphView({ engine, art, byQid, seenContexts = {}, cards
         </div>
         {mode !== 'map' && (
           <div className="flex w-full flex-wrap gap-1.5">
-            {Object.keys(TYPES).map((t) => <TypeChip key={t} type={t} />)}
-            <span className="ml-1 self-center text-xs text-mute">White rings mark artworks you visited{loading ? ' · loading…' : ''}</span>
+            {Object.keys(TYPES).map((t) => (
+              <button key={t} onClick={() => toggleType(t)} title="Click to highlight these links; click more types to combine"
+                className={`rounded-full transition ${types.has(t) ? 'ring-2 ring-ivory ring-offset-2 ring-offset-wall' : filtering ? 'opacity-40 hover:opacity-80' : 'hover:brightness-125'}`}>
+                <TypeChip type={t} />
+              </button>
+            ))}
+            {filtering && <button onClick={() => setTypes(new Set())} className="rounded-full px-2 text-xs text-mute underline underline-offset-4 hover:text-ivory">Clear</button>}
+            <span className="ml-1 self-center text-xs text-mute">{filtering ? 'Highlighting the chosen link types' : 'Click a type to highlight its links'} · double-click an artwork to open its cards · white rings mark visited artworks{loading ? ' · loading…' : ''}</span>
           </div>
         )}
       </div>
@@ -195,10 +215,14 @@ export default function GraphView({ engine, art, byQid, seenContexts = {}, cards
             backgroundColor="rgba(0,0,0,0)"
             nodeCanvasObject={draw}
             nodePointerAreaPaint={(n, color, ctx) => { ctx.fillStyle = color; ctx.beginPath(); ctx.arc(n.x, n.y, n.kind === 'art' ? (n.id === cur ? 46 : 24) : 6 + n.prior * 8, 0, 2 * Math.PI); ctx.fill() }}
-            linkColor={(l) => (l.owner === cur ? typeColor(l.target.type) + (isCard(l.target) ? 'cc' : '55') : '#26303a')}
-            linkWidth={(l) => (l.owner === cur ? (isCard(l.target) ? 1.8 : 0.8) : 0.5)}
+            linkColor={(l) => filtering
+              ? (onType(l.target) ? typeColor(l.target.type) + (l.owner === cur ? 'ff' : '99') : '#1c232a')
+              : (l.owner === cur ? typeColor(l.target.type) + (isCard(l.target) ? 'cc' : '55') : '#26303a')}
+            linkWidth={(l) => filtering
+              ? (onType(l.target) ? (l.owner === cur ? 3 : 1.4) : 0.3)
+              : (l.owner === cur ? (isCard(l.target) ? 1.8 : 0.8) : 0.5)}
             onNodeHover={setHover}
-            onNodeClick={(n) => (n.kind === 'art' ? onPick(n.id) : setSel(n))}
+            onNodeClick={(n) => (n.kind === 'art' ? clickArt(n.id) : setSel(n))}
             onBackgroundClick={() => setSel(null)}
             autoPauseRedraw={false}
             cooldownTicks={200}
@@ -206,9 +230,15 @@ export default function GraphView({ engine, art, byQid, seenContexts = {}, cards
         ) : (
           <Suspense fallback={<div className="grid h-full place-items-center text-mute">Loading the 3D view…</div>}>
             {mode === '3d'
-              ? <Graph3D graph={graph} cur={cur} size={size} seen={seen} isCard={isCard} visited={wasVisited} onPick={onPick} onSelect={setSel} />
+              ? <Graph3D graph={graph} cur={cur} size={size} seen={seen} isCard={isCard} visited={wasVisited} onPick={clickArt} onSelect={setSel} types={types} />
               : <CollectionMap engine={engine} cur={cur} byQid={byQid} visited={wasVisited} size={size} onOpen={onOpen} />}
           </Suspense>
+        )}
+        {mode !== 'map' && (
+          <button onClick={() => { setTour(false); onOpen(cur) }}
+            className="absolute bottom-4 left-4 rounded-full bg-ivory px-5 py-2.5 text-sm font-medium text-wall shadow-xl hover:bg-white">
+            Open the cards of {art.title.length > 32 ? art.title.slice(0, 31) + '…' : art.title} →
+          </button>
         )}
         {sel && mode !== 'map' && (
           <div className="absolute right-4 bottom-4 w-[min(360px,calc(100%-2rem))] rounded-3xl border border-line bg-wall-2/95 p-5 shadow-2xl backdrop-blur">

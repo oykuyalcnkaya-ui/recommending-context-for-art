@@ -40,7 +40,9 @@ function makeTexture(a, onReady) {
 }
 
 // 3D version of the shared graph: orbit with the mouse, scroll to zoom, click an artwork to fly to it.
-export default function Graph3D({ graph, cur, size, seen, isCard, visited, onPick, onSelect }) {
+export default function Graph3D({ graph, cur, size, seen, isCard, visited, onPick, onSelect, types = new Set() }) {
+  const filtering = types.size > 0
+  const onType = (n) => !filtering || types.has(n.type)
   const fg = useRef(null)
 
   useEffect(() => {
@@ -101,14 +103,14 @@ export default function Graph3D({ graph, cur, size, seen, isCard, visited, onPic
       showNavInfo={false}
       controlType="orbit"
       nodeThreeObject={nodeObject}
-      nodeColor={(n) => (n.kind === 'ctx' ? ((n.owners ?? []).includes(cur) ? typeColor(n.type) : DIM) : '#fff')}
+      nodeColor={(n) => (n.kind === 'ctx' ? (filtering && !onType(n) ? '#20272e' : (n.owners ?? []).includes(cur) || filtering ? typeColor(n.type) : DIM) : '#fff')}
       nodeOpacity={0.9}
       nodeVal={(n) => (n.kind === 'ctx' ? 0.6 + n.prior * 3 + ((n.owners?.length ?? 0) > 1 ? 1.5 : 0) : 1)}
       nodeResolution={12}
       nodeLabel={(n) => (n.kind === 'ctx' ? `<div style="font:13px Inter Variable,sans-serif;background:#171d23;color:#f3efe7;padding:4px 8px;border-radius:8px">${n.label.replace(/[&<>"']/g, '')}</div>` : '')}
-      linkColor={(l) => (l.owner === cur ? typeColor(l.target.type ?? '') : '#2b353e')}
-      linkOpacity={0.35}
-      linkWidth={(l) => (l.owner === cur ? (isCard(l.target) ? 1.2 : 0.4) : 0)}
+      linkColor={(l) => (filtering ? (onType(l.target) ? typeColor(l.target.type ?? '') : '#1c232a') : l.owner === cur ? typeColor(l.target.type ?? '') : '#2b353e')}
+      linkOpacity={filtering ? 0.7 : 0.35}
+      linkWidth={(l) => (filtering ? (onType(l.target) ? (l.owner === cur ? 2.4 : 1) : 0) : l.owner === cur ? (isCard(l.target) ? 1.2 : 0.4) : 0)}
       linkDirectionalParticles={(l) => (l.owner === cur && isCard(l.target) ? 2 : 0)}
       linkDirectionalParticleWidth={1.6}
       linkDirectionalParticleColor={(l) => typeColor(l.target.type)}

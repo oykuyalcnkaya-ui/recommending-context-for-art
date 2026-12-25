@@ -86,7 +86,7 @@ export default function App() {
 
   const banner = <ServerBanner engine={engine} server={server} />
   if (!engine || !art) return <div className="grid h-full place-items-center text-mute">Checking the server…</div>
-  if (!state) return <div className="flex h-full flex-col">{banner}<div className="min-h-0 flex-1 overflow-y-auto"><Onboarding data={data} engine={engine} onDone={setState} /></div></div>
+  if (!state) return <div className="flex h-full flex-col">{banner}<div className="min-h-0 flex-1 overflow-y-auto"><Onboarding data={data} engine={engine} artworks={engine.mode === 'live' ? artworks : null} onDone={(u, start) => { if (start) setCur(start); setState(u) }} /></div></div>
 
   const log = [...skips, ...state.log].slice(0, 30)
   const nav = [['gallery', 'Gallery'], ['artwork', 'Artwork'], ['graph', 'Graph']]
