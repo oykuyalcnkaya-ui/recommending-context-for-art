@@ -2,12 +2,25 @@ import { useEffect, useMemo, useRef, useState } from 'react'
 import ForceGraph3D from 'react-force-graph-3d'
 import SpriteText from 'three-spritetext'
 import * as THREE from 'three'
+import { typeColor } from '../lib/theme'
+
+// Link colour when filtering: the first chosen card type the two artworks share.
+const linkColorOf = (l, types) => typeColor((l.types ?? []).find((t) => types.has(t)) ?? '')
 
 const PALETTE = ['#e8b04b', '#6fa3e0', '#e9866a', '#8cc084', '#b996e6', '#4fbdb0', '#e57aa8', '#d9c27a', '#7fb3c9', '#c98f6b', '#a3c46b', '#9b8fd9']
 
 // Whole collection in 3D: one point per artwork (1,112 with the live model), coloured by its movement
 // (12 biggest movements; the rest grey), linked to its most related artworks by shared contexts.
-export default function CollectionMap({ engine, cur, byQid, visited, size, onOpen }) {
+export default function CollectionMap({ engine, cur, byQid, visited, size, onOpen, types = new Set() }) {
+  const filtering = types.size > 0
+  const linkOn = (l) => !filtering || (l.types ?? []).some((t) => types.has(t))
+  // Click = fly to the artwork; double-click (second click within 450 ms) = open its cards.
+  const lastClick = useRef({ id: null, t: 0 })
+  const click = (n) => {
+    const now = Date.now(), l = lastClick.current
+    lastClick.current = { id: n.id, t: now }
+    if (l.id === n.id && now - l.t < 450 && byQid[n.id]) onOpen(n.id); else flyTo(n.id, 1200)
+  }
   const fg = useRef(null)
   const [data, setData] = useState(null)
   const [sel, setSel] = useState(null)
@@ -61,9 +74,10 @@ export default function CollectionMap({ engine, cur, byQid, visited, size, onOpe
         nodeOpacity={0.95}
         nodeResolution={8}
         nodeLabel={(n) => `<div style="font:13px Inter Variable,sans-serif;background:#171d23;color:#f3efe7;padding:6px 10px;border-radius:10px">${n.title.replace(/[&<>"']/g, '')}<br><span style="color:#9aa5ae">${(n.artist || '').replace(/[&<>"']/g, '')}${n.movement !== 'unknown' ? ' · ' + n.movement.replace(/[&<>"']/g, '') : ''}</span></div>`}
-        linkColor={() => '#3a4650'}
-        linkOpacity={0.25}
-        onNodeClick={(n) => flyTo(n.id, 1200)}
+        linkColor={(l) => (filtering ? (linkOn(l) ? linkColorOf(l, types) : '#161b20') : '#3a4650')}
+        linkOpacity={filtering ? 0.6 : 0.25}
+        linkWidth={(l) => (filtering && linkOn(l) ? 1.2 : 0)}
+        onNodeClick={click}
         cooldownTicks={250}
         onEngineStop={() => { if (!sel) flyTo(cur, 2000) }}
       />
@@ -80,7 +94,15 @@ export default function CollectionMap({ engine, cur, byQid, visited, size, onOpe
           </div>
         )}
       </div>
-      <div className="pointer-events-none absolute bottom-4 left-4 hidden max-w-[50%] flex-wrap gap-1.5 md:flex">
+      {(() => {
+        const t = sel ?? data.nodes.find((x) => x.id === cur)
+        return t && byQid[t.id] ? (
+          <button onClick={() => onOpen(t.id)} className="absolute bottom-4 left-4 rounded-full bg-ivory px-5 py-2.5 text-sm font-medium text-wall shadow-xl hover:bg-white">
+            Open the cards of {t.title.length > 32 ? t.title.slice(0, 31) + '…' : t.title} →
+          </button>
+        ) : null
+      })()}
+      <div className="pointer-events-none absolute bottom-16 left-4 hidden max-w-[50%] flex-wrap gap-1.5 md:flex">
         {Object.entries(color).map(([m, c]) => (
           <span key={m} className="inline-flex items-center gap-1.5 rounded-full bg-wall-2/80 px-2.5 py-0.5 text-xs" style={{ color: c }}>
             <span className="h-1.5 w-1.5 rounded-full" style={{ background: c }} />{m}

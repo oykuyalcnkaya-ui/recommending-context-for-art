@@ -499,6 +499,20 @@ def graph(artwork: str, k: int = 10, per_neighbour: int = 4):
     return dict(nodes=art_nodes + list(ctx.values()), links=links)
 
 
+# Context -> card types per artwork (no Artist rows), to say which kinds of context two linked artworks share.
+# Very common contexts (oil paint, canvas, ...: on more than 20% of artworks) are left out, or every link would share them.
+_ART_CTX = {}
+_n_art = df.groupby("context_qid")["artwork_qid"].nunique()
+_hub = set(_n_art[_n_art > 0.2 * df["artwork_qid"].nunique()].index)
+for _q, _c, _t in df.loc[(df["relation_type"] != "Artist") & ~df["context_qid"].isin(_hub), ["artwork_qid", "context_qid", "relation_type"]].itertuples(index=False):
+    _ART_CTX.setdefault(_q, {}).setdefault(_c, set()).add(_t)
+
+
+def shared_types(q1, q2):
+    a, b = _ART_CTX.get(q1, {}), _ART_CTX.get(q2, {})
+    return sorted(set().union(*[a[c] | b[c] for c in a.keys() & b.keys()])) if a and b else []
+
+
 @app.get("/collection")
 def collection(k: int = 3):
     """All artworks as one map: each artwork linked to its k most related artworks."""
@@ -510,7 +524,7 @@ def collection(k: int = 3):
             key = tuple(sorted((q, q2)))
             if key not in seen:
                 seen.add(key)
-                links.append(dict(source=q, target=q2, w=s))
+                links.append(dict(source=q, target=q2, w=s, types=shared_types(q, q2)))
     movs = df.groupby("movement")["artwork_qid"].nunique().sort_values(ascending=False)
     return dict(nodes=nodes, links=links, movements=[dict(name=m, n=int(n)) for m, n in movs.items()])
 

@@ -93,6 +93,7 @@ export default function GraphView({ engine, art, byQid, seenContexts = {}, cards
   }, [graph, cur, mode])
 
   useEffect(() => { setSel(null) }, [cur])
+  useEffect(() => { if (mode === 'map') setTypes((o) => { if (!o.has('Artist')) return o; const n = new Set(o); n.delete('Artist'); return n }) }, [mode])
   useEffect(() => {
     if (!tour || mode !== '3d') return
     const t = setInterval(() => {
@@ -178,7 +179,7 @@ export default function GraphView({ engine, art, byQid, seenContexts = {}, cards
           <h2 className="mt-2 font-display text-[clamp(28px,3.4vw,42px)] leading-[1.05] font-semibold">Knowledge graph</h2>
           <p className="mt-1 max-w-2xl text-sm text-mute">
             {mode === 'map'
-              ? 'Every artwork in the collection, linked to the artworks it shares the most contexts with and coloured by movement. Drag to rotate; click an artwork to go to it.'
+              ? 'Every artwork in the collection, linked to the artworks it shares the most contexts with and coloured by movement. Drag to rotate; click an artwork to fly to it, double-click to open its cards. Links never count the shared artist, so the Artist type is not offered here.'
               : <><span className="text-ivory">{art.title}</span>, its contexts, and the artworks that share them. Click another artwork and the graph grows with its neighbours; {nArts} artworks are shown now.</>}
           </p>
         </div>
@@ -192,16 +193,16 @@ export default function GraphView({ engine, art, byQid, seenContexts = {}, cards
           {mode === '2d' && <><button onClick={focus} className="rounded-full border border-line px-4 py-1.5 text-sm hover:border-mute">Zoom to this artwork</button>
             <button onClick={() => fg.current?.zoomToFit(700, 40)} className="rounded-full border border-line px-4 py-1.5 text-sm hover:border-mute">Show all</button></>}
         </div>
-        {mode !== 'map' && (
+        {(
           <div className="flex w-full flex-wrap gap-1.5">
-            {Object.keys(TYPES).map((t) => (
+            {Object.keys(TYPES).filter((t) => mode !== 'map' || t !== 'Artist').map((t) => (
               <button key={t} onClick={() => toggleType(t)} title="Click to highlight these links; click more types to combine"
                 className={`rounded-full transition ${types.has(t) ? 'ring-2 ring-ivory ring-offset-2 ring-offset-wall' : filtering ? 'opacity-40 hover:opacity-80' : 'hover:brightness-125'}`}>
                 <TypeChip type={t} />
               </button>
             ))}
             {filtering && <button onClick={() => setTypes(new Set())} className="rounded-full px-2 text-xs text-mute underline underline-offset-4 hover:text-ivory">Clear</button>}
-            <span className="ml-1 self-center text-xs text-mute">{filtering ? 'Highlighting the chosen link types' : 'Click a type to highlight its links'} · double-click an artwork to open its cards · white rings mark visited artworks{loading ? ' · loading…' : ''}</span>
+            <span className="ml-1 self-center text-xs text-mute">{mode === 'map' ? (filtering ? 'Highlighting links between artworks that share a context of these types' : 'Click a type to highlight links between artworks that share that kind of context') : filtering ? 'Highlighting the chosen link types' : 'Click a type to highlight its links'} · double-click an artwork to open its cards{mode !== 'map' ? ' · white rings mark visited artworks' : ''}{loading && mode !== 'map' ? ' · loading…' : ''}</span>
           </div>
         )}
       </div>
@@ -231,7 +232,7 @@ export default function GraphView({ engine, art, byQid, seenContexts = {}, cards
           <Suspense fallback={<div className="grid h-full place-items-center text-mute">Loading the 3D view…</div>}>
             {mode === '3d'
               ? <Graph3D graph={graph} cur={cur} size={size} seen={seen} isCard={isCard} visited={wasVisited} onPick={clickArt} onSelect={setSel} types={types} />
-              : <CollectionMap engine={engine} cur={cur} byQid={byQid} visited={wasVisited} size={size} onOpen={onOpen} />}
+              : <CollectionMap engine={engine} cur={cur} byQid={byQid} visited={wasVisited} size={size} onOpen={onOpen} types={types} />}
           </Suspense>
         )}
         {mode !== 'map' && (
