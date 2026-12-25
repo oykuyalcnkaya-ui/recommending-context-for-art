@@ -8,7 +8,16 @@ export default function ArtImage({ art, className = '', alt, compact = false, ..
   if (failed)
     return (
       <div className={`grid place-items-center bg-wall-3 text-mute text-sm ${className}`} {...rest}>
-        {!compact && <span className="px-6 text-center font-display text-2xl text-ivory/70">{art.title}</span>}
+        {!compact && (
+          <div className="px-6 text-center">
+            <p className="font-display text-2xl text-ivory/70">{art.title}</p>
+            {!art.local && !art.image && (
+              <p className="mx-auto mt-2 max-w-xs text-xs leading-snug text-mute">
+                No free image: this work is still under copyright, so it can't be shown here.{art.wiki ? ' Use "Read on Wikipedia" to see it.' : ''}
+              </p>
+            )}
+          </div>
+        )}
       </div>
     )
   return (

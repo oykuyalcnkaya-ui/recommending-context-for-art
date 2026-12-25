@@ -25,6 +25,7 @@ export default function Gallery({ artworks, progress = {}, visited = [], current
       (!t || norm(`${a.title} ${a.title_en ?? ''} ${a.artist} ${a.movement}`).includes(t)) &&
       (!mov || a.movement === mov) &&
       (only === 'all' || (only === 'visited' ? seen.has(a.qid) || progress[a.qid] : a.curated)))
+      .sort((a, b) => (!a.image && !a.local) - (!b.image && !b.local))   // works without a free image go last
   }, [artworks, q, mov, only, visited, progress])
 
   return (
