@@ -73,6 +73,14 @@ export default function App() {
       .catch((e) => setError(e.message)).finally(() => id === req.current && setBusy(false))
   }, [engine, art, busy])
 
+  const onMore = useCallback(() => {
+    if (busy || !engine.more) return
+    setBusy(true)
+    const id = ++req.current
+    engine.more(art).then((r) => { if (id === req.current) { setCards(r.cards); setState(r.state); setError(null) } })
+      .catch((e) => setError(e.message)).finally(() => id === req.current && setBusy(false))
+  }, [engine, art, busy])
+
   const progressOf = (a) => state?.progress?.[a.qid] ?? { shown: 0, total: a.total ?? 5 }
   const next = !state || !art ? null
     : state.next ? { art: byQid[state.next.qid], reason: state.next.reason }
@@ -130,7 +138,7 @@ export default function App() {
       <div className="flex min-h-0 flex-1">
         <main className="flex min-h-0 min-w-0 flex-1 flex-col overflow-x-hidden overflow-y-auto lg:overflow-hidden">
           {view === 'gallery' && <Gallery artworks={artworks} progress={state.progress} visited={state.visited} current={chosen ? cur : null} engine={engine} favs={favs} onFav={toggleFav} onPick={(q) => { go(q); setView('artwork') }} />}
-          {view === 'artwork' && <ArtworkPage art={art} cards={cards} progress={progressOf(art)} busy={busy} onFeedback={onFeedback} next={next?.art} nextReason={next?.reason} onSkip={onSkip} onGraph={() => setView('graph')} fav={favs.includes(art.qid)} onFav={toggleFav} />}
+          {view === 'artwork' && <ArtworkPage art={art} cards={cards} progress={progressOf(art)} busy={busy} onFeedback={onFeedback} next={next?.art} nextReason={next?.reason} onSkip={onSkip} onGraph={() => setView('graph')} fav={favs.includes(art.qid)} onFav={toggleFav} onMore={engine.more ? onMore : null} />}
           {view === 'graph' && <GraphView engine={engine} art={art} byQid={byQid} seenContexts={state.seenContexts} cards={cards} visited={state.visited} onPick={go} onOpen={(q) => { go(q); setView('artwork') }} onBack={() => setView('artwork')} />}
         </main>
         <div className={`${panel ? 'fixed inset-y-0 right-0 z-50 flex w-[320px] bg-wall shadow-2xl' : 'hidden'} lg:static lg:flex lg:w-[320px] lg:shadow-none`}>

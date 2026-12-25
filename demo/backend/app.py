@@ -52,6 +52,8 @@ VARY_FRESH = VARY and os.environ.get("BAGLAM_VARY_FRESH", "0") == "1"   # off: i
 VARY_NEXT = VARY and os.environ.get("BAGLAM_VARY_NEXT", "1") == "1"   # period / fresh-context terms in suggest_next
 L3_SLOT = os.environ.get("BAGLAM_L3_SLOT", "1") == "1"   # see DemoSession.l3_slot (user chose on, 2026-12-22)
 CARDS_PER_ARTWORK = fm.K                         # 5, as in the evaluation
+# Generic material cards (oil paint, canvas, panel) are not shown in the app (BAGLAM_HIDE_GENERIC=0 shows them).
+HIDE_GENERIC = os.environ.get("BAGLAM_HIDE_GENERIC", "1") != "0"
 SESSION_KEYS = ("lam0", "lam_min", "decay", "lam_fixed", "sigma_l", "gamma_div", "max_per_type",
                 "eta_global", "eta_local", "generic_rule")
 
@@ -116,6 +118,9 @@ if os.environ.get("BAGLAM_NO_FETCH") != "1" and any(q not in META for q in ART_Q
     threading.Thread(target=_fetch_meta, daemon=True).start()
 
 
+N_SHOWABLE = {q: int(sum(1 for r in model.rows[q] if not (HIDE_GENERIC and model.generic[int(r)]))) for q in model.rows}
+
+
 def artwork_summary(q):
     c, m = CURATED.get(q), META.get(q, {})
     image = c["image"] if c else (meta.commons_url(m["image_file"]) if m.get("image_file") else None)
@@ -124,8 +129,8 @@ def artwork_summary(q):
         qid=q, title=m.get("title_en") or CSV_TITLE.get(q, q), wiki=wiki_url(q),
         title_en=m.get("title_en") or CSV_TITLE.get(q, q), artist=(c or {}).get("artist") or ARTIST.get(q, ""),
         year=(c or {}).get("year") or m.get("year") or "", image=image, image_fallback=fallback, local=bool(c), curated=bool(c),
-        movement=model.art_mov.get(q, "unknown"), n_context=int(N_CONTEXT.get(q, 0)),
-        total=min(CARDS_PER_ARTWORK, len(model.rows[q])),
+        movement=model.art_mov.get(q, "unknown"), n_context=N_SHOWABLE[q],
+        total=min(CARDS_PER_ARTWORK, N_SHOWABLE[q]),
     )
 
 
@@ -252,6 +257,7 @@ class DemoSession:
         self.current = None
         self.visited = []               # artworks opened, in order
         self.shown = {}                 # artwork -> card rows the user reacted to
+        self.limit = {}                 # artwork -> cards allowed (5, +5 per "Show more cards")
         self.history = [dict(n=0, u=self.u0)]
         self.log = []
         self.last_rank = {}             # row -> (rank, score parts) of the last list sent to the app
@@ -266,11 +272,16 @@ class DemoSession:
         if art not in self.visited:
             self.visited.append(art)
 
+    def total(self, art):
+        return min(self.limit.get(art, CARDS_PER_ARTWORK), N_SHOWABLE[art])
+
     def ranked(self, art):
-        left = CARDS_PER_ARTWORK - len(self.shown.get(art, []))
+        left = self.total(art) - len(self.shown.get(art, []))
         if left <= 0:
             return []
         _, parts = self.s.rank(art, k=None)            # all unseen cards, best first (greedy MMR)
+        if HIDE_GENERIC and not parts.empty:
+            parts = parts[~model.generic[parts["row"].astype(int).to_numpy()]]
         parts = self.vary(art, parts, left)
         parts = self.l3_slot(art, parts)
         cards = [card_payload(self.s, art, p) for _, p in parts.head(left).iterrows()]
@@ -321,7 +332,7 @@ class DemoSession:
         ev = [e["event"] for e in self.s.log if df.at[int(e["row"]), "artwork_qid"] == art]
         if sum(e == "deep_dive" for e in ev) * 2 <= len(ev):
             return parts
-        left = CARDS_PER_ARTWORK - len(shown)
+        left = self.total(art) - len(shown)
         layers = df.loc[parts["row"].astype(int), "layer"].to_numpy()
         idx = np.flatnonzero(layers == 3)
         target = left - 1                              # the artwork's last card
@@ -396,8 +407,8 @@ class DemoSession:
             p_type={str(t): float(p) for t, p in zip(model.types, s.p_type)},
             motifs=self.motifs(),
             history=self.history[-40:], log=self.log[:30],
-            progress={a: dict(shown=len(rows), total=min(CARDS_PER_ARTWORK, len(model.rows[a])))
-                      for a, rows in self.shown.items()},
+            progress={a: dict(shown=len(self.shown.get(a, [])), total=self.total(a), available=N_SHOWABLE[a])
+                      for a in {*self.shown, art}},
             seen_contexts={a: [df.at[r, "context_qid"] for r in rows] for a, rows in self.shown.items()},
             visited=self.visited, next=self.suggest_next(art),
         )
@@ -586,6 +597,20 @@ def recommend(session_id: str, artwork: str):
     d = get_session(session_id)
     d.enter(artwork)
     return dict(cards=d.ranked(artwork), state=d.state(artwork))
+
+
+class MoreIn(BaseModel):
+    session_id: str
+    artwork: str
+
+
+@app.post("/more")
+def more_cards(body: MoreIn):
+    """Five more cards for this artwork (up to all of its cards)."""
+    check_art(body.artwork)
+    d = get_session(body.session_id)
+    d.limit[body.artwork] = d.total(body.artwork) + CARDS_PER_ARTWORK
+    return dict(cards=d.ranked(body.artwork), state=d.state(body.artwork))
 
 
 @app.post("/feedback")

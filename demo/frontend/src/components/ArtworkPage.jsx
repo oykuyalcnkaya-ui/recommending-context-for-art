@@ -7,7 +7,7 @@ import { typeColor, typeName } from '../lib/theme'
 
 // `cards` = the engine's current ranking of this artwork's remaining cards (best first).
 // `study` (real-user test): { index, total } -> no graph, no scores, no 'learned' wording, same for both groups.
-export default function ArtworkPage({ art, cards: ranked, progress = { shown: 0, total: 5 }, busy, onFeedback, next, nextReason, onSkip, onGraph, study, onWiki, fav, onFav }) {
+export default function ArtworkPage({ art, cards: ranked, progress = { shown: 0, total: 5 }, busy, onFeedback, next, nextReason, onSkip, onGraph, study, onWiki, fav, onFav, onMore }) {
   const top = ranked[0]
   const last = study && study.index >= study.total
 
@@ -39,7 +39,7 @@ export default function ArtworkPage({ art, cards: ranked, progress = { shown: 0,
             {!study && <button onClick={onGraph} className="rounded-full bg-ivory/10 px-4 py-2 backdrop-blur hover:bg-ivory/20">Explore the knowledge graph</button>}
             {onFav && <button onClick={() => onFav(art.qid)} className={`rounded-full px-4 py-2 backdrop-blur ${fav ? 'bg-[#e57aa8]/30 text-[#f3b5cf]' : 'bg-ivory/10 hover:bg-ivory/20'}`}>{fav ? '♥ In your favourites' : '♡ Add to favourites'}</button>}
             {art.wiki && <a href={art.wiki} target="_blank" rel="noopener noreferrer" onClick={() => onWiki?.(art, null)} className="rounded-full bg-ivory/10 px-4 py-2 backdrop-blur hover:bg-ivory/20">Read on Wikipedia ↗</a>}
-            <span className="rounded-full px-1 py-2 text-ivory/50">{art.n_context} context nodes · {progress.total} cards</span>
+            <span className="rounded-full px-1 py-2 text-ivory/50">{progress.available ?? art.n_context} context cards in total</span>
           </div>
         </div>
       </section>
@@ -68,6 +68,11 @@ export default function ArtworkPage({ art, cards: ranked, progress = { shown: 0,
                 <div>
                   <p className="font-display text-3xl">No more cards for this artwork</p>
                   {!study && <p className="mt-2 text-mute">What we learned (your level, the card types and contexts you like) carries over to the next artworks.</p>}
+                  {!study && onMore && progress.available > progress.total && (
+                    <button onClick={onMore} className="mt-6 mr-2 rounded-full border border-ivory px-6 py-3 font-medium">
+                      Show {Math.min(5, progress.available - progress.total)} more cards ({progress.available - progress.total} left)
+                    </button>
+                  )}
                   <button onClick={onSkip} className="mt-6 rounded-full bg-ivory px-6 py-3 font-medium text-wall">{last ? 'Finish and rate →' : `Next: ${next?.title ?? 'artwork'} →`}</button>
                 </div>
               </motion.div>

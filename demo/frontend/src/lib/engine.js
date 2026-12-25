@@ -46,6 +46,10 @@ function liveEngine() {
       const r = await withSession(() => call(`/recommend?session_id=${sid}&artwork=${art.qid}`))
       return { cards: r.cards, state: liveState(r.state) }
     },
+    async more(art) {
+      const r = await withSession(() => call('/more', { method: 'POST', body: JSON.stringify({ session_id: sid, artwork: art.qid }) }))
+      return { cards: r.cards, state: liveState(r.state) }
+    },
     async feedback(art, card, kind) {
       const r = await withSession(() => call('/feedback', { method: 'POST', body: JSON.stringify({ session_id: sid, artwork: art.qid, row: card.row, event: kind }) }))
       return { cards: r.cards, state: liveState(r.state) }
