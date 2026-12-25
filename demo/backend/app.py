@@ -539,6 +539,8 @@ def feedback(body: FeedbackIn):
 # (cfg feedback=False: cards are only marked as seen; the cold-start λ schedule still runs).
 # Everything is written to study.Store (SQLite or Postgres) and can be downloaded from /export/*.csv.
 STUDY_ARTWORKS = int(os.environ.get("BAGLAM_STUDY_ARTWORKS", 10))
+# 0 = study closed: no new participants; stored answers, exports and /admin keep working
+STUDY_OPEN = os.environ.get("BAGLAM_STUDY_OPEN", "1") != "0"
 EXPORT_TOKEN = os.environ.get("BAGLAM_EXPORT_TOKEN", "")
 STORE = study.Store()
 STUDY_SESSIONS: dict[str, DemoSession] = {}
@@ -630,6 +632,8 @@ class StudyFinishIn(BaseModel):
 
 @app.post("/study/start")
 def study_start(body: StudyStartIn, request: Request):
+    if not STUDY_OPEN:
+        raise HTTPException(403, "The study is closed. Thank you for your interest!")
     answers = None if body.q1 is None else (body.q1, body.q2 or 0, body.q3 or 1)
     pid = uuid.uuid4().hex[:10]
     with _assign_lock:
