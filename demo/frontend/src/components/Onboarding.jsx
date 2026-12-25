@@ -33,11 +33,22 @@ export default function Onboarding({ data, engine, onDone, study = false }) {
   const quizArt = { qid: 'quiz', local: true, title: 'Impression, Sunrise', artist: 'Claude Monet', image: data.quiz.image }
   const [skipped, setSkipped] = useState(false)
   const [user, setUser] = useState(null)
+  const [slow, setSlow] = useState(false)
   // The start level comes from the engine (live model: FINAL start_level, i.e. the formula squeezed into 1..2).
   useEffect(() => {
     if (step !== 3) return
     setUser(null)
-    engine.onboard(skipped ? null : { q1: a.q1, q2: a.q2 === data.quiz.correct ? 1 : 0, q3: a.q3 }).then(setUser)
+    setSlow(false)
+    let alive = true
+    const answers = skipped ? null : { q1: a.q1, q2: a.q2 === data.quiz.correct ? 1 : 0, q3: a.q3 }
+    // The free server can take up to a minute to wake up: retry instead of waiting forever on one failed request.
+    const tryOnce = (left) => engine.onboard(answers).then((u) => alive && setUser(u)).catch(() => {
+      if (!alive) return
+      setSlow(true)
+      if (left > 0) setTimeout(() => tryOnce(left - 1), 4000)
+    })
+    tryOnce(15)
+    return () => { alive = false }
   }, [step, skipped]) // eslint-disable-line
   const steps = [
     {
@@ -104,7 +115,7 @@ export default function Onboarding({ data, engine, onDone, study = false }) {
                   </div>
                 </>
               ) : (
-                user ? <Result user={user} skipped={skipped} study={study} onStart={() => onDone(user)} onBack={() => { setSkipped(false); setStep(skipped ? 0 : 2) }} /> : <p className="text-mute">Working out your level…</p>
+                user ? <Result user={user} skipped={skipped} study={study} onStart={() => onDone(user)} onBack={() => { setSkipped(false); setStep(skipped ? 0 : 2) }} /> : <p className="text-mute">{slow ? 'The server is waking up, this can take up to a minute…' : 'Working out your level…'}</p>
               )}
             </motion.div>
           </AnimatePresence>
