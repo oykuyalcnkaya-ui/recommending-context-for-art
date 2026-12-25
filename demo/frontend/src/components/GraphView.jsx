@@ -4,8 +4,14 @@ import { forceCollide } from 'd3-force'
 import { TypeChip, LayerBadge } from './Badges'
 import { TYPES, typeColor } from '../lib/theme'
 
-const Graph3D = lazy(() => import('./Graph3D'))
-const CollectionMap = lazy(() => import('./CollectionMap'))
+// After a redeploy, a page that was already open asks for old file names that no longer exist:
+// reload once to get the new version instead of leaving a dark screen.
+const lazyReload = (load) => lazy(() => load().catch((e) => {
+  if (!sessionStorage.getItem('reloaded-for-update')) { sessionStorage.setItem('reloaded-for-update', '1'); location.reload(); return new Promise(() => {}) }
+  throw e
+}))
+const Graph3D = lazyReload(() => import('./Graph3D'))
+const CollectionMap = lazyReload(() => import('./CollectionMap'))
 
 const DIST = { 1: 70, 2: 110, 3: 150 }
 const DIM = '#34404a'

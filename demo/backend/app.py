@@ -818,5 +818,13 @@ async def admin_reset(request: Request, token: str = ""):
 _DIST = Path(os.environ.get("BAGLAM_STATIC", Path(__file__).resolve().parent.parent / "frontend" / "dist"))
 if (_DIST / "index.html").exists():
     from fastapi.staticfiles import StaticFiles
+    @app.middleware("http")
+    async def _fresh_index(request, call_next):
+        # index.html must never be cached, so a reload after a redeploy always gets the new file names
+        resp = await call_next(request)
+        if request.url.path in ("/", "/index.html"):
+            resp.headers["Cache-Control"] = "no-cache"
+        return resp
+
     app.mount("/", StaticFiles(directory=_DIST, html=True), name="app")
     print(f"Serving the app from {_DIST}", flush=True)
