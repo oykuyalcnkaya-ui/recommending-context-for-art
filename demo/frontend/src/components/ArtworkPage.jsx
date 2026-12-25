@@ -7,7 +7,7 @@ import { typeColor, typeName } from '../lib/theme'
 
 // `cards` = the engine's current ranking of this artwork's remaining cards (best first).
 // `study` (real-user test): { index, total } -> no graph, no scores, no 'learned' wording, same for both groups.
-export default function ArtworkPage({ art, cards: ranked, progress = { shown: 0, total: 5 }, busy, onFeedback, next, nextReason, onSkip, onGraph, study, onWiki }) {
+export default function ArtworkPage({ art, cards: ranked, progress = { shown: 0, total: 5 }, busy, onFeedback, next, nextReason, onSkip, onGraph, study, onWiki, fav, onFav }) {
   const top = ranked[0]
   const last = study && study.index >= study.total
 
@@ -37,6 +37,7 @@ export default function ArtworkPage({ art, cards: ranked, progress = { shown: 0,
           <p className="mt-1 text-ivory/75">{[art.artist, art.year].filter(Boolean).join(', ')}</p>
           <div className="mt-4 flex flex-wrap gap-2 text-sm">
             {!study && <button onClick={onGraph} className="rounded-full bg-ivory/10 px-4 py-2 backdrop-blur hover:bg-ivory/20">Explore the knowledge graph</button>}
+            {onFav && <button onClick={() => onFav(art.qid)} className={`rounded-full px-4 py-2 backdrop-blur ${fav ? 'bg-[#e57aa8]/30 text-[#f3b5cf]' : 'bg-ivory/10 hover:bg-ivory/20'}`}>{fav ? '♥ In your favourites' : '♡ Add to favourites'}</button>}
             {art.wiki && <a href={art.wiki} target="_blank" rel="noopener noreferrer" onClick={() => onWiki?.(art, null)} className="rounded-full bg-ivory/10 px-4 py-2 backdrop-blur hover:bg-ivory/20">Read on Wikipedia ↗</a>}
             <span className="rounded-full px-1 py-2 text-ivory/50">{art.n_context} context nodes · {progress.total} cards</span>
           </div>

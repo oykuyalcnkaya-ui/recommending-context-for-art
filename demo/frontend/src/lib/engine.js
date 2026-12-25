@@ -35,6 +35,7 @@ function liveEngine() {
     async artworks() { return (await call('/artworks')).artworks },
     graph: (art) => call(`/graph?artwork=${art.qid}`),
     collection: () => call('/collection'),
+    favorites: (qids) => (qids.length ? call(`/favorites/suggest?q=${qids.join(',')}`) : Promise.resolve({ artist: [], movement: [], history: [] })),
     async onboard(a) {
       answers = a ?? null
       const r = await call('/onboard', { method: 'POST', body: JSON.stringify(answers ?? {}) })
@@ -74,6 +75,7 @@ function offlineEngine(data) {
       return state(data.artworks[0])
     },
     async recommend(art) { return { cards: cards(art), state: state(art) } },
+    favorites: async () => ({ artist: [], movement: [], history: [] }),
     async feedback(art, card, kind) {
       user = applyFeedback(user, art, card, kind)
       return { cards: cards(art), state: state(art) }

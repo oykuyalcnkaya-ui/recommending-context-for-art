@@ -7,6 +7,7 @@ import GraphView from './components/GraphView'
 import UserPanel from './components/UserPanel'
 import { nextArtwork } from './lib/recommender'
 import { createEngine, probe } from './lib/engine'
+import { useFavorites } from './lib/favorites'
 
 // Plain state routing: onboarding -> gallery / artwork / graph.
 // All artworks, recommendations and user-model updates go through `engine`
@@ -21,6 +22,7 @@ export default function App() {
   const [skips, setSkips] = useState([])
   const [view, setView] = useState('artwork')
   const [cur, setCur] = useState(null)
+  const [favs, toggleFav] = useFavorites()
   const [chosen, setChosen] = useState(false)   // false until the person opens an artwork (the app starts on the gallery)
   const [panel, setPanel] = useState(false)
   const req = useRef(0)
@@ -127,8 +129,8 @@ export default function App() {
 
       <div className="flex min-h-0 flex-1">
         <main className="flex min-h-0 min-w-0 flex-1 flex-col overflow-x-hidden overflow-y-auto lg:overflow-hidden">
-          {view === 'gallery' && <Gallery artworks={artworks} progress={state.progress} visited={state.visited} current={chosen ? cur : null} onPick={(q) => { go(q); setView('artwork') }} />}
-          {view === 'artwork' && <ArtworkPage art={art} cards={cards} progress={progressOf(art)} busy={busy} onFeedback={onFeedback} next={next?.art} nextReason={next?.reason} onSkip={onSkip} onGraph={() => setView('graph')} />}
+          {view === 'gallery' && <Gallery artworks={artworks} progress={state.progress} visited={state.visited} current={chosen ? cur : null} engine={engine} favs={favs} onFav={toggleFav} onPick={(q) => { go(q); setView('artwork') }} />}
+          {view === 'artwork' && <ArtworkPage art={art} cards={cards} progress={progressOf(art)} busy={busy} onFeedback={onFeedback} next={next?.art} nextReason={next?.reason} onSkip={onSkip} onGraph={() => setView('graph')} fav={favs.includes(art.qid)} onFav={toggleFav} />}
           {view === 'graph' && <GraphView engine={engine} art={art} byQid={byQid} seenContexts={state.seenContexts} cards={cards} visited={state.visited} onPick={go} onOpen={(q) => { go(q); setView('artwork') }} onBack={() => setView('artwork')} />}
         </main>
         <div className={`${panel ? 'fixed inset-y-0 right-0 z-50 flex w-[320px] bg-wall shadow-2xl' : 'hidden'} lg:static lg:flex lg:w-[320px] lg:shadow-none`}>

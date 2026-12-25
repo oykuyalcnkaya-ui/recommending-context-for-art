@@ -529,6 +529,48 @@ def collection(k: int = 3):
     return dict(nodes=nodes, links=links, movements=[dict(name=m, n=int(n)) for m, n in movs.items()])
 
 
+# Favourites: "more like the artworks you liked", by shared artist, movement or historical context.
+# Only for browsing; it does not change the card ranking.
+_FAV_TYPES = {"artist": "Artist", "movement": "ArtMovement", "history": "HistoricalContext"}
+_by_type_ctx = {k: {} for k in _FAV_TYPES}
+_art_type_ctx = {k: {} for k in _FAV_TYPES}
+for _k, _t in _FAV_TYPES.items():
+    _sub = df[(df["relation_type"] == _t) & ((_t != "Artist") | (df["hop_distance"] == 1))]
+    for _q, _c, _l in _sub[["artwork_qid", "context_qid", "context_label"]].itertuples(index=False):
+        _by_type_ctx[_k].setdefault(_c, set()).add(_q)
+        _art_type_ctx[_k].setdefault(_q, {})[_c] = _l
+
+
+@app.get("/favorites/suggest")
+def favorites_suggest(q: str, k: int = 8):
+    favs = [x for x in q.split(",") if x in ART_INDEX][:50]
+    out = {}
+    for kind in _FAV_TYPES:
+        per_fav = []
+        for f in reversed(favs):                          # newest favourite first
+            score, why = {}, {}
+            for c, label in _art_type_ctx[kind].get(f, {}).items():
+                arts = _by_type_ctx[kind][c]
+                w = 1.0 / np.log(2 + len(arts))          # rarer shared contexts count more
+                for a in arts:
+                    if a in favs:
+                        continue
+                    score[a] = score.get(a, 0) + w
+                    if w >= why.get(a, ("", 0))[1]:
+                        why[a] = (label, w)
+            ranked = sorted(score, key=lambda a: (not HAS_IMAGE[ART_INDEX[a]], -score[a]))
+            per_fav.append([(a, why[a][0], f) for a in ranked])
+        picked, seen = [], set()
+        for rnd in range(max((len(x) for x in per_fav), default=0)):   # take turns between favourites
+            for lst in per_fav:
+                if rnd < len(lst) and lst[rnd][0] not in seen and len(picked) < k:
+                    seen.add(lst[rnd][0]); picked.append(lst[rnd])
+            if len(picked) >= k:
+                break
+        out[kind] = [dict(artwork_summary(a), because=lab, liked=artwork_summary(f)["title"]) for a, lab, f in picked]
+    return out
+
+
 @app.post("/onboard")
 def onboard(body: OnboardIn):
     answers = None if body.q1 is None else (body.q1, body.q2 or 0, body.q3 or 1)
