@@ -23,7 +23,7 @@ See **[STUDY.md](STUDY.md)**: participant mode (`?study=1`), logging, CSV export
    uvicorn app:app --port 8000
    ```
    The CSV is already in `demo/backend/data/` (or set `BAGLAM_CARDS=/path/to/phase1_phase2_clean_1200artworks.csv`).
-   It must print `ArtContext API (final v2 (click-learned type prior)): 1112 artworks, 13686 cards loaded ...` and keep running. Leave this terminal open.
+   It must print `ArtContext API (final v2 (click-learned type prior)): 1112 artworks, 14015 cards loaded ...` and keep running. Leave this terminal open.
    Check in the browser: http://127.0.0.1:8000/health shows `"artworks": 1112`.
    On first start it downloads titles, years and image names for all artworks from Wikidata in the background
    (~1 minute, saved to `data/artwork_meta.json`); the app shows the progress. `python meta.py` does the same by hand.

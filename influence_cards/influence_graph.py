@@ -281,7 +281,7 @@ def rebuild(old, ents, art_text, ctx_text, layer_fn=assign_layers, log=print):
 
         def add(x, typ, hop, code, via, factor):
             edges[(art if hop == 1 else via, x)] = code
-            if x in mine or overlaps_title(name(x), t):
+            if x in mine or (typ != "MainSubject" and overlaps_title(name(x), t)):
                 return
             mine[x] = dict(artwork_qid=art, artwork_label=t, context_qid=x, context_label=name(x),
                            relation_type=typ, hop_distance=hop, relation_code=code, via_qid=via,
