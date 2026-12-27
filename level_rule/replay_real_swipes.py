@@ -1,6 +1,9 @@
 """Replays the real study swipes with today's level rule ("layer") and the proposed one ("type").
 
-    python replay_real_swipes.py --events events.csv --participants participants.csv
+    python replay_real_swipes.py --events events.csv --participants participants.csv --cards study_cards.csv
+
+The study ran on an earlier card file, and row numbers refer to it. Get it with:
+    git show 2245265:demo/backend/data/phase1_phase2_clean_1200artworks.csv > study_cards.csv
 
 Everyone with >= 5 swipes. The replay starts everybody at the same level, so the onboarding answers cannot leak into
 the result, then checks how well the level reached matches the onboarding knowledge answers (familiarity 1-3 + movement
@@ -16,6 +19,7 @@ import pandas as pd
 
 ap = argparse.ArgumentParser()
 ap.add_argument("--project", default=os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
+ap.add_argument("--cards", help="card file the study used (default: the current one)")
 ap.add_argument("--events", required=True)
 ap.add_argument("--participants", required=True)
 ap.add_argument("--out", default="results")
@@ -28,7 +32,7 @@ from final_model_v2 import FINAL_V2 as F  # noqa: E402
 import level_rules  # noqa: E402
 
 level_rules.install(fm)
-df = ab.load_cards(os.path.join(a.project, "demo/backend/data/phase1_phase2_clean_1200artworks.csv"))
+df = ab.load_cards(a.cards or os.path.join(a.project, "demo/backend/data/phase1_phase2_clean_1200artworks.csv"))
 model = fm.MotifModel(df, cfg={k: F[k] for k in ("hub_beta", "prior_col", "a_text", "hop_era")})
 cfg = {k: F[k] for k in ("eta_global", "eta_local")}
 P = pd.read_csv(a.participants).set_index("pid")

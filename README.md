@@ -103,6 +103,22 @@ Full tables: [final model](final/results/v2/clickstream_v2_report.md), [baseline
 
 The dataset is `demo/backend/data/phase1_phase2_clean_1200artworks.csv`.
 
+## Participants' answers
+
+- **Survey** (107 people, 88 after removing those who gave every card the same rating): `survey/six/responses.csv` and `responses_clean.csv`.
+- **App study** (44 people): `demo/study/data/participants.csv` and `events.csv`.
+
+No names or email addresses were asked for. Participants were told that their answers are anonymous and used only for this course project, so please do not share these files or use them for anything else.
+
+```bash
+CARDS=demo/backend/data/phase1_phase2_clean_1200artworks.csv
+python final/final_v2_rerun.py --big $CARDS --out out/v2 --only survey    # survey check
+python final/final_v2_rerun.py --big $CARDS --out out/v2 --only sim       # simulation, several minutes
+python demo/study/analyze_study.py demo/study/data/participants.csv demo/study/data/events.csv --out out/study
+```
+
+The study ran on the cards as they were before 26 December, so row numbers in `events.csv` refer to that file (`git show 2245265:demo/backend/data/phase1_phase2_clean_1200artworks.csv`).
+
 ## Timeline
 
 | Date (2026) | Step |
@@ -119,7 +135,6 @@ The commit history holds the app's development from 21 December. The research co
 
 ## Not in this repository
 
-- **Answers from survey and study participants**, to protect their privacy. The survey check, the simulation and the study analysis need these files, so only their results are here.
 - **The ArtEmis comments**, which have to be requested from [their authors](https://www.artemisdataset.org).
 - **Raw clickstream dumps** (several GB). `clickstream/clickstream_prep.py` downloads them. The filtered rows we use are included.
 
