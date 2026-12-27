@@ -1,0 +1,347 @@
+art,title,prop,q,label,desc,overlap,passes_type_filter,is_card,other_type,classes,enwiki,decision
+Q151047,The Birth of Venus,P180,Q47652,Venus,"Roman goddess of love, sexuality, procreation and pleasure",True,True,False,,Roman deity; fertility deity; goddess,Venus (mythology),left out: Venus Anadyomene card kept instead (your choice)
+Q1267893,Ginevra de' Benci,P921,Q3494135,Ginevra de' Benci,Florentine aristocrat,True,True,False,,human,Ginevra de' Benci (aristocrat),restored
+Q727875,Venus of Urbino,P921,Q47652,Venus,"Roman goddess of love, sexuality, procreation and pleasure",True,True,False,,Roman deity; fertility deity; goddess,Venus (mythology),restored
+Q1150997,Saturn Devouring His Son,P180,Q134388,Saturn,god in ancient Roman mythology,True,True,False,,time and fate deity; agricultural deity; Roman deity,Saturn (mythology),restored
+Q1638622,Adoration of the Magi,P921,Q488841,adoration of the Magi,name given to the Christian subject in the Nativity of Jesus in art in which the three Magi worship Jesus,True,True,False,,artistic theme; gospel episode,Adoration of the Magi,restored
+Q1065493,Ophelia,P921,Q1800888,Ophelia,character from Hamlet,True,True,False,,theatrical character; fictional human,Ophelia,restored
+Q275349,Rokeby Venus,P180,Q47652,Venus,"Roman goddess of love, sexuality, procreation and pleasure",True,True,False,,Roman deity; fertility deity; goddess,Venus (mythology),restored
+Q1217213,Annunciation,P921,Q154326,Annunciation,announcement of the birth of Jesus to Mary,True,True,False,,artistic theme; gospel episode; religious holiday,Annunciation,restored
+Q603751,The Peasant Wedding,P180,Q49836,wedding,ceremony where people are united in marriage,True,True,False,,key event; tradition,Wedding,"left out: everyday word, not a subject"
+Q318947,Supper at Emmaus,P921,Q16519437,Supper at Emmaus,"Biblical subject and artistic theme, follows Jesus' appearance in the road to Emmaus",True,True,False,,gospel episode; artistic theme,Supper at Emmaus,restored
+Q2293905,Medusa,P921,Q160730,Medusa,"in Greek mythology, one of the three Gorgons, described as a woman with snakes in place of hair, beheaded by Perseus",True,True,False,,mythological Greek character,Medusa,restored
+Q2293953,Venus and Mars,P921,Q47652,Venus,"Roman goddess of love, sexuality, procreation and pleasure",True,True,False,,Roman deity; fertility deity; goddess,Venus (mythology),restored
+Q2293953,Venus and Mars,P921,Q112,Mars,"Roman god of war, guardian of agriculture",True,True,False,,Roman deity; war deity; Sabine deity,Mars (mythology),restored
+Q568847,The Descent from the Cross,P921,Q13365963,Descent from the Cross,representation in art of Christ being taken from the cross,True,True,False,,gospel episode; artistic theme,Descent from the Cross,restored
+Q2294441,Danaë,P180,Q190582,Danaë,"daughter of Acrisius of Argos and Queen Eurydice, mother of Perseus, in Greek mythology",True,True,False,,mythological Greek character,Danaë,restored
+Q1167932,Belshazzar's Feast,P921,Q4884683,Belshazzar's feast,Bible story in the Book of Daniel,True,True,False,,Bible story; chapter of the Bible,Belshazzar's feast,restored
+Q1167932,Belshazzar's Feast,P180,Q225198,Belshazzar,Biblical king of Babylonia in the Book of Daniel,True,True,False,,human biblical figure,Belshazzar,restored
+Q2011510,Bacchus,P921,Q645312,Bacchus,ancient Roman deity of wine,True,True,False,,Roman deity,Bacchus,restored
+Q488825,Adoration of the Magi,P921,Q488841,adoration of the Magi,name given to the Christian subject in the Nativity of Jesus in art in which the three Magi worship Jesus,True,True,False,,artistic theme; gospel episode,Adoration of the Magi,restored
+Q1430990,"Venus, Cupid, Folly and Time",P180,Q47652,Venus,"Roman goddess of love, sexuality, procreation and pleasure",True,True,False,,Roman deity; fertility deity; goddess,Venus (mythology),restored
+Q1430990,"Venus, Cupid, Folly and Time",P180,Q5011,Cupid,"Roman deity, counterpart of Eros",True,True,False,,Roman deity; fertility deity; mythical creature,Cupid,restored
+Q2046100,Flora,P921,Q209644,Flora,goddess of prosperity in Roman mythology,True,True,False,,Roman deity; Sabine deity,Flora (mythology),restored
+Q2404992,Aristotle with a Bust of Homer,P921,Q868,Aristotle,Greek philosopher,True,True,False,,human,Aristotle,restored
+Q2404992,Aristotle with a Bust of Homer,P180,Q6691,Homer,reputed author of the Iliad and the Odyssey,True,True,False,,human whose existence is disputed; human; conceptual character,Homer,restored
+Q15008032,The Feast of the Gods,P921,Q16980544,feast of the gods,subject in Western art,True,True,False,,artistic theme,Feast of the Gods (art),restored
+Q2610729,Portrait of Leo X,P921,Q49237,Leo X,pope from 1513 to 1521 (1475-1521),True,True,False,,human,Pope Leo X,restored
+Q1206860,Bacchus and Ariadne,P921,Q61702526,Bacchus and Ariadne,theme in art,True,True,False,,artistic theme; couple of mythological Greek characters,,left out: repeats the title and has no text to show
+Q1206860,Bacchus and Ariadne,P180,Q184874,Ariadne,the daughter of Minos in Greek mythology,True,True,False,,mythological Greek character,Ariadne,restored
+Q1206860,Bacchus and Ariadne,P180,Q645312,Bacchus,ancient Roman deity of wine,True,True,False,,Roman deity,Bacchus,restored
+Q2528177,Diana and Actaeon,P180,Q132543,Diana,"goddess of the hunt, the moon and birthing, equated with the Greek goddess Artemis",True,True,False,,Roman deity; epithet,Diana (mythology),restored
+Q2528177,Diana and Actaeon,P180,Q208531,Actaeon,son of Aristaeus in Greek mythology,True,True,False,,mythological Greek character,Actaeon,restored
+Q247282,Apollo in the Forge of Vulcan,P180,Q37340,Apollo,god in Greek and later Roman mythology,True,True,False,,Greek deity; solar deity; Olympian god; Roman deity,Apollo,restored
+Q247282,Apollo in the Forge of Vulcan,P180,Q4640,Vulcan,god of both beneficial and hindering fire,True,True,False,,Roman deity; god,Vulcan (mythology),restored
+Q123935,The Triumph of Bacchus,P921,Q123907,The Triumph of Bacchus and Ariadne,artistic theme,True,True,False,,motif; artistic theme,,left out: repeats the title and has no text to show
+Q123935,The Triumph of Bacchus,P180,Q645312,Bacchus,ancient Roman deity of wine,True,True,False,,Roman deity,Bacchus,restored
+Q2628761,Adoration of the Magi,P921,Q488841,adoration of the Magi,name given to the Christian subject in the Nativity of Jesus in art in which the three Magi worship Jesus,True,True,False,,artistic theme; gospel episode,Adoration of the Magi,restored
+Q700834,Jupiter and Io,P180,Q4649,Jupiter,chief deity of Roman state religion,True,True,False,,Roman deity; King of the Gods; god,Jupiter (god),restored
+Q1220013,Opening of the Fifth Seal,P921,Q66446678,opening of the fifth seal,part of the opening of the seven seals in the Book of Revelation,True,True,False,,Bible story; artistic theme,,restored
+Q1328065,Portrait of Eleanor of Toledo and her son Giovanni de' Medici,P180,Q237717,Eleanor of Toledo,Duchess of Florence (1522-1562),True,True,False,,human,Eleanor of Toledo,restored
+Q1328065,Portrait of Eleanor of Toledo and her son Giovanni de' Medici,P180,Q2633633,Giovanni de' Medici,Italian cardinal (1543-1562),True,True,False,,human,Giovanni de' Medici (cardinal),restored
+Q979440,Annunciation with Saints Maxima and Ansanus,P921,Q154326,Annunciation,announcement of the birth of Jesus to Mary,True,True,False,,artistic theme; gospel episode; religious holiday,Annunciation,restored
+Q979440,Annunciation with Saints Maxima and Ansanus,P180,Q2176980,Ansanus,"patron saint of Siena, a scion of the Anician family of Rome",True,True,False,,human,Ansanus,restored
+Q2426058,Pallas and the Centaur,P180,Q83203,centaur,mythological creature of a combination of a man and a horse,True,True,False,,fictional taxon,Centaur,restored
+Q686107,The Procession to Calvary,P921,Q66467313,procession to Calvary,biblical episode and artistic theme,True,True,False,,gospel episode; artistic theme; ascent; walking,,left out: repeats the title and has no text to show
+Q556553,The Land of Cockaigne,P921,Q6645,Cockaigne,medieval mythical land of plenty,True,True,False,,mythical location; artistic theme,Cockaigne,restored
+Q2594673,Samson and Delilah,P921,Q80912108,Samson and Delilah,biblical episode and artistic theme,True,True,False,,Bible story; artistic theme,,left out: repeats the title and has no text to show
+Q2594673,Samson and Delilah,P180,Q214648,Samson,"judge of ancient Israel, known for wielding supernatural strength (Judges)",True,True,False,,human biblical figure,Samson,restored
+Q2594673,Samson and Delilah,P180,Q937827,Delilah,woman described in the Book of Judges,True,True,False,,human biblical figure,Delilah,restored
+Q2528106,Portrait of Bindo Altoviti,P921,Q22810427,Bindo Altoviti,Italian private banker (1491-1557),True,True,False,,human,Bindo Altoviti,restored
+Q571416,Rubens and Isabella Brant in the honeysuckle bower,P180,Q2215964,Isabella Brant,First wife of painter Peter Paul Rubens,True,True,False,,human,Isabella Brant,restored
+Q2255224,Laocoön,P180,Q22878,Laocoön,"son of Acoetes in Greek mythology, a trojan priest",True,True,False,,mythological Greek character,Laocoön,restored
+Q2734881,Annunciation,P921,Q154326,Annunciation,announcement of the birth of Jesus to Mary,True,True,False,,artistic theme; gospel episode; religious holiday,Annunciation,restored
+Q1227359,Diptych of Federico da Montefeltro and Battista Sforza,P921,Q810972,Battista Sforza,Duchess of Urbino,True,True,False,,human,Battista Sforza,restored
+Q1227359,Diptych of Federico da Montefeltro and Battista Sforza,P921,Q435501,Federico da Montefeltro,"condottiere of the Italian Renaissance, and lord of Urbino",True,True,False,,human,Federico da Montefeltro,restored
+Q2537695,Judith,P921,Q13077250,Judith and Holofernes,biblical episode and artistic theme,True,True,False,,artistic theme; Bible story; Hebrew Bible episode,Judith beheading Holofernes,restored
+Q2537695,Judith,P180,Q26454627,Judith,biblical character of the Book of Judith,True,True,False,,human biblical figure; human,Judith,restored
+Q1243299,The Abduction of Europa,P180,Q165170,Europa,"Phoenician character in Greek mythology, daughter of Agenor",True,True,False,,mythological Greek character; fictional human,Europa (consort of Zeus),restored
+Q642198,"The Annunciation, with Saint Emidius",P921,Q154326,Annunciation,announcement of the birth of Jesus to Mary,True,True,False,,artistic theme; gospel episode; religious holiday,Annunciation,restored
+Q2715353,Saint Jerome in His Study,P921,Q44248,Jerome,4th and 5th-century Catholic and Eastern Orthodox saint and Doctor of the Church,True,True,False,,human,Jerome,restored
+Q3373691,Winter Landscape with Skaters,P180,Q1311,winter,"one of the Earth's four temperate seasons, occurring between autumn and spring; one of the 8 Sámi seasons",True,True,False,,recurring event,Winter,"left out: everyday word, not a subject"
+Q2467082,Visitation,P921,Q691810,Visitation,Christian story of Mary visiting Elizabeth,True,True,False,,gospel episode; artistic theme; holiday; religious holiday,Visitation (Christianity),restored
+Q1055117,Adoration of the Magi,P921,Q488841,adoration of the Magi,name given to the Christian subject in the Nativity of Jesus in art in which the three Magi worship Jesus,True,True,False,,artistic theme; gospel episode,Adoration of the Magi,restored
+Q2225699,Flora,P180,Q209644,Flora,goddess of prosperity in Roman mythology,True,True,False,,Roman deity; Sabine deity,Flora (mythology),restored
+Q4448822,Penitent Magdalene,P921,Q5989722,Penitent Magdalene,artistic theme,True,True,False,,artistic theme; Bible story,,left out: repeats the title and has no text to show
+Q9392232,Annunciation,P921,Q154326,Annunciation,announcement of the birth of Jesus to Mary,True,True,False,,artistic theme; gospel episode; religious holiday,Annunciation,restored
+Q2165279,Saint Catherine of Alexandria,P921,Q179718,Catherine of Alexandria,"Egyptian missionary, saint depicted with a wheel",True,True,False,,human; human whose existence is disputed,Catherine of Alexandria,restored
+Q3605057,The Fall of Man,P921,Q1135949,fall of man,"in Christianity, the transition of the first man and woman from a state of innocent obedience to God to a state of guilty disobedience",True,True,False,,myth; artistic theme; Bible story; change; cognition; incident,Fall of man,restored
+Q3769169,Judith Beheading Holofernes,P180,Q26454627,Judith,biblical character of the Book of Judith,True,True,False,,human biblical figure; human,Judith,restored
+Q3769169,Judith Beheading Holofernes,P180,Q625748,Holofernes,"figure in the Book of Judith; invading general of Nebuchadnezzar, beheaded by Judith",True,True,False,,human biblical figure,Holofernes,restored
+Q2567058,Christ Carrying the Cross,P921,Q3399226,Christ carrying the cross,"Christ on the road to Golgotha, artistic theme",True,True,False,,artistic theme; gospel episode,Christ Carrying the Cross,restored
+Q647202,Head of Medusa,P180,Q160730,Medusa,"in Greek mythology, one of the three Gorgons, described as a woman with snakes in place of hair, beheaded by Perseus",True,True,False,,mythological Greek character,Medusa,restored
+Q293990,Oedipus and the Sphinx,P180,Q130890,Oedipus,mythical Greek king of Thebes,True,True,False,,mythological Greek character,Oedipus,restored
+Q293990,Oedipus and the Sphinx,P180,Q151480,sphinx,mythological creature with the head of a human and the body of a lion,True,True,False,,mythical hybrid; mythical character,Sphinx,restored
+Q3877895,Noli me tangere,P921,Q124362,Noli me tangere,"Latin translation of ""touch me not""; influential phrase derived from the Christian Bible",True,True,False,,artistic theme; phrase; gospel episode,Noli me tangere,restored
+Q3605563,Adoration of the Shepherds,P921,Q1029715,adoration of the shepherds,part of the nativity story and a common subject in Christian art,True,True,False,,artistic theme; gospel episode,Adoration of the Shepherds,restored
+Q3874247,The Denial of Saint Peter,P180,Q33923,Saint Peter,apostle of Jesus Christ,True,True,False,,human,Saint Peter,restored
+Q2378567,Annunciation,P921,Q154326,Annunciation,announcement of the birth of Jesus to Mary,True,True,False,,artistic theme; gospel episode; religious holiday,Annunciation,restored
+Q1988152,Venus and Adonis,P180,Q47652,Venus,"Roman goddess of love, sexuality, procreation and pleasure",True,True,False,,Roman deity; fertility deity; goddess,Venus (mythology),restored
+Q1988152,Venus and Adonis,P180,Q163920,Adonis,Greek god of beauty and desire,True,True,False,,Greek deity,Adonis,left out: already 3 subject cards
+Q959537,Death of the Virgin,P921,Q1245512,Death of the Virgin,subject in art,True,True,False,,artistic theme,Death of the Virgin,restored
+Q1990128,Portrait of Lucrezia Panciatichi,P921,Q17480740,Lucrezia Panciatichi,wife of Bartolomeo Panciatichi (1507-1572),True,True,False,,human,,restored
+Q2714237,Cestello Annunciation,P921,Q154326,Annunciation,announcement of the birth of Jesus to Mary,True,True,False,,artistic theme; gospel episode; religious holiday,Annunciation,restored
+Q10749451,Abraham's Sacrifice,P180,Q9181,Abraham,foundational legendary figure among adherents of the eponymous Abrahamic religions,True,True,False,,human biblical figure,Abraham,restored
+Q4013804,Violante,P921,Q16747429,Violante Negretti,daughter of Palma Vecchio,True,True,False,,human,,restored
+Q595707,Laura,P921,Q270227,Laura de Noves,14th-century noblewoman; (1310-1348),True,True,False,,human,Laura de Noves,restored
+Q18222055,"Joséphine-Éléonore-Marie-Pauline de Galard de Brassac de Béarn (1825–1860), Princesse de Broglie",P921,Q16206573,Pauline de Galard de Brassac de Béarn,French noble (1825-1860),True,True,False,,human,,restored
+Q570163,The Woman Taken in Adultery,P921,Q492663,Jesus and the woman taken in adultery,passage (John 7:53–8:11) from the Gospel of John that does not appear in the earliest manuscripts,True,True,False,,pericope; interpolation; gospel episode; artistic theme,Jesus and the woman taken in adultery,restored
+Q570163,The Woman Taken in Adultery,P180,Q53724924,the woman taken in adultery,subject of a biblical story about Jesus,True,True,False,,human biblical figure,,restored
+Q3531531,Adoration of the Magi,P921,Q488841,adoration of the Magi,name given to the Christian subject in the Nativity of Jesus in art in which the three Magi worship Jesus,True,True,False,,artistic theme; gospel episode,Adoration of the Magi,restored
+Q740212,Jeremiah Lamenting the Destruction of Jerusalem,P180,Q158825,Jeremiah,biblical character; prophet,True,True,False,,human biblical figure,Jeremiah,restored
+Q1114913,Adoration of the Shepherds,P921,Q1029715,adoration of the shepherds,part of the nativity story and a common subject in Christian art,True,True,False,,artistic theme; gospel episode,Adoration of the Shepherds,restored
+Q2604155,Lamentation of Christ,P921,Q3155356,Lamentation of Christ,subject in Christian art,True,True,False,,artistic theme; gospel episode,Lamentation of Christ,restored
+Q2589202,Ahasuerus and Haman at the Feast of Esther,P180,Q732413,Esther,Biblical Jewish queen of Persia and Medes (Book of Esther),True,True,False,,human biblical figure,Esther,restored
+Q2589202,Ahasuerus and Haman at the Feast of Esther,P180,Q1370497,Ahasuerus,"name of one or more kings of Persia in the Hebrew Bible (Esther, Ezra, Daniel), cognate to the Greek form Xerxes or Artaxerxes",True,True,False,,human biblical figure,Ahasuerus,restored
+Q2589202,Ahasuerus and Haman at the Feast of Esther,P180,Q650680,Haman,Biblical figure (Book of Esther),True,True,False,,human biblical figure,Haman,restored
+Q3399498,Portrait of Cardinal Niccolò Albergati,P180,Q717720,Niccolò Albergati,Catholic cardinal,True,True,False,,human,Niccolò Albergati,restored
+Q949323,Fray Hortensio Félix Paravicino,P921,Q648396,Hortensio Félix Paravicino,Spanish monk and writer (1580-1633),True,True,False,,human,Hortensio Félix Paravicino,restored
+Q3733425,Esther before Ahasuerus,P921,Q124477351,Esther before Ahasuerus,biblical episode and artistic theme,True,True,False,,Bible story; artistic theme,,left out: repeats the title and has no text to show
+Q3733425,Esther before Ahasuerus,P180,Q732413,Esther,Biblical Jewish queen of Persia and Medes (Book of Esther),True,True,False,,human biblical figure,Esther,restored
+Q3733425,Esther before Ahasuerus,P180,Q1370497,Ahasuerus,"name of one or more kings of Persia in the Hebrew Bible (Esther, Ezra, Daniel), cognate to the Greek form Xerxes or Artaxerxes",True,True,False,,human biblical figure,Ahasuerus,restored
+Q4009580,Venus and Cupid,P921,Q117007545,Venus and Cupid,artistic theme,True,True,False,,artistic theme; myth; fictional duo,,left out: repeats the title and has no text to show
+Q4009580,Venus and Cupid,P180,Q47652,Venus,"Roman goddess of love, sexuality, procreation and pleasure",True,True,False,,Roman deity; fertility deity; goddess,Venus (mythology),restored
+Q27033728,Madonna and Child Enthroned with Saints,P921,Q9309699,Madonna and Child,artistic depiction of Mary with her child Jesus,True,True,False,,artistic theme; two biblical humans,,restored
+Q2805058,Cupid Complaining to Venus,P180,Q47652,Venus,"Roman goddess of love, sexuality, procreation and pleasure",True,True,False,,Roman deity; fertility deity; goddess,Venus (mythology),left out: already 3 subject cards
+Q2805058,Cupid Complaining to Venus,P180,Q5011,Cupid,"Roman deity, counterpart of Eros",True,True,False,,Roman deity; fertility deity; mythical creature,Cupid,left out: already 3 subject cards
+Q2311238,Portrait of a Couple probably Isaac Massa and Beatrix van der Laen,P180,Q93394,Isaac Massa,"Dutch grain trader, traveller and diplomat (1586–1643)",True,True,False,,human,Isaac Massa,restored
+Q2311238,Portrait of a Couple probably Isaac Massa and Beatrix van der Laen,P180,Q15121372,Beatrix van der Laen,wife of Isaac Massa,True,True,False,,human,,restored
+Q3221859,Coronation of the Virgin,P921,Q1093370,Coronation of the Virgin,subject in Christian art,True,True,False,,artistic theme,Coronation of the Virgin,restored
+Q1055111,Madonna and Child,P921,Q9309699,Madonna and Child,artistic depiction of Mary with her child Jesus,True,True,False,,artistic theme; two biblical humans,,restored
+Q880502,Willem van Heythuysen posing with a sword,P921,Q16859709,Willem van Heythuysen,Dutch businessman and hofje founder in Haarlem and Weert,True,True,False,,human,Willem van Heythuysen,restored
+Q3636299,The Battle of the Amazons,P180,Q134154,Amazons,warrior women from Greek mythology,True,True,False,,group of Greek mythical characters; mythical people; fictional tribe,Amazons,restored
+Q2381716,The Flight into Egypt,P921,Q837143,Flight into Egypt,"Story about the flight of Joseph, Mary and the infant Jesus in the Christian Bible",True,True,False,,itinerary; gospel episode; flight; artistic theme,Flight into Egypt,restored
+Q9372005,Venus and Mars,P180,Q47652,Venus,"Roman goddess of love, sexuality, procreation and pleasure",True,True,False,,Roman deity; fertility deity; goddess,Venus (mythology),restored
+Q2898121,The Death of Actaeon,P180,Q208531,Actaeon,son of Aristaeus in Greek mythology,True,True,False,,mythological Greek character,Actaeon,restored
+Q1410866,Martyrdom of Saint Sebastian,P921,Q65508996,martyrdom of Saint Sebastian,event and artistic theme,True,True,False,,artistic theme; martyrdom,,left out: repeats the title and has no text to show
+Q1410866,Martyrdom of Saint Sebastian,P180,Q183332,Saint Sebastian,Christian saint and martyr (256–288),True,True,False,,human,Saint Sebastian,restored
+Q1984131,Saint George and the Dragon,P921,Q2509393,Saint George and the Dragon,medieval legend,True,True,False,,artistic theme; legend,Saint George and the Dragon,restored
+Q1984131,Saint George and the Dragon,P180,Q48438,Saint George,Christian saint and martyr (died 303),True,True,False,,human whose existence is disputed; human; legendary saint,Saint George,restored
+Q3769182,Judith and Holofernes,P921,Q13077250,Judith and Holofernes,biblical episode and artistic theme,True,True,False,,artistic theme; Bible story; Hebrew Bible episode,Judith beheading Holofernes,restored
+Q3769182,Judith and Holofernes,P180,Q26454627,Judith,biblical character of the Book of Judith,True,True,False,,human biblical figure; human,Judith,restored
+Q9140602,The Fall of Man,P921,Q1135949,fall of man,"in Christianity, the transition of the first man and woman from a state of innocent obedience to God to a state of guilty disobedience",True,True,False,,myth; artistic theme; Bible story; change; cognition; incident,Fall of man,restored
+Q24843240,Hercules Separates Mounts Calpe and Abylla,P180,Q240679,Hercules,Roman adaptation of the Greek divine hero Heracles,True,True,False,,Roman deity,Hercules,restored
+Q14425553,Danaë,P180,Q190582,Danaë,"daughter of Acrisius of Argos and Queen Eurydice, mother of Perseus, in Greek mythology",True,True,False,,mythological Greek character,Danaë,restored
+Q644887,Judith and Holofernes,P921,Q13077250,Judith and Holofernes,biblical episode and artistic theme,True,True,False,,artistic theme; Bible story; Hebrew Bible episode,Judith beheading Holofernes,restored
+Q644887,Judith and Holofernes,P180,Q26454627,Judith,biblical character of the Book of Judith,True,True,False,,human biblical figure; human,Judith,restored
+Q644887,Judith and Holofernes,P180,Q625748,Holofernes,"figure in the Book of Judith; invading general of Nebuchadnezzar, beheaded by Judith",True,True,False,,human biblical figure,Holofernes,restored
+Q5906551,Hercules and the Hydra,P180,Q170379,Hydra,"ancient serpent-like chthonic water monster, with reptilian traits, that possessed many heads, in Greek mythology",True,True,False,,mythological serpent; mythological Greek character; dragon,Lernaean Hydra,restored
+Q3897210,Landscape with Charon Crossing the Styx,P180,Q6612,Charon,ferryman of Hades in Greek-Roman mythology,True,True,False,,Greek deity; death deity; psychopomp,Charon,restored
+Q3212193,Portrait of Mariana of Austria,P921,Q311469,Mariana of Austria,Queen consort of Spain (1634-1696),True,True,False,,human,Mariana of Austria,restored
+Q1133881,Equestrian Portrait of Prince Balthasar Charles,P921,Q552232,Balthasar Charles,Prince of Asturias; (1629-1646),True,True,False,,human,"Balthasar Charles, Prince of Asturias",restored
+Q3605536,Adoration of the Magi,P921,Q488841,adoration of the Magi,name given to the Christian subject in the Nativity of Jesus in art in which the three Magi worship Jesus,True,True,False,,artistic theme; gospel episode,Adoration of the Magi,restored
+Q9248672,The Girlhood of Mary Virgin,P180,Q345,Mary,mother of Jesus Christ,True,True,False,,human biblical figure; human,"Mary, mother of Jesus",restored
+Q3937442,Emperor Maximilian I,P921,Q150726,Maximilian I,Holy Roman Emperor (1459-1519),True,True,False,,human,"Maximilian I, Holy Roman Emperor",restored
+Q2270778,The Denial of Saint Peter,P180,Q33923,Saint Peter,apostle of Jesus Christ,True,True,False,,human,Saint Peter,restored
+Q2680589,The Agony in the Garden,P921,Q2467856,Agony in the Garden,episode from the life of Jesus Christ,True,True,False,,narrative; gospel episode; artistic theme; agony,Agony in the Garden,restored
+Q780466,Saint George and the Dragon,P921,Q2509393,Saint George and the Dragon,medieval legend,True,True,False,,artistic theme; legend,Saint George and the Dragon,restored
+Q780466,Saint George and the Dragon,P180,Q48438,Saint George,Christian saint and martyr (died 303),True,True,False,,human whose existence is disputed; human; legendary saint,Saint George,restored
+Q3399422,Portrait of Marchesa Brigida Spinola-Doria,P921,Q96323408,Brigida Spinola,Genoese noblewoman,True,True,False,,human,,restored
+Q4373336,Portrait of Maria Trip,P921,Q24327971,Maria Trip,daughter of Elias Trip and Aletta Adriaensdochter (1619-1683),True,True,False,,human,,restored
+Q6553555,The Holy Trinity,P921,Q37090,Holy Trinity,"Christian conception of God as consisting of three persons (hypostases) — the Father, the Son, and the Holy Spirit — sharing the same substance (ousia)",True,True,False,,Christian dogma; attributes of God in Christianity; monad; triad,Trinity,restored
+Q1114361,The Jester Named Don John of Austria,P180,Q215548,jester,historical entertainer,True,True,False,,historical profession; stock character; profession,Jester,"left out: everyday word, not a subject"
+Q368788,Pietà,P921,Q223689,Pietà,biblical and artistic theme of the Virgin Mary cradling the dead body of Jesus,True,True,False,,artistic theme,Pietà,restored
+Q3797771,Coronation of the Virgin,P921,Q1093370,Coronation of the Virgin,subject in Christian art,True,True,False,,artistic theme,Coronation of the Virgin,restored
+Q3937473,Portrait of Bartolomeo Panciatichi,P921,Q3635399,Bartolomeo Panciatichi,Italian politician,True,True,False,,human,Bartolomeo Panciatichi,restored
+Q3605532,Adoration of the Magi,P921,Q488841,adoration of the Magi,name given to the Christian subject in the Nativity of Jesus in art in which the three Magi worship Jesus,True,True,False,,artistic theme; gospel episode,Adoration of the Magi,restored
+Q126467,Portrait of Monsieur and Madame Auguste Manet,P180,Q766737,Auguste Manet,French jurist (1797–1862),True,True,False,,human,,restored
+Q3900153,Perseus and Andromeda,P921,Q26988394,Perseus and Andromeda,artistic theme from classical mythology,True,True,False,,artistic theme; myth; fictional duo,,left out: repeats the title and has no text to show
+Q3900153,Perseus and Andromeda,P180,Q161582,Andromeda,Ethiopian princess in Greek mythology,True,True,False,,mythological Greek character,Andromeda (mythology),left out: already 3 subject cards
+Q6622215,I Saw the Figure 5 in Gold,P180,Q203,5,natural number,True,True,False,,prime number; Fermat number; positive integer; automorphic number; odd number; centered square number; centered tetrahedral number; pentagonal number; pentatope number; square pyramidal number; Fibonacci prime; Fibonacci number; factorial prime; harshad number; primorial prime; trimorphic number; Fermat prime; character,5,"left out: everyday word, not a subject"
+Q19920734,The Midnight Ride of Paul Revere,P180,Q327071,Paul Revere,American silversmith and Patriot in the American Revolution (1735–1818),True,True,False,,human,Paul Revere,restored
+Q3784753,Cardinal Fernando Niño de Guevara,P921,Q1392508,Fernando Niño de Guevara,"(1541-1609) Cardinal, Archbishop of Seville and Spanish Grand Inquisitor",True,True,False,,human,Fernando Niño de Guevara,restored
+Q3948737,Virgin and Child with Saint Anne,P921,Q563707,Virgin and Child with Saint Anne,artistic theme,True,True,False,,artistic theme; group of biblical humans,Virgin and Child with Saint Anne,restored
+Q3948737,Virgin and Child with Saint Anne,P180,Q164294,Saint Anne,mother of Virgin Mary in Christian and Islamic traditions; unnamed in the New Testament or Quran,True,True,False,,human,Saint Anne,left out: already 3 subject cards
+Q6728394,Madonna and Child,P921,Q9309699,Madonna and Child,artistic depiction of Mary with her child Jesus,True,True,False,,artistic theme; two biblical humans,,restored
+Q3936368,Rest on the Flight into Egypt,P921,Q3427290,Rest on the flight into Egypt,subject in Christian art,True,True,False,,artistic theme,Rest on the Flight into Egypt,restored
+Q12738203,Mr and Mrs William Hallett ('The Morning Walk'),P921,Q136296834,William Hallett,1764-1842,True,True,False,,human,,left out: repeats the title and has no text to show
+Q7759351,The Raising of Lazarus,P921,Q3937194,Raising of Lazarus,Biblical episode and artistic theme,True,True,False,,miracles of Jesus; artistic theme; gospel episode; pericope,Raising of Lazarus,restored
+Q3809182,Portrait of Jerónimo de Cevallos,P921,Q21070633,Jerónimo de Cevallos,Spanish jurist,True,True,False,,human,Jerónimo de Cevallos,restored
+Q4245125,"Venus, Adonis and Cupid",P180,Q163920,Adonis,Greek god of beauty and desire,True,True,False,,Greek deity,Adonis,restored
+Q4245125,"Venus, Adonis and Cupid",P180,Q47652,Venus,"Roman goddess of love, sexuality, procreation and pleasure",True,True,False,,Roman deity; fertility deity; goddess,Venus (mythology),left out: already 3 subject cards
+Q4245125,"Venus, Adonis and Cupid",P180,Q5011,Cupid,"Roman deity, counterpart of Eros",True,True,False,,Roman deity; fertility deity; mythical creature,Cupid,left out: already 3 subject cards
+Q3829345,Leda and the Swan,P180,Q182019,Leda,daughter of Thestius in Greek mythology,True,True,False,,mythological Greek character,Leda (mythology),restored
+Q32381,Virgin and Child with Saint Anne,P921,Q563707,Virgin and Child with Saint Anne,artistic theme,True,True,False,,artistic theme; group of biblical humans,Virgin and Child with Saint Anne,restored
+Q32381,Virgin and Child with Saint Anne,P180,Q164294,Saint Anne,mother of Virgin Mary in Christian and Islamic traditions; unnamed in the New Testament or Quran,True,True,False,,human,Saint Anne,restored
+Q3937511,Portrait of Eleonora Gonzaga della Rovere,P921,Q286247,Eleonora Gonzaga,Duchess of Urbino (1493–1550),True,True,False,,human,"Eleonora Gonzaga, Duchess of Urbino",restored
+Q2267509,The Return of Judith to Bethulia,P180,Q26454627,Judith,biblical character of the Book of Judith,True,True,False,,human biblical figure; human,Judith,restored
+Q3013751,Portrait of Guidobaldo da Montefeltro,P921,Q969797,Guidobaldo da Montefeltro,Italian condottiero and Duke of Urbino,True,True,False,,human,Guidobaldo da Montefeltro,restored
+Q3731236,Hercules and the Hydra,P180,Q170379,Hydra,"ancient serpent-like chthonic water monster, with reptilian traits, that possessed many heads, in Greek mythology",True,True,False,,mythological serpent; mythological Greek character; dragon,Lernaean Hydra,restored
+Q1996494,Newton,P921,Q935,Isaac Newton,English mathematician and physicist (1642–1727),True,True,False,,human,Isaac Newton,restored
+Q5800462,Separation of David and Jonathan,P180,Q41370,David,king of Israel and Judah,True,True,False,,human biblical figure,David,restored
+Q5800462,Separation of David and Jonathan,P180,Q74891,Jonathan,heroic figure in 1 Samuel,True,True,False,,human biblical figure,Jonathan (1 Samuel),restored
+Q3948607,Samson and Delilah,P921,Q80912108,Samson and Delilah,biblical episode and artistic theme,True,True,False,,Bible story; artistic theme,,left out: repeats the title and has no text to show
+Q3948607,Samson and Delilah,P180,Q214648,Samson,"judge of ancient Israel, known for wielding supernatural strength (Judges)",True,True,False,,human biblical figure,Samson,restored
+Q3948607,Samson and Delilah,P180,Q937827,Delilah,woman described in the Book of Judges,True,True,False,,human biblical figure,Delilah,restored
+Q3853758,Lucretia and her Husband Lucius Tarquinius Collatinus,P180,Q353188,Lucius Tarquinius Collatinus,one of the first two consuls of the Roman Republic (509 BC),True,True,False,,human; human whose existence is disputed,Lucius Tarquinius Collatinus,restored
+Q6075225,Lamentation,P921,Q3155356,Lamentation of Christ,subject in Christian art,True,True,False,,artistic theme; gospel episode,Lamentation of Christ,restored
+Q20088065,"Portrait of Alfonso d'Avalos, Marchese del Vasto, in Armor with a Page",P921,Q670504,Alfonso d'Avalos,Spanish-Italian nobleman; Governor of the Duchy of Milan,True,True,False,,human,Alfonso d'Avalos,restored
+Q568100,The Descent from the Cross,P921,Q13365963,Descent from the Cross,representation in art of Christ being taken from the cross,True,True,False,,gospel episode; artistic theme,Descent from the Cross,restored
+Q738242,Portrait of Jakob Fugger the Rich,P921,Q65103,Jakob Fugger,German merchant (1459-1526),True,True,False,,human,Jakob Fugger,restored
+Q22329907,Danaë,P921,Q190582,Danaë,"daughter of Acrisius of Argos and Queen Eurydice, mother of Perseus, in Greek mythology",True,True,False,,mythological Greek character,Danaë,restored
+Q3208203,The Last Communion of Saint Jerome,P180,Q44248,Jerome,4th and 5th-century Catholic and Eastern Orthodox saint and Doctor of the Church,True,True,False,,human,Jerome,restored
+Q19911450,Blind Orion Searching for the Rising Sun,P921,Q201261,Orion,giant huntsman in Greek mythology,True,True,False,,Greek deity,Orion (mythology),restored
+Q1706136,Joseph with Jacob in Egypt,P180,Q145746,Joseph,"Biblical figure, son of Jacob and Rachel and governor of Egypt during the late Hyksos dynasty",True,True,False,,human biblical figure,Joseph (Genesis),restored
+Q1056007,Annunciation,P921,Q154326,Annunciation,announcement of the birth of Jesus to Mary,True,True,False,,artistic theme; gospel episode; religious holiday,Annunciation,restored
+Q16201273,Ellen Terry as Lady Macbeth,P921,Q241966,Ellen Terry,English actress (1847–1928),True,True,False,,human,Ellen Terry,restored
+Q16201273,Ellen Terry as Lady Macbeth,P180,Q2454065,Lady Macbeth,character from Shakespeare's play,True,True,False,,character in Macbeth; fictional human,Lady Macbeth,restored
+Q3976750,Lucretia,P921,Q65548687,suicide of Lucretia,semi-legendary event and artistic theme,True,True,False,,"suicide in fiction, legend or myth; legend; artistic theme",,left out: repeats the title and has no text to show
+Q3842561,The Virgin and Child between Saint Anthony of Padua and Saint Roch,P180,Q167477,Anthony of Padua,"Franciscan saint, Doctor of the Church (1195–1231)",True,True,False,,human,Anthony of Padua,restored
+Q3842561,The Virgin and Child between Saint Anthony of Padua and Saint Roch,P180,Q152457,Saint Roch,Christian saint (c.1348 - c.1376),True,True,False,,human,Saint Roch,left out: already 3 subject cards
+Q6119106,St John the Evangelist,P921,Q328804,John the Evangelist,"author of the Gospel of John; traditionally identified with John the Apostle of Jesus, John of Patmos (author of Revelation), and John the Presbyter",True,True,False,,human; human biblical figure,John the Evangelist,restored
+Q18508779,Marriage of the Virgin,P921,Q3291129,marriage of the Virgin,artistic theme,True,True,False,,gospel episode; artistic theme,Marriage of the Virgin,restored
+Q3784764,Martyrdom of Saint Sebastian,P921,Q65508996,martyrdom of Saint Sebastian,event and artistic theme,True,True,False,,artistic theme; martyrdom,,left out: repeats the title and has no text to show
+Q3784764,Martyrdom of Saint Sebastian,P180,Q183332,Saint Sebastian,Christian saint and martyr (256–288),True,True,False,,human,Saint Sebastian,restored
+Q8202299,Apparition of the Apostle Peter to Saint Peter Nolasco,P180,Q33923,Saint Peter,apostle of Jesus Christ,True,True,False,,human,Saint Peter,restored
+Q8202299,Apparition of the Apostle Peter to Saint Peter Nolasco,P180,Q468802,Peter Nolasco,Spanish saint,True,True,False,,human,Peter Nolasco,restored
+Q5967017,The Flight into Egypt,P921,Q837143,Flight into Egypt,"Story about the flight of Joseph, Mary and the infant Jesus in the Christian Bible",True,True,False,,itinerary; gospel episode; flight; artistic theme,Flight into Egypt,restored
+Q3825684,Saint George and the Dragon,P921,Q2509393,Saint George and the Dragon,medieval legend,True,True,False,,artistic theme; legend,Saint George and the Dragon,restored
+Q3825684,Saint George and the Dragon,P180,Q48438,Saint George,Christian saint and martyr (died 303),True,True,False,,human whose existence is disputed; human; legendary saint,Saint George,restored
+Q3937666,Portrait of Sir Richard Southwell,P921,Q7329170,Richard Southwell,English courtier and politician (1502-1564),True,True,False,,human,Richard Southwell (courtier),restored
+Q3797764,Coronation of the Virgin,P921,Q1093370,Coronation of the Virgin,subject in Christian art,True,True,False,,artistic theme,Coronation of the Virgin,restored
+Q3731227,Heracles and Antaeus,P180,Q272006,Antaeus,giant in Greek and Amazigh (Berber) mythology,True,True,False,,mythological Greek character; giant,Antaeus,restored
+Q3837030,Lorenzo Pagans and Auguste de Gas,P180,Q11933522,Lorenzo Pagans,"Spanish (catalan) singer, musician and composer",True,True,False,,human,,restored
+Q3204212,Flooding at Port-Marly,P180,Q8068,flood,overflow of water that submerges land that is usually dry,True,True,False,,type of event,Flood,"left out: everyday word, not a subject"
+Q3610098,Pallas Athena,P921,Q37122,Athena,goddess of wisdom and war in ancient Greek religion and mythology,True,True,False,,goddess; Greek deity; Olympian god; war deity; art deity; deity of wisdom; deity of crafts,Athena,restored
+Q9202855,Haman recognizes his fate,P921,Q650680,Haman,Biblical figure (Book of Esther),True,True,False,,human biblical figure,Haman,restored
+Q3230385,The Farewell of Telemachus and Eucharis,P180,Q192482,Telemachus,"in Greek mythology, the son of Odysseus and Penelope, a character from Homer's ""Odyssey""",True,True,False,,mythological Greek character,Telemachus,restored
+Q3230385,The Farewell of Telemachus and Eucharis,P180,Q5405822,Eucharis,attendant of the nymph Calypso in Fenelon's Aventures de Télémaque,True,True,False,,literary character,Eucharis (fiction),restored
+Q3797773,Coronation of the Virgin,P921,Q1093370,Coronation of the Virgin,subject in Christian art,True,True,False,,artistic theme,Coronation of the Virgin,restored
+Q4803790,Ascanius Shooting the Stag of Sylvia,P180,Q655566,Ascanius,legendary founder of Alba Longa,True,True,False,,mythological Greek character,Ascanius,restored
+Q16965240,Florinda,P180,Q20410033,Florinda,medieval woman,True,True,False,,legendary figure; fictional human,Florinda la Cava,restored
+Q3202069,The Annunciation,P921,Q154326,Annunciation,announcement of the birth of Jesus to Mary,True,True,False,,artistic theme; gospel episode; religious holiday,Annunciation,restored
+Q19912157,Telemachus and the Nymphs of Calypso,P180,Q192482,Telemachus,"in Greek mythology, the son of Odysseus and Penelope, a character from Homer's ""Odyssey""",True,True,False,,mythological Greek character,Telemachus,restored
+Q19912047,The Sorrow of Telemachus,P180,Q192482,Telemachus,"in Greek mythology, the son of Odysseus and Penelope, a character from Homer's ""Odyssey""",True,True,False,,mythological Greek character,Telemachus,restored
+Q8464346,Christ Carrying the Cross,P921,Q3399226,Christ carrying the cross,"Christ on the road to Golgotha, artistic theme",True,True,False,,artistic theme; gospel episode,Christ Carrying the Cross,restored
+Q19911452,The Judgment of Paris,P180,Q167646,Paris,"mythological son of Priam, king of Troy",True,True,False,,mythological Greek character,Paris (mythology),left out: already 3 subject cards
+Q3933578,The Raising of Lazarus,P921,Q3937194,Raising of Lazarus,Biblical episode and artistic theme,True,True,False,,miracles of Jesus; artistic theme; gospel episode; pericope,Raising of Lazarus,restored
+Q3847405,Mary Magdalene,P921,Q63070,Mary Magdalene,follower of Jesus (–100),True,True,False,,human biblical figure; human,Mary Magdalene,restored
+Q27957610,Esther before Ahasuerus,P921,Q124477351,Esther before Ahasuerus,biblical episode and artistic theme,True,True,False,,Bible story; artistic theme,,left out: repeats the title and has no text to show
+Q27957610,Esther before Ahasuerus,P180,Q732413,Esther,Biblical Jewish queen of Persia and Medes (Book of Esther),True,True,False,,human biblical figure,Esther,restored
+Q27957610,Esther before Ahasuerus,P180,Q1370497,Ahasuerus,"name of one or more kings of Persia in the Hebrew Bible (Esther, Ezra, Daniel), cognate to the Greek form Xerxes or Artaxerxes",True,True,False,,human biblical figure,Ahasuerus,restored
+Q7811679,Tobias and the Angel,P921,Q3530155,Tobias and the Angel,artistic subject from the Book of Tobit,True,True,False,,artistic theme; Bible story,Tobias and the Angel,restored
+Q7811679,Tobias and the Angel,P180,Q1412773,Tobias,son of Tobit and husband of Sarah in the Book of Tobit,True,True,False,,human biblical figure,"Tobias, son of Tobit",restored
+Q75846,Christ Washing the Disciples' Feet,P921,Q66459381,Christ washing the Disciples' feet,biblical episode and artistic theme,True,True,False,,gospel episode; artistic theme; ritual foot washing in Christianity; ritual purification,,left out: repeats the title and has no text to show
+Q14858463,Adoration of the Magi Triptych,P921,Q488841,adoration of the Magi,name given to the Christian subject in the Nativity of Jesus in art in which the three Magi worship Jesus,True,True,False,,artistic theme; gospel episode,Adoration of the Magi,restored
+Q10875359,Saint Anthony of Padua,P921,Q167477,Anthony of Padua,"Franciscan saint, Doctor of the Church (1195–1231)",True,True,False,,human,Anthony of Padua,restored
+Q288380,Equestrian Portrait of Elisabeth of France,P921,Q274732,Elisabeth of France,Queen consort of Spain (1602-1644),True,True,False,,human,"Elisabeth of France, Queen of Spain",restored
+Q3937472,Portrait of Bia de' Medici,P921,Q2527353,Bia de' Medici,illegitimate daughter of Cosimo I de' Medici,True,True,False,,human,Bia de' Medici,restored
+Q3664358,Supper at Emmaus,P921,Q16519437,Supper at Emmaus,"Biblical subject and artistic theme, follows Jesus' appearance in the road to Emmaus",True,True,False,,gospel episode; artistic theme,Supper at Emmaus,restored
+Q649875,Susanna and the Elders,P921,Q16930210,Susanna and the Elders,episode in the Additions to Daniel,True,True,False,,chapter of the Bible; artistic theme; Bible story,,restored
+Q649875,Susanna and the Elders,P180,Q756861,Susanna,"character in the deuterocanonical additions to the Book of Daniel (for the section of the additions to Daniel, use Q35555488)",True,True,False,,human biblical figure,Susanna (Book of Daniel),restored
+Q3889222,"Madonna and Child with Saints Francis, Damian, Cosmas and Anthony of Padua",P180,Q167477,Anthony of Padua,"Franciscan saint, Doctor of the Church (1195–1231)",True,True,False,,human,Anthony of Padua,restored
+Q27981782,Coronation of Saint Rosalia,P180,Q254402,Saint Rosalia,"Italian saint of Palermo, honored for divine intermediation during the plague there",True,True,False,,human,Saint Rosalia,restored
+Q1400994,"Shirley Temple, The Youngest, Most Sacred Monster of the Cinema in Her Time",P921,Q182580,Shirley Temple,American actress and diplomat (1928–2014),True,True,False,,human,Shirley Temple,restored
+Q3685122,Lamentation of Christ,P921,Q3155356,Lamentation of Christ,subject in Christian art,True,True,False,,artistic theme; gospel episode,Lamentation of Christ,restored
+Q25986,Susanna and the Elders,P921,Q16930210,Susanna and the Elders,episode in the Additions to Daniel,True,True,False,,chapter of the Bible; artistic theme; Bible story,,restored
+Q25986,Susanna and the Elders,P180,Q756861,Susanna,"character in the deuterocanonical additions to the Book of Daniel (for the section of the additions to Daniel, use Q35555488)",True,True,False,,human biblical figure,Susanna (Book of Daniel),restored
+Q26713329,The Finding of Moses,P921,Q16156185,Finding of Moses,artistic theme,True,True,False,,artistic theme; Bible story,Finding of Moses,restored
+Q19904863,Portrait of Charlotte du Val d'Ognes,P921,Q120531975,Charlotte du Val d'Ognes,French aristocrat,True,True,False,,human,Charlotte du Val d'Ognes,restored
+Q19894606,Virgin and Child with Saints Catherine of Alexandria and Barbara,P180,Q179718,Catherine of Alexandria,"Egyptian missionary, saint depicted with a wheel",True,True,False,,human; human whose existence is disputed,Catherine of Alexandria,left out: already 3 subject cards
+Q19856861,Saint Jerome as Scholar,P921,Q44248,Jerome,4th and 5th-century Catholic and Eastern Orthodox saint and Doctor of the Church,True,True,False,,human,Jerome,restored
+Q3234637,Small Meadows in Spring - By,P180,Q1312,spring,"one of the Earth's four temperate seasons, occurring between winter and summer; one of the 8 Sámi seasons",True,True,False,,recurring event,Spring (season),"left out: everyday word, not a subject"
+Q369582,Madonna and Child,P921,Q9309699,Madonna and Child,artistic depiction of Mary with her child Jesus,True,True,False,,artistic theme; two biblical humans,,restored
+Q12146958,Portrait of Ranuccio Farnese,P921,Q708666,Ranuccio Farnese,Italian prelate who was Cardinal of Santa Lucia in Selci (1530-1565),True,True,False,,human,Ranuccio Farnese (cardinal),restored
+Q5965726,The Annunciation,P921,Q154326,Annunciation,announcement of the birth of Jesus to Mary,True,True,False,,artistic theme; gospel episode; religious holiday,Annunciation,restored
+Q18602467,Nativity of St. John the Baptist,P180,Q40662,John the Baptist,1st-century Jewish itinerant preacher (Bible),True,True,False,,human biblical figure; human,John the Baptist,left out: already 3 subject cards
+Q8355032,Rest on the Flight into Egypt,P921,Q3427290,Rest on the flight into Egypt,subject in Christian art,True,True,False,,artistic theme,Rest on the Flight into Egypt,restored
+Q5946505,Joseph and Potiphar's Wife,P921,Q21176029,Joseph and Potiphar's wife,episode in Book of Genesis,True,True,False,,Hebrew Bible episode; artistic theme,,restored
+Q5946505,Joseph and Potiphar's Wife,P180,Q145746,Joseph,"Biblical figure, son of Jacob and Rachel and governor of Egypt during the late Hyksos dynasty",True,True,False,,human biblical figure,Joseph (Genesis),restored
+Q3842700,Madonna of the Roses,P921,Q3213796,Madonna of the roses,artistic theme,True,True,False,,artistic theme,,left out: repeats the title and has no text to show
+Q3877890,Noli me tangere,P921,Q124362,Noli me tangere,"Latin translation of ""touch me not""; influential phrase derived from the Christian Bible",True,True,False,,artistic theme; phrase; gospel episode,Noli me tangere,restored
+Q3937495,Portrait of Carlo de' Medici,P921,Q2507940,Carlo de' Medici,priest,True,True,False,,human,Carlo de' Medici,restored
+Q16954398,The Descent from the Cross,P921,Q13365963,Descent from the Cross,representation in art of Christ being taken from the cross,True,True,False,,gospel episode; artistic theme,Descent from the Cross,restored
+Q9389444,Descent from the Cross,P921,Q13365963,Descent from the Cross,representation in art of Christ being taken from the cross,True,True,False,,gospel episode; artistic theme,Descent from the Cross,restored
+Q9184549,Roman Charity,P921,Q1188850,Roman Charity,legendary story about a woman Pero who secretly breastfeeds her father Cimon,True,True,False,,exemplum; artistic theme; legend; breastfeeding; humanism,Roman Charity,restored
+Q15293656,The Tower of Babel,P921,Q41213,Tower of Babel,biblical pericope about hubris and the origin of languages,True,True,False,,Hebrew Bible episode; artistic theme; narrative motif; myth of origins,Tower of Babel,restored
+Q71254844,Lucretia,P921,Q65548687,suicide of Lucretia,semi-legendary event and artistic theme,True,True,False,,"suicide in fiction, legend or myth; legend; artistic theme",,left out: repeats the title and has no text to show
+Q20178589,Lot and his Daughters,P921,Q64685209,Lot and his daughters,biblical episode and artistic theme,True,True,False,,Hebrew Bible episode; artistic theme,,left out: repeats the title and has no text to show
+Q20178589,Lot and his Daughters,P180,Q40574,Lot,Biblical and Quranic figure who had incestual daughters,True,True,False,,human biblical figure,Lot (biblical person),restored
+Q21372308,Raising of the Cross,P921,Q7759352,Raising of the Cross,biblical episode and artistic theme,True,True,False,,artistic theme; gospel episode,Raising of the Cross,restored
+Q6102747,The reconciliation of Jacob and Esau,P180,Q6119506,Jacob and Esau,story in the Book of Genesis,True,True,False,,group of biblical humans; Bible story; brother duo,Jacob and Esau,restored
+Q6102747,The reconciliation of Jacob and Esau,P180,Q220822,Esau,"in Genesis, the older son of Isaac and the brother of Jacob",True,True,False,,human biblical figure,Esau,restored
+Q6102747,The reconciliation of Jacob and Esau,P180,Q289957,Jacob,"in Genesis, a son of Isaac, also known as Israel; the patriarch of the Israelites",True,True,False,,human biblical figure,Jacob,left out: already 3 subject cards
+Q17642974,Portrait of Claes Duyst van Voorhout,P921,Q17370292,Claes Duyst van Voorhout,Haarlem brewer,True,True,False,,human,,restored
+Q1125200,Madonna and Child with Angels,P921,Q9309699,Madonna and Child,artistic depiction of Mary with her child Jesus,True,True,False,,artistic theme; two biblical humans,,restored
+Q20175244,Rest on the Flight into Egypt,P921,Q3427290,Rest on the flight into Egypt,subject in Christian art,True,True,False,,artistic theme,Rest on the Flight into Egypt,restored
+Q19911632,Rest on the Flight into Egypt,P921,Q3427290,Rest on the flight into Egypt,subject in Christian art,True,True,False,,artistic theme,Rest on the Flight into Egypt,restored
+Q3842406,Madonna and Child,P921,Q9309699,Madonna and Child,artistic depiction of Mary with her child Jesus,True,True,False,,artistic theme; two biblical humans,,restored
+Q26705706,The Adoration of the Name of Jesus,P921,Q21163375,adoration of the name of Jesus,subject in Christian art,True,True,False,,artistic theme,,restored
+Q6106770,Portrait of Rodrigo Vázquez de Arce,P921,Q6110834,Rodrigo Vázquez de Arce,Spanish politician,True,True,False,,human,Rodrigo Vázquez de Arce,restored
+Q27701409,Apollo as Victor over Pan,P180,Q37340,Apollo,god in Greek and later Roman mythology,True,True,False,,Greek deity; solar deity; Olympian god; Roman deity,Apollo,left out: already 3 subject cards
+Q27701409,Apollo as Victor over Pan,P180,Q132582,Pan,"Greek god of the mountain wilds, shepherds, flocks, rustic music, fertility, spring, and theatrical criticism, with the hindquarters, legs, and horns of a goat",True,True,False,,Greek deity; nature deity,Pan (god),left out: already 3 subject cards
+Q6137282,Sisyphus,P921,Q102561,Sisyphus,king of Ephyra in Greek mythology,True,True,False,,mythological Greek character,Sisyphus,restored
+Q18419520,Diana and a Nymph Surprised by a Satyr,P180,Q132543,Diana,"goddess of the hunt, the moon and birthing, equated with the Greek goddess Artemis",True,True,False,,Roman deity; epithet,Diana (mythology),restored
+Q18419520,Diana and a Nymph Surprised by a Satyr,P180,Q163709,satyr,"goat-like male companions of Pan and Dionysus, in Greek mythology",True,True,False,,mythological humanoid species,Satyr,restored
+Q6118806,Saint Francis of Assisi in ecstasy,P921,Q676555,Francis of Assisi,"Italian Catholic saint, friar, deacon and preacher and founder of the Franciscan Order (1181/2–1226)",True,True,False,,human,Francis of Assisi,restored
+Q3605052,Adam and Eve,P180,Q70899,Adam,"first man according to the Abrahamic creation and religions such as Judaism, Christianity and Islam",True,True,False,,human biblical figure; protoplast; mythical character,Adam,restored
+Q3605052,Adam and Eve,P180,Q830183,Eve,the first woman in the story of Genesis,True,True,False,,human biblical figure; mythical character; protoplast,Eve,restored
+Q2405395,Adoration of the Magi,P921,Q488841,adoration of the Magi,name given to the Christian subject in the Nativity of Jesus in art in which the three Magi worship Jesus,True,True,False,,artistic theme; gospel episode,Adoration of the Magi,restored
+Q28466203,The Massacre of the Innocents,P921,Q643474,Massacre of the Innocents,narrative from the Gospel of Matthew,True,True,False,,gospel episode; artistic theme,Massacre of the Innocents,restored
+Q48927682,Saint John the Evangelist and Saint Francis,P180,Q328804,John the Evangelist,"author of the Gospel of John; traditionally identified with John the Apostle of Jesus, John of Patmos (author of Revelation), and John the Presbyter",True,True,False,,human; human biblical figure,John the Evangelist,restored
+Q12118453,Portrait of Lorenzo de' Medici,P921,Q177854,Lorenzo de' Medici,"Italian politician, literary man and humanist",True,True,False,,human,Lorenzo de' Medici,restored
+Q15974356,Portrait of Iseppo da Porto and his son Adriano,P180,Q3802446,Iseppo da Porto,Italian politician,True,True,False,,human,,restored
+Q3605549,Adoration of the Shepherds,P921,Q1029715,adoration of the shepherds,part of the nativity story and a common subject in Christian art,True,True,False,,artistic theme; gospel episode,Adoration of the Shepherds,restored
+Q12900049,Portrait of Georges Clemenceau,P921,Q171730,Georges Clemenceau,"Prime Minister of France, 1906–1909 and 1917–1920 (1841–1929)",True,True,False,,human,Georges Clemenceau,restored
+Q18602102,Landscape with the Fall of Icarus,P180,Q34041,Icarus,"Greek mythological figure, son of Daedalus",True,True,False,,mythological Greek character,Icarus,restored
+Q9362336,The three Marys at the Tomb,P921,Q117485120,The Three Marys at the Tomb,episode in the Gospel of Mark,True,True,False,,gospel episode; artistic theme,,restored
+Q29871346,Susanna and the Elders,P921,Q16930210,Susanna and the Elders,episode in the Additions to Daniel,True,True,False,,chapter of the Bible; artistic theme; Bible story,,restored
+Q16070498,The Prodigal Son,P921,Q262135,Parable of the Prodigal Son,New Testament parable,True,True,False,,parable of Jesus,Parable of the Prodigal Son,restored
+Q3842491,Madonna and Child,P921,Q9309699,Madonna and Child,artistic depiction of Mary with her child Jesus,True,True,False,,artistic theme; two biblical humans,,restored
+Q12900141,Portrait of Sir Walter Scott,P921,Q79025,Walter Scott,"Scottish novelist, poet and playwright (1771–1832)",True,True,False,,human,Walter Scott,restored
+Q18589292,The Quarrel of Oberon and Titania,P180,Q1139234,Oberon,king of the fairies in medieval and Renaissance literature,True,True,False,,mythical character; theatrical character,Oberon,restored
+Q18589292,The Quarrel of Oberon and Titania,P180,Q2332221,Titania,fairy in A Midsummer Night's Dream,True,True,False,,character in A Midsummer Night's Dream; fairy; literary character; operatic character; comics character; theatrical character,Titania (A Midsummer Night's Dream),restored
+Q15974328,The Annunciation,P921,Q154326,Annunciation,announcement of the birth of Jesus to Mary,True,True,False,,artistic theme; gospel episode; religious holiday,Annunciation,restored
+Q19924921,Alexander Hamilton,P921,Q178903,Alexander Hamilton,American Founding Father and statesman (1755/1757–1804),True,True,False,,human,Alexander Hamilton,restored
+Q19905189,Isaac Blessing Jacob,P921,Q29982332,Isaac blessing Jacob,biblical episode and artistic theme,True,True,False,,Bible story; artistic theme,,left out: repeats the title and has no text to show
+Q19905189,Isaac Blessing Jacob,P180,Q289957,Jacob,"in Genesis, a son of Isaac, also known as Israel; the patriarch of the Israelites",True,True,False,,human biblical figure,Jacob,restored
+Q19905189,Isaac Blessing Jacob,P180,Q671872,Isaac,Biblical character; son of Abraham,True,True,False,,human biblical figure,Isaac,left out: already 3 subject cards
+Q3967211,The Marriage of the Virgin,P921,Q3291129,marriage of the Virgin,artistic theme,True,True,False,,gospel episode; artistic theme,Marriage of the Virgin,restored
+Q19925424,George Washington,P921,Q23,George Washington,Founding Father and first U.S. president (1732–1799),True,True,False,,human,George Washington,restored
+Q19911647,Venus and Adonis,P180,Q47652,Venus,"Roman goddess of love, sexuality, procreation and pleasure",True,True,False,,Roman deity; fertility deity; goddess,Venus (mythology),restored
+Q19911647,Venus and Adonis,P180,Q163920,Adonis,Greek god of beauty and desire,True,True,False,,Greek deity,Adonis,restored
+Q17341268,Portrait of Johannes Wtenbogaert,P921,Q2542932,Johannes Wtenbogaert,Leader of the Remonstrants (1557-1644),True,True,False,,human,Johannes Wtenbogaert,restored
+Q18683405,Pylades and Orestes Brought as Victims before Iphigenia,P180,Q192673,Iphigenia,daughter of Agamemnon in Greek mythology,True,True,False,,mythological Greek character,Iphigenia,restored
+Q18683405,Pylades and Orestes Brought as Victims before Iphigenia,P180,Q192407,Orestes,son of Agamemnon in Greek mythology,True,True,False,,mythological Greek character,Orestes,restored
+Q17561117,Portrait of Jeremias de Decker,P921,Q711529,Jeremias de Decker,"Dutch poet, writer and translator (1609-1666)",True,True,False,,human,Jeremias de Dekker,restored
+Q11825243,Statue of Ceres,P180,Q32102,Ceres,Roman goddess of agriculture,True,True,False,,Roman deity; agricultural deity; goddess,Ceres (mythology),restored
+Q17651291,Pietà,P921,Q223689,Pietà,biblical and artistic theme of the Virgin Mary cradling the dead body of Jesus,True,True,False,,artistic theme,Pietà,restored
+Q3819218,Theodosius and Saint Ambrose,P180,Q43689,Ambrose,Roman theologian and Bishop of Milan (c. 340–397),True,True,False,,human,Ambrose,restored
+Q25442937,Judith with the Head of Holofernes,P180,Q26454627,Judith,biblical character of the Book of Judith,True,True,False,,human biblical figure; human,Judith,restored
+Q3960017,A Sibyl and a Prophet,P180,Q42857,prophet,person claiming to speak for divine beings,True,True,False,,Eastern Orthodox saint titles; profession; title of authority,Prophet,"left out: everyday word, not a subject"
+Q18908121,The Defeat of Sennacherib,P180,Q207140,Sennacherib,king of Assyria,True,True,False,,human,Sennacherib,restored
+Q4037894,Ecce Homo,P921,Q534805,Ecce Homo,"episode in which Pontius Pilate presents Jesus Christ to the people, from the Latin words used by Pilate in the Vulgate translation of John 19:5",True,True,False,,artistic theme; gospel episode; winged words,Ecce homo,restored
+Q7232270,Portrait of Giacomo Doria,P921,Q123479038,Giacomo Doria,Genoese merchant and diplomat,True,True,False,,human,,restored
+Q4009571,Venus and Adonis,P180,Q163920,Adonis,Greek god of beauty and desire,True,True,False,,Greek deity,Adonis,restored
+Q4009571,Venus and Adonis,P180,Q47652,Venus,"Roman goddess of love, sexuality, procreation and pleasure",True,True,False,,Roman deity; fertility deity; goddess,Venus (mythology),left out: already 3 subject cards
+Q3842570,Madonna and Child with Saints Francis and Clare,P180,Q9309699,Madonna and Child,artistic depiction of Mary with her child Jesus,True,True,False,,artistic theme; two biblical humans,,restored
+Q18685761,Lamentation,P921,Q3155356,Lamentation of Christ,subject in Christian art,True,True,False,,artistic theme; gospel episode,Lamentation of Christ,restored
+Q4009572,Venus and Adonis,P180,Q163920,Adonis,Greek god of beauty and desire,True,True,False,,Greek deity,Adonis,restored
+Q4009572,Venus and Adonis,P180,Q47652,Venus,"Roman goddess of love, sexuality, procreation and pleasure",True,True,False,,Roman deity; fertility deity; goddess,Venus (mythology),restored
+Q16908837,The Descent from the Cross,P921,Q13365963,Descent from the Cross,representation in art of Christ being taken from the cross,True,True,False,,gospel episode; artistic theme,Descent from the Cross,restored
+Q20191695,"The Procession, Seville",P180,Q898830,procession,group of people walking publicly with symbolic significance along a route,True,True,False,,type of event,,"left out: everyday word, not a subject"
+Q7232266,Portrait of Daniele Barbaro,P921,Q378870,Daniele Barbaro,"Italian translator of, and commentator on, Vitruvius, cardinal (1513-1570)",True,True,False,,human,Daniele Barbaro,restored
+Q27955751,Holy Family with St. John and Mary Magdalene,P180,Q63070,Mary Magdalene,follower of Jesus (–100),True,True,False,,human biblical figure; human,Mary Magdalene,restored
+Q18683283,"Portrait of Mary Hill, Lady Killigrew",P921,Q75780932,Mary Hill,British noble (1615-1686),True,True,False,,human,,restored
+Q18683279,Portrait of Sir William Killigrew,P921,Q8013998,William Killigrew,English court official and dramatist (1606-1695),True,True,False,,human,William Killigrew (1606–1695),restored
+Q5108662,Christ Child with a Walking Frame,P921,Q942467,Christ Child,Jesus as a child up to the age of 12,True,True,False,,certain aspects of a person's life; human biblical figure; title of Jesus,Christ Child,restored
+Q16574831,"Virgin and Child with Saints Stephen, Jerome and Maurice",P180,Q44248,Jerome,4th and 5th-century Catholic and Eastern Orthodox saint and Doctor of the Church,True,True,False,,human,Jerome,restored
+Q4009569,Venus and Adonis,P180,Q163920,Adonis,Greek god of beauty and desire,True,True,False,,Greek deity,Adonis,restored
+Q4009569,Venus and Adonis,P180,Q47652,Venus,"Roman goddess of love, sexuality, procreation and pleasure",True,True,False,,Roman deity; fertility deity; goddess,Venus (mythology),restored
+Q17019818,Portrait of Omai,P921,Q457143,Omai,Rai'iatean explorer,True,True,False,,human,Mai (Ra'iatean man),restored
+Q3842557,The Virgin and Child with Saint Andrew and Saint Peter,P180,Q33923,Saint Peter,apostle of Jesus Christ,True,True,False,,human,Saint Peter,restored
+Q7232242,Portrait Miniature of Margaret Roper,P921,Q517791,Margaret Roper,"English writer, translator; (1505-1544)",True,True,False,,human,Margaret Roper,restored
+Q19883772,Descent from the Cross,P921,Q13365963,Descent from the Cross,representation in art of Christ being taken from the cross,True,True,False,,gospel episode; artistic theme,Descent from the Cross,restored
+Q17904794,"Portrait of a woman, possibly Maria Larp",P921,Q18887902,Maria Larp,"Dutch woman, wife of Pieter Tjarck (1610-1675)",True,True,False,,human,,restored
+Q20180085,John Jay,P921,Q310847,John Jay,"Founding Father, U.S. Chief Justice from 1789 to 1795",True,True,False,,human,John Jay,restored
+Q17322022,The Adoration of the Magi,P921,Q488841,adoration of the Magi,name given to the Christian subject in the Nativity of Jesus in art in which the three Magi worship Jesus,True,True,False,,artistic theme; gospel episode,Adoration of the Magi,restored
+Q17347310,The continence of Scipio,P921,Q1029378,continence of Scipio,artistic theme,True,True,False,,artistic theme; narrative,The Continence of Scipio,restored
+Q17340681,The Adoration of the Magi,P921,Q488841,adoration of the Magi,name given to the Christian subject in the Nativity of Jesus in art in which the three Magi worship Jesus,True,True,False,,artistic theme; gospel episode,Adoration of the Magi,restored
+Q27697655,The Adoration of the Magi,P921,Q488841,adoration of the Magi,name given to the Christian subject in the Nativity of Jesus in art in which the three Magi worship Jesus,True,True,False,,artistic theme; gospel episode,Adoration of the Magi,restored
+Q18689500,Endymion Porter Around,P921,Q3725171,Endymion Porter,English politician (1587-1649),True,True,False,,human,Endymion Porter,restored
+Q52253910,"Jessica (from William Shakespeare's The Merchant of Venice, Act II, sc.v)",P180,Q30612507,Jessica,"theatrical character in the play ""The Merchant of Venice""",True,True,False,,fictional human; theatrical character,Jessica (The Merchant of Venice),restored
+Q28533112,"Maria Bicknell, Mrs John Constable",P921,Q19257634,Maria Bicknell,wife of the artist John Constable,True,True,False,,human,,restored
+Q23505754,Judith with the head of Holofernes,P180,Q26454627,Judith,biblical character of the Book of Judith,True,True,False,,human biblical figure; human,Judith,restored
+Q26712700,Portrait of Fabrizio Salvaresio,P921,Q26709038,Fabrizio Salvaresio,Italian merchant,True,True,False,,human,,restored
+Q7733111,The Fairman Rogers Four-in-Hand,P180,Q1393323,Fairman Rogers,American academic (1833–1900),True,True,False,,human,Fairman Rogers,restored
+Q18685697,"Hugh Montgomerie, 12th Earl of Eglinton. Soldier; Lord Lieutenant of Ayrshire",P921,Q4484969,"Hugh Montgomerie, 12th Earl of Eglinton",British noble,True,True,False,,human,"Hugh Montgomerie, 12th Earl of Eglinton",restored
