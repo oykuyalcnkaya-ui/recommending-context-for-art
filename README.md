@@ -123,6 +123,11 @@ The study ran on the cards as they were before 26 December, so row numbers in `e
 
 | Date (2026) | Step |
 |---|---|
+| 8 Nov | Course homework that led to the project: collaborative filtering with Surprise on a small graph of 30 artworks and 18 context cards |
+| 21-22 Nov | Course homework that led to the project: neural collaborative filtering (NeuMF) with 5-fold cross-validation, no significant gain over the item-bias baseline |
+| 4 Dec | Project defined as content- and graph-based. First card files checked: most cards had only 1-3 words of text, and the Adamic-Adar score was 0 for most pairs |
+| 8 Dec | Official course project guideline released |
+| 9 Dec | ArtEmis viewer comments matched to the cards, first benchmark with three random seeds on that data |
 | 16 Dec | Card collector split into steps, main subjects added |
 | 17-18 Dec | Survey built and sent, first ablation code, app started |
 | 20 Dec | Survey analysed, clickstream becomes the main evaluation, feedback loop, model tuned |
@@ -130,6 +135,10 @@ The study ran on the cards as they were before 26 December, so row numbers in `e
 | 22-25 Dec | Real-user study prepared, run and closed |
 | 26 Dec | Missing main subjects restored, all evaluations rerun |
 | 27 Dec | All project code collected in this repository |
+
+Also done before 16 December, without a recorded date: the first project plan, the 45-card survey text, the idea of simulated user types, the formula for a new reader's starting level, and the move to about 1,200 artworks with three depth layers.
+
+The steps up to 9 December come from our own notes and are not in the commit history. Their benchmark used different data and labels, so its scores are not comparable with the results above.
 
 The commit history holds the app's development from 21 December. The research code was kept outside Git until 27 December, so it arrives in the last commits.
 
