@@ -5,3 +5,20 @@ __pycache__/
 demo/backend/data/study.db*
 demo/study/study_results/
 .DS_Store
+.venv/
+# study and survey answers of real people: never commit
+responses*.csv
+participants*.csv
+events.csv
+per_participant.csv
+!persona_walkthroughs/results/*.csv
+# not ours to share, or rebuilt by the scripts
+artemisreviews*.csv
+artemis_labels.csv
+artemis_mention_evidence.csv
+clickstream/prep/raw/
+clickstream/prep/wikitext/
+*_per_artwork.csv
+*_per_step.csv
+out/
+main_subject_fix/before/

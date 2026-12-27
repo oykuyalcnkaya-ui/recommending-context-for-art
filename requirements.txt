@@ -1,0 +1,15 @@
+# Evaluation scripts, notebook and app backend (Python 3.10+)
+pandas>=2.0
+numpy>=1.24
+scipy
+scikit-learn
+lightgbm
+networkx
+matplotlib
+requests
+certifi
+fastapi>=0.110
+uvicorn>=0.29
+httpx            # persona walkthroughs (FastAPI test client)
+krippendorff     # survey rater agreement
+# ArtEmis labels only: onnxruntime, "tokenizers<1"

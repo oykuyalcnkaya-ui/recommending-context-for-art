@@ -1,0 +1,138 @@
+# Recommending Context for Understanding Art
+
+Course project, VBA343E Recommender Systems.
+
+Museums and Wikipedia surround a painting with hundreds of facts. This project recommends which five to read first. For a chosen artwork it ranks short **context cards** (artist, movement, main subject, historical context, genre, technique, influence) from a knowledge graph, and it adapts to the reader's level and swipes.
+
+- **Data:** 1,112 artworks and 1,678 contexts, giving 14,015 artwork-card pairs, built from Wikidata and English Wikipedia.
+- **Relevance:** which article Wikipedia readers open next from the artwork's article (public clickstream, Dec 2025 to Nov 2026, 17 languages).
+- **App:** a FastAPI backend and a React frontend, "ArtContext".
+
+## Quick start
+
+Python 3.10 or newer.
+
+```bash
+python -m venv .venv && source .venv/bin/activate     # Windows: .venv\Scripts\activate
+pip install -r requirements.txt
+python recommend.py "The Starry Night"                 # five cards for a new reader
+python recommend.py "The Starry Night" --level 3       # the same painting for an expert
+```
+
+### Run the app
+
+Needs Node 18 or newer. Use two terminals.
+
+```bash
+cd demo/backend && uvicorn app:app --port 8000
+cd demo/frontend && npm install && npm run dev         # open http://localhost:5173
+```
+
+The header should say **Live model · 1112 artworks**. More detail is in [demo/README.md](demo/README.md).
+
+### Reproduce the main results
+
+Run these from the project root. Together they take about three minutes on a laptop.
+
+```bash
+python -m zipfile -e clickstream/prep/wikitext.zip clickstream/prep/
+CARDS=demo/backend/data/phase1_phase2_clean_1200artworks.csv
+python final/final_v2_build.py --big $CARDS --out out/v2                  # final model, ablations
+python final/baselines_eval.py --big $CARDS --out out/baselines --seeds 1 # baselines
+```
+
+The first command writes `final/type_prior_clicks.csv` again with the same numbers. LightGBM results can move by about 0.003 between library versions.
+
+## How the model works
+
+1. **Prior score.** Text similarity (TF-IDF + LSA) and personalised PageRank are combined 60/40. Cards that hang on almost every artwork, such as oil paint, are damped. The result is multiplied by a card-type weight learned from reader clicks.
+2. **Depth.** Every card has a layer: 1 basics, 2 context, 3 details. Cards near the reader's level score higher. The level starts from three onboarding questions.
+3. **Balance.** λ moves from 0.70 (mostly prior) towards 0.35 (mostly depth) as the reader opens more artworks.
+4. **Diversity.** An MMR-style step lowers the score of repeated card types.
+5. **Feedback.** Swipes update the reader's level, liked card types and liked parts of the graph.
+
+**Keeping test data out of training.** Artworks are split in half at random (seed 2026, `final/split_fixed.csv`). Settings and type weights use the tuning half only. All results below are on the other half. The six survey artworks are never used for tuning. The choice to add the click-learned type weights was made after seeing baseline results on the test half, so read the gain over v1 with that in mind.
+
+## Results
+
+Held-out artworks, all methods at the first visit of a new reader.
+
+| Method | NDCG@5 | NDCG@10 | MAP@5 |
+|---|---|---|---|
+| **Final model (v2)** | **0.919** | **0.936** | **0.873** |
+| Same model without click-learned type weights (v1) | 0.894 | 0.910 | 0.846 |
+| Our first model | 0.690 | 0.718 | 0.606 |
+| TF-IDF text similarity | 0.869 | 0.885 | 0.811 |
+| BM25 | 0.869 | 0.889 | 0.803 |
+| Personalised PageRank only | 0.343 | 0.468 | 0.218 |
+| Random order | 0.303 | 0.431 | 0.231 |
+| Most-clicked card types first | 0.926 | 0.940 | 0.882 |
+| LambdaMART (LightGBM) | 0.946 | 0.955 | 0.916 |
+
+The first three rows and the random row use 536 test artworks. The others come from the baseline script, which has 537.
+
+- Two baselines score higher. Sorting by card type alone does slightly better, and LambdaMART does better still. Our model has a more varied top five than either (type entropy 2.17 against 1.85 and 1.87 bits) and adapts to the reader.
+- **Real-user test** (44 people started, 34 analysed): no clear difference between feedback on and off. Positive swipes were 75.8% and 76.8% (p = 0.89). The study used the cards as they were before the main-subject correction of 26 December.
+- **Simulation** (600 users built from survey answers): feedback adds 0.030 NDCG@5. This checks behaviour, not relevance.
+- **ArtEmis viewer comments** and an **88-person survey** are extra human checks.
+
+Full tables: [final model](final/results/v2/clickstream_v2_report.md), [baselines](final/results/baselines/baselines_report.md), [simulation](final/results/v2/simulation/sim_report.md), [survey](final/results/v2/survey/survey_final_report.md), [ArtEmis](artemis_eval/results/artemis_eval_report.md), [user study](demo/study/results/study_report.md).
+
+### What did not work
+
+- **Collaborative filtering** (SVD, BPR and others in `main_subject/exam_original.ipynb`): common materials such as oil paint and canvas took over the lists, so we moved to a content and graph model.
+- **ArtEmis as a type weight:** it lowered the click scores, so tuning removed it. It is now only an evaluation label.
+- **A new rule for judging the reader's level** (`level_rule/`): it scored lower in the simulation, so it is not in the app.
+
+## Folders
+
+| Folder | Contents |
+|---|---|
+| `main_subject/` | Notebooks and script that collect the artworks and cards from Wikidata and Wikipedia |
+| `influence_cards/` | Influence cards from a directed graph of stated Wikidata relations |
+| `main_subject_fix/` | The 26 December correction that put missing main subjects back |
+| `clickstream/` | Download and filtering of the clickstream, relevance labels, first ablation |
+| `ablation/` | Core recommender functions and the first ablation study |
+| `feedback/` | Learning from swipes (level, card types, graph motifs) |
+| `final/` | Final model, tuning, baselines, survey check, simulation, results |
+| `artemis_eval/` | Check against ArtEmis viewer comments |
+| `survey/` | Google Form generator, survey cards and analysis |
+| `demo/` | The app, the user-study mode and its analysis |
+| `persona_walkthroughs/` | Five scripted characters using the app. These are not real people |
+| `overload_check/`, `level_rule/`, `checks/` | Smaller side checks |
+
+The dataset is `demo/backend/data/phase1_phase2_clean_1200artworks.csv`.
+
+## Timeline
+
+| Date (2026) | Step |
+|---|---|
+| 16 Dec | Card collector split into steps, main subjects added |
+| 17-18 Dec | Survey built and sent, first ablation code, app started |
+| 20 Dec | Survey analysed, clickstream becomes the main evaluation, feedback loop, model tuned |
+| 21 Dec | Baselines, click-learned type weights (v2), ArtEmis check, influence cards rebuilt, app online |
+| 22-25 Dec | Real-user study prepared, run and closed |
+| 26 Dec | Missing main subjects restored, all evaluations rerun |
+| 27 Dec | All project code collected in this repository |
+
+The commit history holds the app's development from 21 December. The research code was kept outside Git until 27 December, so it arrives in the last commits.
+
+## Not in this repository
+
+- **Answers from survey and study participants**, to protect their privacy. The survey check, the simulation and the study analysis need these files, so only their results are here.
+- **The ArtEmis comments**, which have to be requested from [their authors](https://www.artemisdataset.org).
+- **Raw clickstream dumps** (several GB). `clickstream/clickstream_prep.py` downloads them. The filtered rows we use are included.
+
+To rebuild the dataset correction, first get the card file from before it:
+
+```bash
+mkdir -p main_subject_fix/before
+git show 6c95700^:demo/backend/data/phase1_phase2_clean_1200artworks.csv > main_subject_fix/before/cards_before_subject_fix.csv
+python main_subject_fix/code/build_final.py out_cards.csv
+```
+
+## Sources and AI tools
+
+- Data: [Wikidata](https://www.wikidata.org) (CC0), Wikipedia text (CC BY-SA 4.0), [Wikimedia clickstream](https://dumps.wikimedia.org/other/clickstream/) (CC0), ArtEmis (Achlioptas et al., 2021), images from Wikimedia Commons.
+- Libraries: pandas, NumPy, scikit-learn, NetworkX, LightGBM, FastAPI, React, react-force-graph. The `all-MiniLM-L6-v2` model is used to match ArtEmis comments to cards.
+- AI tools: Claude (Anthropic) was used to write and review code, run the evaluations and draft documentation, including this README.
