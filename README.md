@@ -2,6 +2,8 @@
 
 Course project, VBA343E Recommender Systems.
 
+**Authors:** Sudenaz Bayırlı (070240531) and Öykü Yalçınkaya (070240524). Both worked on all stages.
+
 Museums and Wikipedia surround a painting with hundreds of facts. This project recommends which five to read first. For a chosen artwork it ranks short **context cards** (artist, movement, main subject, historical context, genre, technique, influence) from a knowledge graph, and it adapts to the reader's level and swipes.
 
 - **Data:** 1,112 artworks and 1,678 contexts, giving 14,015 artwork-card pairs, built from Wikidata and English Wikipedia.
@@ -117,7 +119,7 @@ python final/final_v2_rerun.py --big $CARDS --out out/v2 --only sim       # simu
 python demo/study/analyze_study.py demo/study/data/participants.csv demo/study/data/events.csv --out out/study
 ```
 
-The study ran on the cards as they were before 26 December, so row numbers in `events.csv` refer to that file (`git show 2245265:demo/backend/data/phase1_phase2_clean_1200artworks.csv`).
+The study ran on the cards as they were before 26 December, so row numbers in `events.csv` refer to that file (`git show 131e264:demo/backend/data/phase1_phase2_clean_1200artworks.csv`).
 
 ## Timeline
 
@@ -151,7 +153,7 @@ To rebuild the dataset correction, first get the card file from before it:
 
 ```bash
 mkdir -p main_subject_fix/before
-git show 6c95700^:demo/backend/data/phase1_phase2_clean_1200artworks.csv > main_subject_fix/before/cards_before_subject_fix.csv
+git show 545ceda^:demo/backend/data/phase1_phase2_clean_1200artworks.csv > main_subject_fix/before/cards_before_subject_fix.csv
 python main_subject_fix/code/build_final.py out_cards.csv
 ```
 

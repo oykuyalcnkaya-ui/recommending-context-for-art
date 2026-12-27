@@ -3,7 +3,7 @@
     python replay_real_swipes.py --events events.csv --participants participants.csv --cards study_cards.csv
 
 The study ran on an earlier card file, and row numbers refer to it. Get it with:
-    git show 2245265:demo/backend/data/phase1_phase2_clean_1200artworks.csv > study_cards.csv
+    git show 131e264:demo/backend/data/phase1_phase2_clean_1200artworks.csv > study_cards.csv
 
 Everyone with >= 5 swipes. The replay starts everybody at the same level, so the onboarding answers cannot leak into
 the result, then checks how well the level reached matches the onboarding knowledge answers (familiarity 1-3 + movement
