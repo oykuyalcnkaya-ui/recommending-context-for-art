@@ -1,10 +1,10 @@
-# Bağlam demo (frontend + FastAPI backend)
+# ArtContext app (frontend + FastAPI backend)
 
 ```
 demo/
   backend/   FastAPI app serving the FINAL model + graph-motif feedback Session
-  frontend/  React + Vite app (Turkish UI)
-  scripts/   build_mock_data.py -> frontend/src/data/mock.json (artworks, Turkish survey cards, KG neighbours)
+  frontend/  React + Vite app (English UI)
+  scripts/   build_mock_data.py -> frontend/src/data/mock.json (9 artworks for the offline mode)
 ```
 The backend imports, without changing them: `final/final_model.py` (FINAL settings, `final_prior`,
 `start_level`), `feedback/feedback_motifs.py` (`MotifModel`, `Session`, `explain`) and
@@ -37,9 +37,9 @@ See **[STUDY.md](STUDY.md)**: participant mode (`?study=1`), logging, CSV export
    Open http://localhost:5173. The dev server forwards `/api` to the backend at 127.0.0.1:8000, so there are no
    CORS or localhost problems. Other backend address: `BAGLAM_API=http://host:port npm run dev`.
 
-**How to tell it works:** the header shows **Canlı model · 1112 eser**. If it shows **Çevrimdışı demo · 9 eser**,
+**How to tell it works:** the header shows **Live model · 1112 artworks**. If it shows **Offline demo · 9 artworks**,
 a red bar at the top says why (usually: the backend is not running, or not on port 8000). Start the backend; the
-bar turns green with a **Canlı modele geç** button.
+bar turns green with a button to switch to the live model.
 
 VS Code may underline `ablation_study`, `feedback_motifs`, `final_model` in app.py ("could not be resolved"). That is
 only the editor: app.py adds those folders to the path when it runs. Opening the unzipped top folder in VS Code
@@ -59,12 +59,12 @@ picks up `.vscode/settings.json`, which removes the warning.
 `/recommend` and `/feedback` also return `state.next`: the suggested next artwork (related to this one and to the
 learned motifs, not visited yet, small bonus for another movement) with the context they share.
 
-App screens: searchable gallery of all artworks (search, movement filter, "Gezdiklerim"); artwork page with the
-swipe deck and a "Sıradaki eser" suggestion; graph view with Komşuluk 2B / 3B (the graph grows as you open
-artworks) and Koleksiyon 3B (all 1,112 artworks, coloured by movement, with search and fly-to).
+App screens: searchable gallery of all artworks (search, movement filter, favourites); artwork page with the
+swipe deck and a next-artwork suggestion; graph view in 2D and 3D (the graph grows as you open
+artworks) and a 3D collection map (all 1,112 artworks, coloured by movement, with search and fly-to).
 
-Card texts: the 45 survey cards keep their Turkish label / relation / summary. Other cards the model picks get
-the Turkish relation template for their type and the English Wikipedia summary (marked in the app).
+Card texts: the relation sentence comes from the card type or the stated Wikidata relation,
+and the summary is the start of the English Wikipedia article.
 Sessions live in memory (restart = all sessions gone), fine for a demo.
 
 ### "CERTIFICATE_VERIFY_FAILED" while fetching Wikidata (macOS)

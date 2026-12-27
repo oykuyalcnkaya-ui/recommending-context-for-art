@@ -1,0 +1,11 @@
+pid,is_persona,nickname,grp,created_at,q1,q2,q3,u0,start_artwork,finished_at,usefulness,comment,n_artworks,user_agent
+persona_expert_on,1,PERSONA Art expert,on,1798123534.5619905,3,1,3,2.0,Q151047,1798123535.5906222,,"Scripted persona, not a participant",10,scripted-persona
+persona_expert_off,1,PERSONA Art expert,off,1798123535.5954406,3,1,3,2.0,Q151047,1798123536.184406,,"Scripted persona, not a participant",10,scripted-persona
+persona_beginner_on,1,PERSONA Complete beginner,on,1798123536.1884055,1,0,1,1.0,Q151047,1798123537.202521,,"Scripted persona, not a participant",10,scripted-persona
+persona_beginner_off,1,PERSONA Complete beginner,off,1798123537.2067568,1,0,1,1.0,Q151047,1798123537.7708187,,"Scripted persona, not a participant",10,scripted-persona
+persona_curious_on,1,PERSONA Curious beginner,on,1798123537.775368,1,0,1,1.0,Q151047,1798123538.8391216,,"Scripted persona, not a participant",10,scripted-persona
+persona_curious_off,1,PERSONA Curious beginner,off,1798123538.8438797,1,0,1,1.0,Q151047,1798123539.4492505,,"Scripted persona, not a participant",10,scripted-persona
+persona_artist_on,1,PERSONA Artist stories only,on,1798123539.4535182,2,0,1,1.225,Q151047,1798123540.5329309,,"Scripted persona, not a participant",10,scripted-persona
+persona_artist_off,1,PERSONA Artist stories only,off,1798123540.537915,2,0,1,1.225,Q151047,1798123541.1392424,,"Scripted persona, not a participant",10,scripted-persona
+persona_bored_on,1,PERSONA Easily bored,on,1798123541.1435113,2,0,2,1.375,Q151047,1798123541.811993,,"Scripted persona, not a participant",10,scripted-persona
+persona_bored_off,1,PERSONA Easily bored,off,1798123541.8174882,2,0,2,1.375,Q151047,1798123542.2563977,,"Scripted persona, not a participant",10,scripted-persona

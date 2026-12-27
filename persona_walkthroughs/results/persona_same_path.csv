@@ -1,0 +1,11 @@
+persona,grp,cards,L1,L2,L3,influence,artist,positive,just_right,deep_dive,pass,too_basic,need_basics
+expert,on,49,16,10,23,20,10,33,10,23,0,16,0
+expert,"off, same artworks",49,21,21,7,4,10,28,21,7,0,21,0
+beginner,on,49,28,9,12,5,10,28,28,0,0,0,21
+beginner,"off, same artworks",49,25,11,13,5,10,25,25,0,0,0,24
+curious,on,50,25,11,14,11,11,50,2,48,0,0,0
+curious,"off, same artworks",50,24,15,11,7,10,50,4,46,0,0,0
+artist,on,50,18,15,17,17,10,27,17,10,23,0,0
+artist,"off, same artworks",50,19,15,16,12,9,21,12,9,29,0,0
+bored,on,24,19,5,0,0,10,9,9,0,15,0,0
+bored,"off, same artworks",25,20,5,0,0,10,10,10,0,15,0,0

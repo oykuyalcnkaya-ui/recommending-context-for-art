@@ -7,7 +7,7 @@ survey_cards_45_tr_final.csv for the other 3). Graph: each artwork's top KG neig
 import json, pathlib
 import pandas as pd
 
-ROOT = pathlib.Path("/mnt/project-files")
+ROOT = pathlib.Path(__file__).resolve().parents[2]
 CSV_1200 = ROOT / "demo/backend/data/phase1_phase2_clean_1200artworks.csv"
 OUT = ROOT / "demo/frontend/src/data/mock.json"
 GRAPH_NODES = 999          # all KG neighbours, so every card the live model picks is on the graph
