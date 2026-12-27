@@ -1,0 +1,356 @@
+artwork_qid,artwork_label,painting,n_utt,title_ratio,match_quality
+Q45585,The Starry Night,vincent-van-gogh_the-starry-night-1888-1,2,1.0,strict
+Q151047,The Birth of Venus,sandro-botticelli_the-birth-of-venus-1485(1),4,1.0,strict
+Q321303,The Garden of Earthly Delights,hieronymus-bosch_the-garden-of-earthly-delights-1516-11,8,1.0,strict
+Q167605,The Milkmaid,johannes-vermeer_the-milkmaid,7,1.0,strict
+Q737062,Olympia,edouard-manet_olympia-1863,10,1.0,strict
+Q2282256,Irises,vincent-van-gogh_irises-1889,6,1.0,strict
+Q1133420,The Surrender of Breda,diego-velazquez_the-surrender-of-breda-1635,3,1.0,strict
+Q1213917,The Church at Auvers,vincent-van-gogh_the-church-at-auvers-1890,9,1.0,strict
+Q1044742,A Sunday Afternoon on the Island of La Grande Jatte,georges-seurat_sunday-afternoon-on-the-island-of-la-grande-jatte-1886,1,0.98,strict
+Q1638622,Adoration of the Magi,leonardo-da-vinci_the-adoration-of-the-magi-1480,2,1.0,strict
+Q1065493,Ophelia,john-everett-millais_ophelia,2,1.0,strict
+Q766782,The Jewish Bride,rembrandt_the-jewish-bride-1666,5,1.0,strict
+Q275349,Rokeby Venus,diego-velazquez_the-rokeby-venus-1648,4,1.0,strict
+Q698015,Madonna of the Carnation,leonardo-da-vinci_the-madonna-of-the-carnation,1,1.0,strict
+Q1059211,The Baptism of Christ,andrea-del-verrocchio_the-baptism-of-christ,18,1.0,strict
+Q512755,Return of the Prodigal Son,rembrandt_the-return-of-the-prodigal-son-1636,6,1.0,strict
+Q318947,Supper at Emmaus,caravaggio_supper-at-emmaus-1602(1),7,1.0,strict
+Q2344505,Madonna of the Goldfinch,raphael_madonna-of-the-goldfinch,2,1.0,strict
+Q2293905,Medusa,caravaggio_medusa-1597-1,6,1.0,strict
+Q883994,View of Toledo,el-greco_view-of-toledo(1),9,1.0,strict
+Q2735507,The Clothed Maja,francisco-goya_the-clothed-maja-1800,1,1.0,strict
+Q1219263,The Sleeping Gypsy,henri-rousseau_the-sleeping-gypsy-1897,2,1.0,strict
+Q969367,Woman Holding a Balance,johannes-vermeer_woman-holding-a-balance-1665,3,1.0,strict
+Q2294441,Danaë,rembrandt_danae-1643,2,1.0,strict
+Q2011510,Bacchus,caravaggio_bacchus(1),5,1.0,strict
+Q1368055,The Gleaners,jean-francois-millet_the-gleaners,1,1.0,strict
+Q166937,Woman in Blue Reading a Letter,johannes-vermeer_woman-reading-a-letter-woman-in-blue-reading-a-letter,2,0.723,loose
+Q488825,Adoration of the Magi,sandro-botticelli_adoration-of-the-magi-1500(1),1,1.0,strict
+Q655705,The Musicians,caravaggio_musicians(1),2,1.0,strict
+Q254923,Alba Madonna,raphael_the-alba-madonna,1,1.0,strict
+Q2439462,Portrait of a Lady,rogier-van-der-weyden_portrait-of-a-lady-1460(1),2,1.0,strict
+Q867403,Madonna with the Long Neck,parmigianino_madonna-with-the-long-neck-1540,2,1.0,strict
+Q1171740,White House at Night,vincent-van-gogh_white-house-at-night-1890,5,1.0,strict
+Q2270938,The Large Bathers,paul-cezanne_large-bathers-1900,11,1.0,strict
+Q2046100,Flora,titian_flora,3,1.0,strict
+Q2404992,Aristotle with a Bust of Homer,rembrandt_aristotle-with-a-bust-of-homer-1653,2,1.0,strict
+Q555821,Self-portrait,raphael_self-portrait-1,4,0.929,strict
+Q2535473,The Lunch,diego-velazquez_the-lunch-1620,2,1.0,strict
+Q2471800,Old Woman Cooking Eggs,diego-velazquez_an-old-woman-cooking-eggs-1618,1,0.936,strict
+Q630121,Two Sisters,pierre-auguste-renoir_two-sisters-1895,3,1.0,strict
+Q1452762,Paris Street; Rainy Day,gustave-caillebotte_paris-a-rainy-day,1,0.821,loose
+Q1114571,The Umbrellas,pierre-auguste-renoir_the-umbrella-1878,5,0.941,loose
+Q15008032,The Feast of the Gods,giovanni-bellini_the-feast-of-the-gods-1514,2,1.0,strict
+Q1206860,Bacchus and Ariadne,titian_bacchus-and-ariadne-1523,15,1.0,strict
+Q2528177,Diana and Actaeon,titian_diana-and-actaeon-1559,3,1.0,strict
+Q2445726,The Lady of Shalott,john-william-waterhouse_the-lady-of-shalott-1888,11,1.0,strict
+Q123935,The Triumph of Bacchus,diego-velazquez_triumph-of-bacchus-1628,1,1.0,strict
+Q18686031,Portinari Triptych,hugo-van-der-goes_portinari-triptych-detail-1478-2,3,0.837,loose
+Q2628761,Adoration of the Magi,albrecht-durer_the-adoration-of-the-magi,4,1.0,strict
+Q2571560,The Angelus,jean-francois-millet_the-angelus-1859,3,1.0,strict
+Q3630735,Self-portrait,vincent-van-gogh_self-portrait-1886-1,12,1.0,strict
+Q644936,The Rape of the Daughters of Leucippus,peter-paul-rubens_rape-of-the-daughters-of-leucippus,3,1.0,strict
+Q689236,The Fight Between Carnival and Lent,pieter-bruegel-the-elder_fight-between-carnival-and-lent-1559,4,1.0,strict
+Q2551625,Madonna of the Magnificat,sandro-botticelli_madonna-of-the-magnificat-1481(1),6,1.0,strict
+Q698219,The Gloomy Day,pieter-bruegel-the-elder_the-gloomy-day-1559,1,1.0,strict
+Q960157,Christ in the House of His Parents,john-everett-millais_christ-in-the-house-of-his-parents,1,1.0,strict
+Q2203011,Death and the Miser,hieronymus-bosch_death-and-the-miser,3,1.0,strict
+Q2388965,Self-Portrait,albrecht-durer_self-portrait-1498,3,1.0,strict
+Q1217187,Calumny of Apelles,sandro-botticelli_calumny-of-apelles(1),1,1.0,strict
+Q2426058,Pallas and the Centaur,sandro-botticelli_pallas-and-centaur(1),15,0.9,strict
+Q2899286,Berthe Morisot with a Bouquet of Violets,edouard-manet_berthe-morisot-with-a-bouquet-of-violets-1872,1,1.0,strict
+Q681876,Woman in the Garden,claude-monet_woman-in-a-garden-1876,1,0.889,strict
+Q556553,The Land of Cockaigne,pieter-bruegel-the-elder_land-of-cockaigne-1567,1,1.0,strict
+Q3607521,At the Moulin Rouge,henri-de-toulouse-lautrec_in-moulin-rouge,8,0.765,loose
+Q2594673,Samson and Delilah,peter-paul-rubens_samson-and-delilah,4,1.0,strict
+Q2528106,Portrait of Bindo Altoviti,raphael_portrait-of-bindo-altoviti-1515,4,1.0,strict
+Q1114718,Dance in the Country,pierre-auguste-renoir_dance-in-the-country-1883,1,1.0,strict
+Q286096,Saint Luke Drawing the Virgin,rogier-van-der-weyden_st-luke-drawing-a-portrait-of-the-virgin-mary-1440(1),5,0.703,loose
+Q2712679,Beata Beatrix,dante-gabriel-rossetti_beata-beatrix-1880,10,1.0,strict
+Q2734881,Annunciation,jan-van-eyck_the-annunciation-1440-2,7,1.0,strict
+Q1227359,Diptych of Federico da Montefeltro and Battista Sforza,piero-della-francesca_portraits-federico-da-montefeltro-and-battista-sforza-1465(1),8,0.86,strict
+Q4451145,Dance at Bougival,pierre-auguste-renoir_dance-at-bougival-1883-1,1,1.0,strict
+Q644106,The Daughters of Edward Darley Boit,john-singer-sargent_the-daughters-of-edward-darley-boit-1882,17,1.0,strict
+Q3228112,The Old Guitarist,pablo-picasso_the-old-blind-guitarist-1903,3,0.812,loose
+Q642198,"The Annunciation, with Saint Emidius",carlo-crivelli_annunciation-with-saint-emidius-1486,3,1.0,strict
+Q3039856,The Magdalen Reading,rogier-van-der-weyden_the-magdalene-reading-1445,12,0.97,loose
+Q2225699,Flora,rembrandt_flora-1634,5,1.0,strict
+Q3220204,The Stolen Kiss,jean-honore-fragonard_the-stolen-kiss-1788,36,1.0,strict
+Q4126322,Memory of the Garden at Etten,vincent-van-gogh_memory-of-the-garden-at-etten-1888,3,1.0,strict
+Q4448822,Penitent Magdalene,titian_penitent-st-mary-magdalene,9,0.818,loose
+Q10908882,La Grenouillère,pierre-auguste-renoir_la-grenouillere-1869-2,5,1.0,strict
+Q9392232,Annunciation,hans-memling_the-annunciation,4,1.0,strict
+Q3630751,Self-Portrait at the Age of 34,rembrandt_self-portrait-at-the-age-of-34-1640,4,1.0,strict
+Q3777363,Portrait of a young man with a skull,frans-hals_portrait-of-a-young-man-1,8,0.787,loose
+Q2165279,Saint Catherine of Alexandria,raphael_st-catherine-of-alexandria-1508,5,0.945,strict
+Q6119366,Saint Martin and the Beggar,el-greco_st-martin-and-the-beggar,1,0.941,strict
+Q4987244,Bulb Fields,vincent-van-gogh_bulb-fields-1883(1),15,1.0,strict
+Q7715071,The Awakening Conscience,william-holman-hunt_the-awakening-conscience-1853,1,1.0,strict
+Q2567058,Christ Carrying the Cross,hieronymus-bosch_christ-carrying-the-cross,5,1.0,strict
+Q647202,Head of Medusa,peter-paul-rubens_head-of-medusa,3,1.0,strict
+Q3605563,Adoration of the Shepherds,giorgione_the-adoration-of-the-shepherds-1510,3,1.0,strict
+Q1192436,The Farm,joan-miro_the-farm-1922,1,1.0,strict
+Q5906548,Hercules Fighting the Nemean Lion,francisco-de-zurbaran_hercules-fighting-with-the-nemean-lion-1634,2,0.93,strict
+Q2378567,Annunciation,fra-angelico_annunciation-1434,7,1.0,strict
+Q1988152,Venus and Adonis,paolo-veronese_venus-and-adonis-1582,13,1.0,strict
+Q959537,Death of the Virgin,andrea-mantegna_death-of-the-virgin-1461,4,1.0,strict
+Q1195238,The Garden of Love,peter-paul-rubens_garden-of-love,1,1.0,strict
+Q3743879,The Worship of Venus,titian_the-worship-of-venus-1518,2,1.0,strict
+Q2714237,Cestello Annunciation,sandro-botticelli_the-cestello-annunciation(1),4,1.0,strict
+Q10749451,Abraham's Sacrifice,rembrandt_abraham-s-sacrifice-1655,17,1.0,strict
+Q4013804,Violante,titian_violante-1518,8,1.0,strict
+Q664038,Martyrdom of the Ten Thousand,albrecht-durer_martyrdom-of-the-ten-thousand-1508,6,1.0,strict
+Q1213936,The Gross Clinic,thomas-eakins_the-gross-clinic-1875,6,1.0,strict
+Q1245431,Luncheon in the Studio,edouard-manet_luncheon-in-the-studio-1868,1,1.0,strict
+Q203259,The Fall of the Damned,peter-paul-rubens_the-fall-of-the-damned,5,1.0,strict
+Q867510,Cypresses,vincent-van-gogh_cypresses-1889-3(1),11,1.0,strict
+Q570163,The Woman Taken in Adultery,rembrandt_the-woman-taken-in-adultery-1644,5,1.0,strict
+Q1523473,April Love,arthur-hughes_april-love-1856,1,1.0,strict
+Q2733729,Christ Crowned with Thorns,hieronymus-bosch_christ-crowned-with-thorns-1510,3,1.0,strict
+Q2425901,Ecce Ancilla Domini,dante-gabriel-rossetti_ecce-ancilla-domini-study,7,0.864,strict
+Q3531531,Adoration of the Magi,fra-angelico_adoration-of-the-magi-1424,9,1.0,strict
+Q1114913,Adoration of the Shepherds,el-greco_adoration-of-the-shepherds,1,1.0,strict
+Q2713823,Portrait of a Young Man with an Apple,raphael_portrait-of-a-young-man-1515,2,0.767,loose
+Q3178376,The Reading,edouard-manet_the-reading-1869,1,1.0,strict
+Q3842778,The Gypsy Madonna,titian_the-gipsy-madonna-1511,1,0.923,loose
+Q3399498,Portrait of Cardinal Niccolò Albergati,jan-van-eyck_portrait-of-cardinal-albergati,3,0.882,strict
+Q15734146,House by the Railroad,edward-hopper_house-by-the-railroad,2,1.0,strict
+Q27033728,Madonna and Child Enthroned with Saints,raphael_madonna-and-child-enthroned-with-saints-1505,1,1.0,strict
+Q3228387,Portrait of Susanna Lunden,peter-paul-rubens_portrait-of-a-woman-probably-susanna-lunden,1,0.754,loose
+Q398126,Salisbury Cathedral from the Meadows,john-constable_salisbury-cathedral-from-the-meadows-1831,10,1.0,strict
+Q4657050,A Girl with a Watering Can,pierre-auguste-renoir_a-girl-with-a-watering-can-1876,7,1.0,strict
+Q764831,The Feast of Saint Nicholas,jan-steen_feast-of-st-nicholas-1665,4,0.93,strict
+Q5916308,The Immaculate Conception,giovanni-battista-tiepolo_the-immaculate-conception-1768,1,1.0,strict
+Q1055111,Madonna and Child,filippo-lippi_madonna-and-child,1,1.0,strict
+Q698993,Portrait of Jacopo Strada,titian_portrait-of-jacopo-strada-1568,3,1.0,strict
+Q3766167,Naked Young Woman in Front of the Mirror,giovanni-bellini_naked-young-woman-in-front-of-the-mirror,3,1.0,strict
+Q3905873,Artist in his studio,rembrandt_the-artist-in-his-studio,3,1.0,strict
+Q3636299,The Battle of the Amazons,peter-paul-rubens_the-battle-of-the-amazons,4,1.0,strict
+Q3937623,Portrait of Maria Portinari,hans-memling_portrait-of-maria-maddalena-portinari,2,0.844,loose
+Q2898121,The Death of Actaeon,titian_death-of-actaeon-1562,2,1.0,strict
+Q3630743,Self-Portrait at the Age of 63,rembrandt_self-portrait-at-the-age-of-34-1640,4,0.967,strict
+Q7733345,The Family of Darius Before Alexander,paolo-veronese_the-family-of-darius-before-alexander,3,1.0,strict
+Q3451328,The Graham Children,william-hogarth_the-graham-children-1742,1,1.0,strict
+Q3769182,Judith and Holofernes,andrea-mantegna_judith-and-holofernes-1500,6,1.0,strict
+Q9351747,A Polish Nobleman,rembrandt_polish-nobleman-1637,4,0.938,strict
+Q2607065,Niccolini-Cowper Madonna,raphael_niccolini-cowper-madonna-1508,5,1.0,strict
+Q3739200,Girl with a Flute,johannes-vermeer_girl-with-a-flute,1,1.0,strict
+Q3224802,The Mill,rembrandt_the-mill,29,1.0,strict
+Q4211284,The Stone Bridge,rembrandt_the-stone-bridge,28,1.0,strict
+Q5801323,The Defense of Cadiz Against the English,francisco-de-zurbaran_the-defence-of-cadiz-against-the-english-1634,3,0.972,strict
+Q9140602,The Fall of Man,titian_the-fall-of-man-1570,6,1.0,strict
+Q14425553,Danaë,titian_danae-1554,20,1.0,strict
+Q644887,Judith and Holofernes,francisco-goya_judith-and-holovernes-1823,1,0.952,loose
+Q3212193,Portrait of Mariana of Austria,diego-velazquez_portrait-of-mariana-of-austria-queen-of-spain-1657,1,0.8,loose
+Q3625842,Portrait of Cosimo I de' Medici,agnolo-bronzino_portrait-of-cosimo-i-de-medici,5,1.0,strict
+Q2452374,The Judgement of Solomon,giorgione_the-judgement-of-solomon-1505(2),7,1.0,strict
+Q5966403,The Cradle,berthe-morisot_the-cradle-1872,1,1.0,strict
+Q44124,Lola de Valence,edouard-manet_lola-de-valence-1862,8,1.0,strict
+Q3633443,"At the Moulin Rouge, The Dance",henri-de-toulouse-lautrec_at-the-moulin-rouge-the-dance-1890,1,1.0,strict
+Q3203172,Christ's Entry Into Brussels in 1889,james-ensor_christ-s-entry-into-brussels-in-1889-1888,2,0.925,strict
+Q2270778,The Denial of Saint Peter,caravaggio_denial-of-saint-peter-1610,1,1.0,strict
+Q7769468,The Titan's Goblet,thomas-cole_the-titan-s-goblet-1833,1,1.0,strict
+Q2272215,I and the Village,marc-chagall_i-and-the-village-1911,1,1.0,strict
+Q780466,Saint George and the Dragon,paolo-uccello_st-george-and-the-dragon,2,0.941,strict
+Q9366873,The Fall of Phaeton,peter-paul-rubens_fall-of-phaeton,3,1.0,strict
+Q3399422,Portrait of Marchesa Brigida Spinola-Doria,peter-paul-rubens_marchesa-brigida-spinola-doria,2,0.833,loose
+Q6553555,The Holy Trinity,el-greco_the-holy-trinity-1577,2,1.0,strict
+Q1109340,Fortitude,sandro-botticelli_fortitude(1),3,1.0,strict
+Q368788,Pietà,pietro-perugino_pieta-1495,6,1.0,strict
+Q3797771,Coronation of the Virgin,fra-angelico_the-coronation-of-the-virgin-1435,1,1.0,strict
+Q3900153,Perseus and Andromeda,peter-paul-rubens_perseus-and-andromeda-1640,7,1.0,strict
+Q1395192,Crucifixion Triptych,rogier-van-der-weyden_crucifixion-diptych-1460-1,2,0.923,loose
+Q39226,Street Singer,edouard-manet_street-singer,1,1.0,strict
+Q3948737,Virgin and Child with Saint Anne,albrecht-durer_the-virgin-and-child-with-st-anne,10,0.951,strict
+Q1645088,Arcadia,thomas-eakins_arcadia,3,1.0,strict
+Q3399428,Portrait of Francesco d'Este,rogier-van-der-weyden_portrait-of-francesco-d-este-1460,1,1.0,strict
+Q2918824,The Portrait,rene-magritte_self-portrait-1923(1),20,0.762,loose
+Q3966658,The Beach at Sainte-Adresse,claude-monet_the-beach-at-sainte-adresse,7,1.0,strict
+Q3937593,"Lord John Stuart and His Brother, Lord Bernard Stuart",anthony-van-dyck_lord-john-and-lord-bernard-stuart,2,0.776,loose
+Q12738203,Mr and Mrs William Hallett ('The Morning Walk'),thomas-gainsborough_mr-and-mrs-william-hallett-the-morning-walk-1785,1,1.0,strict
+Q18719540,Self Portrait in a Straw Hat,louise-elisabeth-vigee-le-brun_self-portrait-in-a-straw-hat-1787,4,1.0,strict
+Q7759351,The Raising of Lazarus,rembrandt_the-raising-of-lazarus-1630-1,3,1.0,strict
+Q2267759,Self-portrait as the Apostle Paul,rembrandt_self-portrait-as-the-apostle-paul-1661,19,1.0,strict
+Q3809182,Portrait of Jerónimo de Cevallos,el-greco_portrait-of-jeronimo-de-cevallos-1613,5,1.0,strict
+Q4245125,"Venus, Adonis and Cupid",annibale-carracci_venus-adonis-and-cupid-1590,25,1.0,strict
+Q4810381,Assumption of the Virgin,annibale-carracci_the-assumption-of-the-virgin,3,1.0,strict
+Q3829345,Leda and the Swan,leonardo-da-vinci_leda-and-the-swan,3,1.0,strict
+Q945250,Portrait of Francesco delle Opere,pietro-perugino_portrait-of-francesco-delle-opere-1494,2,1.0,strict
+Q2267509,The Return of Judith to Bethulia,sandro-botticelli_the-return-of-judith-to-bethulia-1473(1),1,1.0,strict
+Q3013751,Portrait of Guidobaldo da Montefeltro,raphael_portrait-of-guidobaldo-da-montefeltro-duke-of-urbino,5,0.831,loose
+Q3937498,Claude Monet,pierre-auguste-renoir_madame-claude-monet-1872,2,0.774,loose
+Q3948607,Samson and Delilah,anthony-van-dyck_samson-and-delilah-1620,1,1.0,strict
+Q19564337,The Grand Canal,claude-monet_the-grand-canal,2,1.0,strict
+Q16944352,Prometheus Bound,peter-paul-rubens_prometheus-bound,1,1.0,strict
+Q20088065,"Portrait of Alfonso d'Avalos, Marchese del Vasto, in Armor with a Page",titian_portrait-of-alfonso-d-avalos-in-armor-with-a-page,2,0.838,loose
+Q568100,The Descent from the Cross,rembrandt_the-descent-from-the-cross-1642,5,1.0,strict
+Q3428032,Jabach Altarpiece,albrecht-durer_the-jabach-altarpiece-1504,1,1.0,strict
+Q738242,Portrait of Jakob Fugger the Rich,albrecht-durer_portrait-of-jakob-fugger-1,2,0.847,loose
+Q3320114,Monarch of the Glen,edwin-henry-landseer_the-monarch-of-the-glen,2,1.0,strict
+Q860930,Gertrude Stein,pablo-picasso_portrait-of-gertrude-stein-1906,3,0.7,loose
+Q3937730,Portrait of a Young Man with a Book,agnolo-bronzino_portrait-of-a-young-man-with-book,4,0.971,strict
+Q19911594,The Abduction of Rebecca,eugene-delacroix_the-abduction-of-rebecca-1846(1),1,1.0,strict
+Q3212828,The Siesta,paul-gauguin_siesta-1894,3,1.0,strict
+Q3937481,Equestrian Portrait of Charles I,anthony-van-dyck_equestrian-portrait-of-charles-i-king-of-england-1640,3,0.8,loose
+Q1056007,Annunciation,filippo-lippi_annunciation-1435,7,1.0,strict
+Q16201273,Ellen Terry as Lady Macbeth,john-singer-sargent_ellen-terry-as-lady-macbeth-1889,3,1.0,strict
+Q3976750,Lucretia,rembrandt_lucretia,10,1.0,strict
+Q16610825,Tobit and Anna with the Kid,rembrandt_tobit-and-anna-with-the-kid-1645,7,1.0,strict
+Q6025833,The Death of Hercules,francisco-de-zurbaran_the-death-of-hercules-1634,3,1.0,strict
+Q6119106,St John the Evangelist,el-greco_st-john-the-evangelist,6,1.0,strict
+Q3825684,Saint George and the Dragon,peter-paul-rubens_st-george-and-a-dragon,9,0.857,strict
+Q3937666,Portrait of Sir Richard Southwell,hans-holbein-the-younger_portrait-of-sir-richard-southwell,8,1.0,strict
+Q3797764,Coronation of the Virgin,filippo-lippi_coronation-of-the-virgin-1445,4,1.0,strict
+Q614986,A Modern Olympia,paul-cezanne_a-modern-olympia-1874,2,1.0,strict
+Q3204212,Flooding at Port-Marly,alfred-sisley_the-flood-at-port-marly-1876,9,0.927,loose
+Q7448288,Self Portrait,rembrandt_self-portrait-1665-1,32,1.0,strict
+Q19900658,Expulsion from the Garden of Eden,thomas-cole_expulsion-from-the-garden-of-eden-1828,1,1.0,strict
+Q17026932,Mrs. Fiske Warren (Gretchen Osgood) and Her Daughter Rachel,john-singer-sargent_mrs-fiske-warren-gretchen-osgood-and-her-daughter-rachel-1903,1,1.0,strict
+Q5189814,Crucifixion Diptych,rogier-van-der-weyden_crucifixion-diptych-1460-1,2,1.0,strict
+Q1995698,The Last Judgment,hieronymus-bosch_the-last-judgment-1516,3,1.0,strict
+Q11129389,The Vision of Saint Bernard,pietro-perugino_the-vision-of-st-bernard,6,0.93,strict
+Q3202069,The Annunciation,sandro-botticelli_the-cestello-annunciation(1),4,0.727,loose
+Q19924621,Young Mother Sewing,mary-cassatt_young-mother-sewing-1900,4,1.0,strict
+Q2752079,The Dead Christ with Angels,edouard-manet_the-dead-christ-with-angels-1864,2,1.0,strict
+Q7311573,Self-Portrait,rembrandt_self-portrait-1665-1,32,1.0,strict
+Q8464346,Christ Carrying the Cross,el-greco_christ-carrying-the-cross,1,1.0,strict
+Q17629102,Two children teasing a cat,annibale-carracci_two-children-teasing-a-cat-1590,1,1.0,strict
+Q18758802,The Dance Class,edgar-degas_the-dance-class-1874,4,1.0,strict
+Q19911452,The Judgment of Paris,lucas-cranach-the-elder_the-judgment-of-paris-1527,4,1.0,strict
+Q19906270,"Morning, An Overcast Day, Rouen",camille-pissarro_morning-overcast-day-rouen-1896,2,0.945,strict
+Q3929376,Boy Leading a Horse,pablo-picasso_boy-leading-a-horse-1906,2,1.0,strict
+Q3794919,Flatford Mill,john-constable_flatford-mill-1817,2,1.0,strict
+Q19939031,A Dutch Courtyard,pieter-de-hooch_a-dutch-courtyard,2,1.0,strict
+Q11825956,The Return of the Prodigal Son,bartolome-esteban-murillo_return-of-the-prodigal-son-1670,9,1.0,strict
+Q2872723,Self Portrait with Beret and Turned-Up Collar,rembrandt_self-portrait-with-beret-and-turned-up-collar-1659,6,1.0,strict
+Q14858463,Adoration of the Magi Triptych,hans-memling_adoration-of-the-magi-whole-triptych,2,0.909,strict
+Q3937502,Portrait of Cosimo the Elder,jacopo-pontormo_portrait-of-cosimo-de-medici-the-elder,1,0.848,loose
+Q3937472,Portrait of Bia de' Medici,agnolo-bronzino_portrait-of-maria-de-medici-1553,1,0.923,loose
+Q3612423,Witchcraft (Allegory of Hercules),dosso-dossi_witchcraft-allegory-of-hercules-1535,2,1.0,strict
+Q3664358,Supper at Emmaus,jacopo-pontormo_last-supper-at-emmaus-1525,1,0.865,loose
+Q3937531,Portrait of Francesco Maria della Rovere,titian_portrait-of-francesco-maria-della-rovere-1538,2,1.0,strict
+Q12902282,The Tepidarium,theodore-chasseriau_the-tepidarium-1853,5,1.0,strict
+Q3753366,Fritillaries in a Copper Vase,vincent-van-gogh_fritillaries-in-a-copper-vase-1887(1),1,1.0,strict
+Q17495108,Berthe Morisot with a Fan,edouard-manet_berthe-morisot-with-a-fan-1872,2,1.0,strict
+Q18686780,The North-West Passage,john-everett-millais_north-west-passage,2,1.0,strict
+Q4656515,A Distinguished Member of the Humane Society,edwin-henry-landseer_a-distinguished-member-of-the-humane-society,3,1.0,strict
+Q5965525,Childhood of the Virgin,francisco-de-zurbaran_the-childhood-of-the-virgin,13,1.0,strict
+Q3794121,Corner of the Garden at Montgeron,claude-monet_a-corner-of-the-garden-at-montgeron-1877(1),6,0.971,strict
+Q18686599,The Baptism of Christ,joachim-patinir_the-baptism-of-christ,3,1.0,strict
+Q3685122,Lamentation of Christ,albrecht-durer_lamentation-of-christ,3,1.0,strict
+Q6255949,John Ruskin,john-everett-millais_john-ruskin,2,1.0,strict
+Q20170951,Lydia Crocheting in the Garden at Marly,mary-cassatt_lydia-crocheting-in-the-garden-at-marly-1880,5,1.0,strict
+Q3630737,Self-Portrait,anthony-van-dyck_self-portrait-1623,2,1.0,strict
+Q22443796,Portrait of Tommaso di Folco Portinari,hans-memling_portrait-of-tommaso-portinari,1,0.866,strict
+Q7973309,Water Lilies,claude-monet_water-lilies-1917,12,1.0,strict
+Q3842392,Virgin and Child,andrea-mantegna_virgin-and-child-1495,3,1.0,strict
+Q17635065,Mezzetin,antoine-watteau_mezzetin-1719,42,1.0,strict
+Q3234637,Small Meadows in Spring - By,alfred-sisley_small-meadows-in-spring-1880,4,0.939,strict
+Q369582,Madonna and Child,masaccio_the-madonna-and-child-with-st-anna,3,0.723,loose
+Q4146206,The Boyhood of Raleigh,john-everett-millais_the-boyhood-of-raleigh,11,1.0,strict
+Q3909614,The Tragedy,pablo-picasso_the-tragedy-1903,5,1.0,strict
+Q12146958,Portrait of Ranuccio Farnese,titian_portrait-of-ranuccio-farnese-1542,2,1.0,strict
+Q17324463,The Jolly Toper,judith-leyster_jolly-toper,4,1.0,strict
+Q5965726,The Annunciation,el-greco_the-annunciation-1576,8,1.0,strict
+Q5560923,Portrait of Rodrigo de la Fuente,el-greco_portrait-of-a-doctor-rodrigo-de-la-fuente,2,0.877,strict
+Q5956215,Julian Romero de las Azanas and his patron St. Julian,el-greco_julian-romero-de-las-azanas-and-his-patron-st-julian,3,1.0,strict
+Q6106784,Portrait of a gentleman,el-greco_portrait-of-a-gentleman-from-casa-de-leiva-1580,8,0.708,loose
+Q3937527,Portrait of Federico II Gonzaga,titian_portrait-of-federico-ii-gonzaga,2,1.0,strict
+Q8355032,Rest on the Flight into Egypt,gerard-david_the-rest-on-the-flight-into-egypt-1,2,0.967,strict
+Q3877890,Noli me tangere,andrea-del-sarto_noli-me-tangere,1,1.0,strict
+Q3850303,The Martyrdom of Saint Florian,albrecht-altdorfer_the-martyrdom-of-saint-florian,2,1.0,strict
+Q3937495,Portrait of Carlo de' Medici,andrea-mantegna_portrait-of-cardinal-carlo-de-medici-1466,1,0.857,strict
+Q22115548,Shepherdess bringing sheep in,camille-pissarro_shepherdess-bringing-in-sheep-1886,17,0.897,strict
+Q9171012,The Poor Fisherman,pierre-puvis-de-chavannes_the-poor-fisherman,3,1.0,strict
+Q17494570,Flowers in a Crystal Vase,edouard-manet_flowers-in-a-crystal-vase,3,1.0,strict
+Q28537468,Holyday,james-tissot_holyday-1876,5,1.0,strict
+Q16954398,The Descent from the Cross,rembrandt_the-descent-from-the-cross-1642,5,1.0,strict
+Q6106780,Portrait of a Young Man Holding a Glove,frans-hals_portrait-of-a-young-man-with-a-glove,5,0.88,strict
+Q9389444,Descent from the Cross,peter-paul-rubens_descent-from-the-cross-1618,9,1.0,strict
+Q18397036,Landscape with Castle,rembrandt_landscape-with-a-castle,6,0.955,strict
+Q21725315,Saint Lawrence,francisco-de-zurbaran_st-lawrence-1639,1,0.88,strict
+Q9184549,Roman Charity,peter-paul-rubens_roman-charity,8,1.0,strict
+Q15293656,The Tower of Babel,pieter-bruegel-the-elder_the-little-tower-of-babel-1563,5,0.8,loose
+Q3842692,Madonna of the Cherries,titian_madonna-of-the-cherries-1515,6,1.0,strict
+Q3937532,Portrait of Francesco Maria della Rovere,giorgione_portrait-of-francesco-maria-della-rovere-1502(2),4,1.0,strict
+Q19960950,Archduke Leopold Wilhelm in his Gallery in Brussels,david-teniers-the-younger_the-archduke-leopold-wilhelm-in-his-picture-gallery-in-brussels,4,0.927,strict
+Q20540661,The Sower,jean-francois-millet_the-sower-1850(1),1,1.0,strict
+Q5899057,Hope,edward-burne-jones_hope,8,1.0,strict
+Q71254844,Lucretia,artemisia-gentileschi_lucretia-1642,20,1.0,strict
+Q3212521,The Rue Mosnier Dressed with Flags,edouard-manet_rue-mosnier-decorated-with-flags-1878,1,0.871,strict
+Q22669126,The Temptation of Saint Anthony,hieronymus-bosch_temptation-of-st-anthony,4,0.941,strict
+Q21372308,Raising of the Cross,rembrandt_the-raising-of-the-cross-1629,1,1.0,strict
+Q3936370,Rest on the Flight to Egypt,anthony-van-dyck_the-rest-on-the-flight-to-egypt-1630,3,1.0,strict
+Q19923925,Egyptians Raising Water from the Nile,john-singer-sargent_egyptians-raising-water-from-the-nile-1891,3,1.0,strict
+Q18760265,Portrait of Herman Doomer,rembrandt_portrait-of-herman-doomer-1640,1,1.0,strict
+Q19911644,Portrait of a Young Woman with a Fan,rembrandt_portrait-of-a-young-woman-with-a-fan-1633,7,1.0,strict
+Q18511742,The Visit,pieter-de-hooch_the-visit,3,1.0,strict
+Q20175244,Rest on the Flight into Egypt,gerard-david_the-rest-on-the-flight-into-egypt-1,2,0.967,strict
+Q19911632,Rest on the Flight into Egypt,gerard-david_the-rest-on-the-flight-into-egypt-1,2,0.967,strict
+Q19905377,The Brioche,edouard-manet_a-brioche-1870,7,0.875,strict
+Q19883652,"Street, Berlin",ernst-ludwig-kirchner_street-berlin,1,1.0,strict
+Q1316254,Girl with Ball,roy-lichtenstein_girl-with-ball-1961(1),6,1.0,strict
+Q19327893,A boy and a girl with a cat and an eel,judith-leyster_a-boy-and-a-girl-with-a-cat-and-an-eel,2,1.0,strict
+Q20177586,The Dancing Couple,jan-steen_dancing-couple-1663,6,1.0,strict
+Q8703547,A Visit to the Nursery,jean-honore-fragonard_visit-to-the-nurse,4,0.9,loose
+Q21467444,The Standard Bearer,rembrandt_the-standard-bearer-1636,12,1.0,strict
+Q6137282,Sisyphus,titian_sisyphus-1549,17,1.0,strict
+Q2405395,Adoration of the Magi,andrea-mantegna_adoration-of-the-magi-1460,6,1.0,strict
+Q48927682,Saint John the Evangelist and Saint Francis,el-greco_st-john-the-evangelist-and-st-francis,1,0.925,strict
+Q3842742,Madonna and child,andrea-del-castagno_madonna-and-child-with-saints,1,0.739,loose
+Q16580563,Young woman with earrings,rembrandt_young-woman-trying-earrings-1654,28,0.846,loose
+Q19869126,"Garden at Bordighera, Impression of Morning",claude-monet_garden-in-bordighera-impression-of-morning-1884,5,0.952,strict
+Q20180844,Man with a Hoe,jean-francois-millet_the-man-with-the-hoe-1862,3,0.867,strict
+Q29871346,Susanna and the Elders,anthony-van-dyck_susanna-and-the-elders-1622,36,1.0,strict
+Q3842491,Madonna and Child,luca-signorelli_madonna-and-child-with-saints,2,0.739,loose
+Q3937446,The Lomellini Family,anthony-van-dyck_the-lomellini-family-1627,19,1.0,strict
+Q12900141,Portrait of Sir Walter Scott,henry-raeburn_portrait-of-sir-walter-scott-1822,2,1.0,strict
+Q19924921,Alexander Hamilton,john-trumbull_alexander-hamilton-1792,5,1.0,strict
+Q18649144,Portrait of Floris Soop,rembrandt_portrait-of-floris-soop-1654,3,1.0,strict
+Q19917658,Reclining Nude,amedeo-modigliani_reclining-nude,4,1.0,strict
+Q19911647,Venus and Adonis,peter-paul-rubens_venus-and-adonis,7,1.0,strict
+Q19962713,A Woman Drinking with Two Men,pieter-de-hooch_a-woman-drinking-with-two-men,2,1.0,strict
+Q5884945,Valley Farm,john-constable_die-valley-farm-1835,21,0.846,loose
+Q17320346,"View of Haarlem from the Northwest, with the Bleaching Fields in the Foreground",jacob-isaakszoon-van-ruisdael_view-of-haarlem-with-bleaching-fields-in-the-foreground-1670,4,0.827,loose
+Q17341268,Portrait of Johannes Wtenbogaert,rembrandt_portrait-of-johannes-wtenbogaert-1633,1,1.0,strict
+Q18226128,Self-portrait,rembrandt_self-portrait-1665-1,32,1.0,strict
+Q16938315,The Triumphal Entry of Henry IV into Paris,peter-paul-rubens_triumphal-entry-of-henry-iv-into-paris-1630,3,1.0,strict
+Q3937765,Portrait of a Musician,jacopo-pontormo_portrait-of-a-musician,2,1.0,strict
+Q3937398,Portrait of a Man,giovanni-bellini_portrait-of-a-young-man-1500,1,0.85,loose
+Q3937792,Portrait of a man,parmigianino_portrait-of-a-man-1530,6,1.0,strict
+Q16038456,Guardroom,david-teniers-the-younger_guardroom-1642,7,1.0,strict
+Q17651291,Pietà,annibale-carracci_pieta-1600,7,1.0,strict
+Q9191539,Christ after the Flagellation,bartolome-esteban-murillo_christ-after-the-flagellation-1665,14,1.0,strict
+Q46944411,Still Life with Bread and Eggs,paul-cezanne_still-life-with-bread-and-eggs-1865,7,1.0,strict
+Q3686309,The concord of the state,rembrandt_the-concert-of-the-state,3,0.9,loose
+Q17609277,Boy with a Lute,frans-hals_boy-with-a-lute,3,1.0,strict
+Q19930594,Padre Sebastiano,john-singer-sargent_padre-sebastiano,2,1.0,strict
+Q3222561,Departure,max-beckmann_departure-1935,1,1.0,strict
+Q7190121,Piano Lesson,henri-matisse_the-piano-lesson-1916,1,1.0,strict
+Q19883563,The Park,gustav-klimt_park-1910,5,1.0,strict
+Q20266718,Portrait of a Lady,titian_portrait-of-a-lady,2,1.0,strict
+Q18685761,Lamentation,gerard-david_the-lamentation,12,1.0,strict
+Q16908837,The Descent from the Cross,rembrandt_the-descent-from-the-cross-1642,5,1.0,strict
+Q6748133,Mandola,georges-braque_the-mandola-1910,5,1.0,strict
+Q16038569,The pool at Jas de Bouffan,paul-cezanne_the-pool-at-jas-de-bouffan,2,1.0,strict
+Q20179227,Two Watermills and an Open Sluice,jacob-isaakszoon-van-ruisdael_two-watermills-and-an-open-sluice-1653,11,1.0,strict
+Q20184549,The Baptism of Christ,paolo-veronese_baptism-of-christ,1,1.0,strict
+Q46934938,Southwark Fair,william-hogarth_southwark-fair-1733-1,6,1.0,strict
+Q27955591,The Feast of Herod,peter-paul-rubens_the-feast-of-herod-1633,3,1.0,strict
+Q18686674,The Last Voyage of Henry Hudson,john-collier_the-last-voyage-of-henry-hudson-1881,1,1.0,strict
+Q20191121,Girl with a Cat,gwen-john_girl-with-cat,1,0.929,strict
+Q19917690,Portrait of a German Officer,marsden-hartley_portrait-of-a-german-officer-1914,2,1.0,strict
+Q12141828,Prisoners from the Front,winslow-homer_prisoners-from-the-front-1866,2,1.0,strict
+Q19924868,The Aegean Sea,frederic-edwin-church_aegean-sea-1877,15,1.0,strict
+Q16986541,Vir Heroicus Sublimis,barnett-newman_vir-heroicus-sublimis-1950,2,1.0,strict
+Q3569753,Woman I,willem-de-kooning_woman-i,1,1.0,strict
+Q19883772,Descent from the Cross,max-beckmann_the-descent-from-the-cross-1917,5,1.0,strict
+Q17818220,Portrait of a woman,frans-hals_portrait-of-a-woman-1640,8,1.0,strict
+Q21495736,Anna and the Blind Tobit,rembrandt_anna-and-the-blind-tobit,5,1.0,strict
+Q19961135,The Bedroom,pieter-de-hooch_the-bedroom,1,1.0,strict
+Q1362126,Football Players,albert-gleizes_football-players-1912,3,1.0,strict
+Q22329816,Deposition,anthony-van-dyck_deposition-1634,11,1.0,strict
+Q20809879,Head of Christ,rembrandt_head-of-christ-1652,8,1.0,strict
+Q6579314,The Concert Singer,thomas-eakins_the-concert-singer-1892,11,1.0,strict
+Q16899322,The Small Last Judgement,peter-paul-rubens_small-last-judgement,3,1.0,strict
