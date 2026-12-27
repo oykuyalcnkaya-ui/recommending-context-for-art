@@ -1,0 +1,40 @@
+variant,level,mean,n_users
+- Depth learning (eta = 0),beginner,0.8970798805141866,131
+- Depth learning (eta = 0),intermediate,0.8441365047529722,415
+- Depth learning (eta = 0),advanced,0.6433175201132011,54
+- Node motifs,beginner,0.8978410278093673,131
+- Node motifs,intermediate,0.8347114845951309,415
+- Node motifs,advanced,0.6437133193790324,54
+- Per-movement offset,beginner,0.9029542175635267,131
+- Per-movement offset,intermediate,0.8498886652059129,415
+- Per-movement offset,advanced,0.6504016689177091,54
+- Type taste,beginner,0.8908958588522408,131
+- Type taste,intermediate,0.8364677482396232,415
+- Type taste,advanced,0.6576784812905845,54
+Final model,beginner,0.9021262444505419,131
+Final model,intermediate,0.847390966504846,415
+Final model,advanced,0.6703674613886231,54
+"Final v1 (no type prior), with feedback",beginner,0.8914957890585808,131
+"Final v1 (no type prior), with feedback",intermediate,0.8272968198057811,415
+"Final v1 (no type prior), with feedback",advanced,0.6432357288569032,54
+No feedback (u0 only),beginner,0.8737401721257282,131
+No feedback (u0 only),intermediate,0.8189553873926647,415
+No feedback (u0 only),advanced,0.6252659800429767,54
+No lambda decay (fixed 0.70),beginner,0.8953962043060466,131
+No lambda decay (fixed 0.70),intermediate,0.849305164389627,415
+No lambda decay (fixed 0.70),advanced,0.6946160731838618,54
+Old model (with feedback),beginner,0.8072012191031073,131
+Old model (with feedback),intermediate,0.7753600407455583,415
+Old model (with feedback),advanced,0.6291301756164451,54
+Onboarding: old formula,beginner,0.8631234384371211,131
+Onboarding: old formula,intermediate,0.8309026754750474,415
+Onboarding: old formula,advanced,0.6917920739874122,54
+Onboarding: u0 = 1 for all,beginner,0.9052968419352572,131
+Onboarding: u0 = 1 for all,intermediate,0.8429614237961669,415
+Onboarding: u0 = 1 for all,advanced,0.6633923114555101,54
+Onboarding: u0 = 2 for all,beginner,0.8656954290411398,131
+Onboarding: u0 = 2 for all,intermediate,0.8229888900668771,415
+Onboarding: u0 = 2 for all,advanced,0.695768354102382,54
+"Prior only (no depth, no feedback)",beginner,0.842662008845443,131
+"Prior only (no depth, no feedback)",intermediate,0.8056101408324373,415
+"Prior only (no depth, no feedback)",advanced,0.6579516115401763,54
