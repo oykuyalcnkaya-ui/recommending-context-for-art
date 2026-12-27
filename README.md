@@ -2,7 +2,7 @@
 
 Course project, VBA343E Recommender Systems.
 
-**Authors:** Sudenaz Bayırlı (070240531) and Öykü Yalçınkaya (070240524). Both worked on all stages.
+**Authors:** Sudenaz Bayırlı and Öykü Yalçınkaya. Both worked on all stages.
 
 Museums and Wikipedia surround a painting with hundreds of facts. This project recommends which five to read first. For a chosen artwork it ranks short **context cards** (artist, movement, main subject, historical context, genre, technique, influence) from a knowledge graph, and it adapts to the reader's level and swipes.
 
