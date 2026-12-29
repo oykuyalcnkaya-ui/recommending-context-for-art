@@ -24,25 +24,25 @@ Museums and Wikipedia surround a painting with hundreds of facts. This project r
 
 ## Results
 
-Held-out artworks, all methods at the first visit of a new reader.
+Held-out artworks, all methods at the first visit of a new reader. Scores are rounded to two decimals; the full tables linked below have three.
 
 | Method | NDCG@5 | NDCG@10 | MAP@5 |
 |---|---|---|---|
-| **Final model (v2)** | **0.919** | **0.936** | **0.873** |
-| Same model without click-learned type weights (v1) | 0.894 | 0.910 | 0.846 |
-| Our first model | 0.690 | 0.718 | 0.606 |
-| TF-IDF text similarity | 0.869 | 0.885 | 0.811 |
-| BM25 | 0.869 | 0.889 | 0.803 |
-| Personalised PageRank only | 0.343 | 0.468 | 0.218 |
-| Random order | 0.303 | 0.431 | 0.231 |
-| Most-clicked card types first | 0.926 | 0.940 | 0.882 |
-| LambdaMART (LightGBM) | 0.946 | 0.955 | 0.916 |
+| **Final model (v2)** | **0.92** | **0.94** | **0.87** |
+| Same model without click-learned type weights (v1) | 0.89 | 0.91 | 0.85 |
+| Our first model | 0.69 | 0.72 | 0.61 |
+| TF-IDF text similarity | 0.87 | 0.89 | 0.81 |
+| BM25 | 0.87 | 0.89 | 0.80 |
+| Personalised PageRank only | 0.34 | 0.47 | 0.22 |
+| Random order | 0.30 | 0.43 | 0.23 |
+| Most-clicked card types first | 0.93 | 0.94 | 0.88 |
+| LambdaMART (LightGBM) | 0.95 | 0.96 | 0.92 |
 
 The first three rows and the random row use 536 test artworks. The others come from the baseline script, which has 537.
 
 - Two baselines score higher. Sorting by card type alone does slightly better, and LambdaMART does better still. Our model has a more varied top five than either (type entropy 2.17 against 1.85 and 1.87 bits) and adapts to the reader.
-- **Real-user test** (44 people started, 34 analysed): no clear difference between feedback on and off. Positive swipes were 75.8% and 76.8% (p = 0.89). The study used the cards as they were before the main-subject correction of 26 December.
-- **Simulation** (600 users built from survey answers): feedback adds 0.030 NDCG@5. This checks behaviour, not relevance.
+- **Real-user test** (44 people started, 34 analysed): no clear difference between feedback on and off. Positive swipes were 76% and 77% (p = 0.89). The study used the cards as they were before the main-subject correction of 26 December.
+- **Simulation** (600 users built from survey answers): feedback adds 0.03 NDCG@5. This checks behaviour, not relevance.
 - **ArtEmis viewer comments** and an **88-person survey** are extra human checks.
 
 Full tables: [final model](final/results/v2/clickstream_v2_report.md), [baselines](final/results/baselines/baselines_report.md), [simulation](final/results/v2/simulation/sim_report.md), [survey](final/results/v2/survey/survey_final_report.md), [ArtEmis](artemis_eval/results/artemis_eval_report.md), [user study](demo/study/results/study_report.md).
@@ -88,7 +88,7 @@ python final/final_v2_build.py --big $CARDS --out out/v2                  # fina
 python final/baselines_eval.py --big $CARDS --out out/baselines --seeds 1 # baselines
 ```
 
-The first command writes `final/type_prior_clicks.csv` again with the same numbers. LightGBM results can move by about 0.003 between library versions.
+The first command writes `final/type_prior_clicks.csv` again with the same numbers. LightGBM results can differ slightly between library versions, in the third decimal.
 
 ## Folders
 
