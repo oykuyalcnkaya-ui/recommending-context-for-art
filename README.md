@@ -24,23 +24,23 @@ Museums and Wikipedia surround a painting with hundreds of facts. This project r
 
 ## Results
 
-Held-out artworks, all methods at the first visit of a new reader. Scores are rounded to two decimals; the full tables linked below have three.
+Held-out artworks, all methods at the first visit of a new reader. Scores have two decimals, or three where methods are close and the difference matters. The full tables are linked below.
 
 | Method | NDCG@5 | NDCG@10 | MAP@5 |
 |---|---|---|---|
-| **Final model (v2)** | **0.92** | **0.94** | **0.87** |
+| **Final model (v2)** | **0.919** | **0.936** | **0.873** |
 | Same model without click-learned type weights (v1) | 0.89 | 0.91 | 0.85 |
 | Our first model | 0.69 | 0.72 | 0.61 |
 | TF-IDF text similarity | 0.87 | 0.89 | 0.81 |
 | BM25 | 0.87 | 0.89 | 0.80 |
 | Personalised PageRank only | 0.34 | 0.47 | 0.22 |
 | Random order | 0.30 | 0.43 | 0.23 |
-| Most-clicked card types first | 0.93 | 0.94 | 0.88 |
-| LambdaMART (LightGBM) | 0.95 | 0.96 | 0.92 |
+| Most-clicked card types first | 0.926 | 0.940 | 0.882 |
+| LambdaMART (LightGBM) | 0.946 | 0.955 | 0.916 |
 
 The first three rows and the random row use 536 test artworks. The others come from the baseline script, which has 537.
 
-- Two baselines score higher. Sorting by card type alone does slightly better, and LambdaMART does better still. Our model has a more varied top five than either (type entropy 2.17 against 1.85 and 1.87 bits) and adapts to the reader.
+- Two baselines score higher. Sorting by card type alone does slightly better (NDCG@5 0.926 against our 0.919), and LambdaMART does better still (0.946). Our model has a more varied top five than either (type entropy 2.17 against 1.85 and 1.87 bits) and adapts to the reader.
 - **Real-user test** (44 people started, 34 analysed): no clear difference between feedback on and off. Positive swipes were 76% and 77% (p = 0.89). The study used the cards as they were before the main-subject correction of 26 December.
 - **Simulation** (600 users built from survey answers): feedback adds 0.03 NDCG@5. This checks behaviour, not relevance.
 - **ArtEmis viewer comments** and an **88-person survey** are extra human checks.
