@@ -38,7 +38,7 @@ def recommend(cards, artwork_qid, user, k=5):
     return out
 
 
-# Check: largest number of same-type cards in any top-5, per persona and n
+# Check: largest number of same-type cards in any top-5, per example user and n
 for name, ans in {"Beginner": (1, 0, 1), "Intermediate": (2, 1, 2), "Advanced": (3, 1, 3)}.items():
     for n in (0, 10):
         user = new_user(initial_assessment(*ans)); user["n"] = n

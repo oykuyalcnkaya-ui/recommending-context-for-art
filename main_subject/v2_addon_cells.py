@@ -831,7 +831,7 @@ print(f"Loaded {COLD_START_CSV}: {cards['artwork_qid'].nunique()} artworks, {len
 
 # %% ===== CELL I  STEP 8 =====
 # ==============================================================================
-# STEP 8 — CHECKS: gradual lambda(n), u0 range, and cold-start personas (needs Step 7)
+# STEP 8 — CHECKS: gradual lambda(n), u0 range, and cold-start example users (needs Step 7)
 # ==============================================================================
 import matplotlib.pyplot as plt
 
@@ -854,11 +854,11 @@ ax.legend(); plt.tight_layout(); plt.show()
 u0_all = {(q1, q2, q3): initial_assessment(q1, q2, q3) for q1 in (1, 2, 3) for q2 in (0, 1) for q3 in (1, 2, 3)}
 print(f"u0 range over all 18 answer combinations: {min(u0_all.values()):.2f} - {max(u0_all.values()):.2f}")
 
-# 3) Personas: same artwork, different users, at n = 0 and after 10 interactions
-personas = {"Beginner (1,0,1)": (1, 0, 1), "Intermediate (2,1,2)": (2, 1, 2), "Advanced (3,1,3)": (3, 1, 3)}
+# 3) Example users: same artwork, different users, at n = 0 and after 10 interactions
+example_users = {"Beginner (1,0,1)": (1, 0, 1), "Intermediate (2,1,2)": (2, 1, 2), "Advanced (3,1,3)": (3, 1, 3)}
 demo_art = cards["artwork_qid"].value_counts().index[0]
 print(f"\nDemo artwork: {cards.loc[cards['artwork_qid'] == demo_art, 'artwork_label'].iloc[0]}")
-for name, ans in personas.items():
+for name, ans in example_users.items():
     user = new_user(initial_assessment(*ans))
     for n in (0, 10):
         user["n"] = n
@@ -866,14 +866,14 @@ for name, ans in personas.items():
         print(f"\n{name} | u0={user['u_global']:.2f} | n={n} | lambda={rec.attrs['lambda']:.2f}")
         print(rec[["context_label", "relation_type", "layer", "S_prior_norm", "S_depth", "score"]].round(3).to_string(index=False))
 
-# 4) Over all artworks: mean layer of the top-5 per persona (should rise with u0, more so as n grows)
+# 4) Over all artworks: mean layer of the top-5 per example user (should rise with u0, more so as n grows)
 rows = []
-for name, ans in personas.items():
+for name, ans in example_users.items():
     for n in (0, 5, 10):
         user = new_user(initial_assessment(*ans)); user["n"] = n
         layers = [recommend(cards, a, user, k=5)["layer"].mean() for a in cards["artwork_qid"].unique()]
-        rows.append({"persona": name, "n": n, "lambda": round(lambda_n(n), 2), "mean layer top-5": round(float(np.mean(layers)), 2)})
-print("\n", pd.DataFrame(rows).pivot(index="persona", columns="n", values="mean layer top-5").to_string())
+        rows.append({"example user": name, "n": n, "lambda": round(lambda_n(n), 2), "mean layer top-5": round(float(np.mean(layers)), 2)})
+print("\n", pd.DataFrame(rows).pivot(index="example user", columns="n", values="mean layer top-5").to_string())
 
 
 # %% ===== CELL J  FIXES AFTER THE 1200 RUN (run J, then cell I again) =====
@@ -888,7 +888,7 @@ print("\n", pd.DataFrame(rows).pivot(index="persona", columns="n", values="mean 
 #  5. Generic materials on most paintings (oil paint, canvas) get no depth bonus at any level
 #     (column generic_hub), so neither beginners nor experts are pushed towards them
 #  6. Diversity penalty 0.20 -> 0.30, so a top-5 mixes more context types
-#  4. n = 0 personas all got the same #1: rank-based prior (percentile within the artwork) instead of
+#  4. n = 0 example users all got the same #1: rank-based prior (percentile within the artwork) instead of
 #     min-max, so one dominant card (usually the Artist) no longer beats depth for every user
 # ==============================================================================
 W_OVERRIDE = {"CulturalInfluence": 0.30}   # replaces w_ArtEmis for these types
@@ -982,10 +982,10 @@ tops = {}
 for name, ans in {"Beginner": (1, 0, 1), "Intermediate": (2, 1, 2), "Advanced": (3, 1, 3)}.items():
     user = new_user(initial_assessment(*ans))
     tops[name] = [recommend(cards, a, user, k=1)["relation_type"].iloc[0] for a in cards["artwork_qid"].unique()]
-print("\n#1 card type at n = 0 per persona (share of artworks, %):")
+print("\n#1 card type at n = 0 per example user (share of artworks, %):")
 print(pd.DataFrame({k: pd.Series(v).value_counts(normalize=True).mul(100).round(1) for k, v in tops.items()}).fillna(0).to_string())
 same = np.mean([len({tops[p][i] for p in tops}) == 1 for i in range(len(tops["Beginner"]))])
-print(f"Artworks where all 3 personas get the same #1 type: {same*100:.0f}%")
+print(f"Artworks where all 3 example users get the same #1 type: {same*100:.0f}%")
 
 
 # %% ===== CELL K  DIVERSITY FIX (run K, then cell I again) =====
@@ -1026,7 +1026,7 @@ def recommend(cards, artwork_qid, user, k=5):
     return out
 
 
-# Check: largest number of same-type cards in any top-5, per persona and n
+# Check: largest number of same-type cards in any top-5, per example user and n
 for name, ans in {"Beginner": (1, 0, 1), "Intermediate": (2, 1, 2), "Advanced": (3, 1, 3)}.items():
     for n in (0, 10):
         user = new_user(initial_assessment(*ans)); user["n"] = n

@@ -287,12 +287,12 @@ def simulate(ix, users, cfg, prior):
 
 # ------------------------------------------------------------------ part B: prior diagnostics
 def prior_diagnostics(ix, priors, cfgs):
-    personas = {"beginner": (1, 0, 1), "intermediate": (2, 1, 2), "advanced": (3, 1, 3)}
+    levels = {"beginner": (1, 0, 1), "intermediate": (2, 1, 2), "advanced": (3, 1, 3)}
     full_lists = {}
     out = []
     for name in PRIOR_VARIANTS:
         cfg, prior = cfgs[name], priors[name]
-        for pname, ans in personas.items():
+        for pname, ans in levels.items():
             for n in (0, 10):
                 ue, lam = u0_formula(*ans), lam_of(cfg, n)
                 lists = {a: recommend(ix, a, prior, cfg, lam, ue) for a in ix.arts}
@@ -308,7 +308,7 @@ def prior_diagnostics(ix, priors, cfgs):
                     ovl.append(len(set(rec) & set(ref[a])) / len(rec))
                     top1.append(ix.types[ix.type_id[rec[0]]])
                 top1 = pd.Series(top1).value_counts(normalize=True)
-                out.append(dict(variant=name, persona=pname, n=n, entropy=np.mean(ent),
+                out.append(dict(variant=name, user_level=pname, n=n, entropy=np.mean(ent),
                                 generic_share=np.mean(gen), overlap_with_full=np.mean(ovl),
                                 top1_type=top1.index[0], top1_share=top1.iloc[0]))
     return pd.DataFrame(out)
@@ -478,11 +478,11 @@ def write_report(summ, diag, surv, df, ix, n_users):
     for _, r in summ.iterrows():
         L.append(f"| {r['variant']} | {r['ndcg_beginner']:.3f} | {r['ndcg_intermediate']:.3f} | {r['ndcg_advanced']:.3f} |")
     L += ["", "## B. Prior switches: what changes in the lists (no labels needed)", "",
-          "Mean over all artworks; personas at n = 0 and n = 10 without feedback.", "",
-          "| Variant | Persona | n | Type entropy | Generic-hub share | Top-5 overlap with full | Most common #1 type |",
+          "Mean over all artworks; three user levels at n = 0 and n = 10 without feedback.", "",
+          "| Variant | User level | n | Type entropy | Generic-hub share | Top-5 overlap with full | Most common #1 type |",
           "|---|---|---|---|---|---|---|"]
     for _, r in diag.iterrows():
-        L.append(f"| {r['variant']} | {r['persona']} | {r['n']} | {r['entropy']:.2f} | {r['generic_share']:.3f} | "
+        L.append(f"| {r['variant']} | {r['user_level']} | {r['n']} | {r['entropy']:.2f} | {r['generic_share']:.3f} | "
                  f"{r['overlap_with_full']:.2f} | {r['top1_type']} ({r['top1_share']:.0%}) |")
     L += ["", "## C. Survey check", ""]
     if surv is None:

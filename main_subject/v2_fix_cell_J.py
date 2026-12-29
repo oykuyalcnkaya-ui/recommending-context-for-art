@@ -12,7 +12,7 @@
 #  5. Generic materials on most paintings (oil paint, canvas) get no depth bonus at any level
 #     (column generic_hub), so neither beginners nor experts are pushed towards them
 #  6. Diversity penalty 0.20 -> 0.30, so a top-5 mixes more context types
-#  4. n = 0 personas all got the same #1: rank-based prior (percentile within the artwork) instead of
+#  4. n = 0 example users all got the same #1: rank-based prior (percentile within the artwork) instead of
 #     min-max, so one dominant card (usually the Artist) no longer beats depth for every user
 # ==============================================================================
 W_OVERRIDE = {"CulturalInfluence": 0.30}   # replaces w_ArtEmis for these types
@@ -106,7 +106,7 @@ tops = {}
 for name, ans in {"Beginner": (1, 0, 1), "Intermediate": (2, 1, 2), "Advanced": (3, 1, 3)}.items():
     user = new_user(initial_assessment(*ans))
     tops[name] = [recommend(cards, a, user, k=1)["relation_type"].iloc[0] for a in cards["artwork_qid"].unique()]
-print("\n#1 card type at n = 0 per persona (share of artworks, %):")
+print("\n#1 card type at n = 0 per example user (share of artworks, %):")
 print(pd.DataFrame({k: pd.Series(v).value_counts(normalize=True).mul(100).round(1) for k, v in tops.items()}).fillna(0).to_string())
 same = np.mean([len({tops[p][i] for p in tops}) == 1 for i in range(len(tops["Beginner"]))])
-print(f"Artworks where all 3 personas get the same #1 type: {same*100:.0f}%")
+print(f"Artworks where all 3 example users get the same #1 type: {same*100:.0f}%")
