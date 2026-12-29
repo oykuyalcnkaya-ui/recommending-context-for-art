@@ -1,0 +1,31 @@
+card,artwork,context,type
+C10,The Starry Night,Post-impressionism,ArtMovement
+C61,The Starry Night,Anton Mauve,CulturalInfluence
+C30,The Starry Night,Vincent van Gogh,Artist
+C62,The Starry Night,Expressionism,Genre
+C20,The Starry Night,landscape painting,Genre
+C06,The Birth of Venus,Lorenzo di Pierfrancesco de' Medici,HistoricalContext
+C24,The Birth of Venus,tempera,MaterialTechnique
+C21,The Birth of Venus,Sandro Botticelli,Artist
+C63,The Birth of Venus,Florentine School,ArtMovement
+C40,The Birth of Venus,Venus Anadyomene,MainSubject
+C64,The Third of May 1808,Hieronymus Bosch,CulturalInfluence
+C16,The Third of May 1808,Dos de Mayo Uprising,MainSubject
+C65,The Third of May 1808,Romanticism,HistoricalContext
+C34,The Third of May 1808,Francisco Goya,Artist
+C17,The Third of May 1808,Peninsular War,HistoricalContext
+C66,The Milkmaid,Baroque painting,ArtMovement
+C76,The Milkmaid,canvas,MaterialTechnique
+C67,The Milkmaid,Carel Fabritius,CulturalInfluence
+C31,The Milkmaid,Johannes Vermeer,Artist
+C12,The Milkmaid,Dutch Golden Age painting,ArtMovement
+C75,The Dance Lesson,oil paint,MaterialTechnique
+C38,The Dance Lesson,Edgar Degas,Artist
+C69,The Dance Lesson,Belle Époque,HistoricalContext
+C42,The Dance Lesson,Jules Perrot,MainSubject
+C25,The Dance Lesson,Impressionism,ArtMovement
+C77,The Sleeping Gypsy,oil paint,MaterialTechnique
+C33,The Sleeping Gypsy,Henri Rousseau,Artist
+C15,The Sleeping Gypsy,Belle Époque,HistoricalContext
+C39,The Sleeping Gypsy,landscape painting,Genre
+C14,The Sleeping Gypsy,naïve art,ArtMovement

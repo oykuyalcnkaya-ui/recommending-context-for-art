@@ -26,26 +26,27 @@ Museums and Wikipedia surround a painting with hundreds of facts. This project r
 
 Held-out artworks, all methods at the first visit of a new reader. Scores have two decimals, or three where methods are close and the difference matters. The full tables are linked below.
 
-| Method | NDCG@5 | NDCG@10 | MAP@5 |
-|---|---|---|---|
-| **Final model (v2)** | **0.919** | **0.936** | **0.873** |
-| Same model without click-learned type weights (v1) | 0.89 | 0.91 | 0.85 |
-| Our first model | 0.69 | 0.72 | 0.61 |
-| TF-IDF text similarity | 0.87 | 0.89 | 0.81 |
-| BM25 | 0.87 | 0.89 | 0.80 |
-| Personalised PageRank only | 0.34 | 0.47 | 0.22 |
-| Random order | 0.30 | 0.43 | 0.23 |
-| Most-clicked card types first | 0.926 | 0.940 | 0.882 |
-| LambdaMART (LightGBM) | 0.946 | 0.955 | 0.916 |
+| Method | NDCG@5 | NDCG@10 | Recall@5 | MAP@5 |
+|---|---|---|---|---|
+| **Final model (v2)** | **0.919** | **0.936** | **0.926** | **0.873** |
+| Same model without click-learned type weights (v1) | 0.89 | 0.91 | 0.92 | 0.85 |
+| Our first model | 0.69 | 0.72 | 0.90 | 0.61 |
+| TF-IDF text similarity | 0.87 | 0.89 | 0.91 | 0.81 |
+| BM25 | 0.87 | 0.89 | 0.90 | 0.80 |
+| Personalised PageRank only | 0.34 | 0.47 | 0.66 | 0.22 |
+| Random order | 0.30 | 0.43 | 0.46 | 0.23 |
+| Most-clicked card types first | 0.926 | 0.940 | 0.937 | 0.882 |
+| LambdaMART (LightGBM) | 0.946 | 0.955 | 0.961 | 0.916 |
 
-The first three rows and the random row use 536 test artworks. The others come from the baseline script, which has 537.
+The first three rows and the random row use 536 test artworks. The others come from the baseline script, which has 537. Recall@5 is computed on 537 for every row. It is high for all text methods because an artwork has only about 12 cards.
 
 - Two baselines score higher. Sorting by card type alone does slightly better (NDCG@5 0.926 against our 0.919), and LambdaMART does better still (0.946). Our model has a more varied top five than either (type entropy 2.17 against 1.85 and 1.87 bits) and adapts to the reader.
 - **Real-user test** (44 people started, 34 analysed): no clear difference between feedback on and off. Positive swipes were 76% and 77% (p = 0.89). The study used the cards as they were before the main-subject correction of 26 December.
 - **Simulation** (600 users built from survey answers): feedback adds 0.03 NDCG@5. This checks behaviour, not relevance.
 - **ArtEmis viewer comments** and an **88-person survey** are extra human checks.
+- **Methods from the lectures** (neighbourhoods, SLIM, matrix factorization, factorization machine) were tried on the survey ratings in [course_methods/](course_methods/course_methods.ipynb). The best one, item-item cosine, has an error (RMSE) of 0.89 rating points, against 0.93 for person and card averages. They need ratings for every card, which only the 30 survey cards have, so they are not in the app.
 
-Full tables: [final model](final/results/v2/clickstream_v2_report.md), [baselines](final/results/baselines/baselines_report.md), [simulation](final/results/v2/simulation/sim_report.md), [survey](final/results/v2/survey/survey_final_report.md), [ArtEmis](artemis_eval/results/artemis_eval_report.md), [user study](demo/study/results/study_report.md).
+Full tables: [final model](final/results/v2/clickstream_v2_report.md), [baselines](final/results/baselines/baselines_report.md), [Recall@K](final/results/recall_at_k.csv), [simulation](final/results/v2/simulation/sim_report.md), [survey](final/results/v2/survey/survey_final_report.md), [ArtEmis](artemis_eval/results/artemis_eval_report.md), [user study](demo/study/results/study_report.md).
 
 ### What did not work
 
@@ -79,13 +80,14 @@ The header should say **Live model · 1112 artworks**. More detail is in [demo/R
 
 ### Reproduce the main results
 
-Run these from the project root. Together they take about three minutes on a laptop.
+Run these from the project root. The first two take a few minutes together, and the third repeats them.
 
 ```bash
 python -m zipfile -e clickstream/prep/wikitext.zip clickstream/prep/
 CARDS=demo/backend/data/phase1_phase2_clean_1200artworks.csv
 python final/final_v2_build.py --big $CARDS --out out/v2                  # final model, ablations
 python final/baselines_eval.py --big $CARDS --out out/baselines --seeds 1 # baselines
+python final/recall_at_k.py --big $CARDS --out out/recall                 # both again, with Recall@K
 ```
 
 The first command writes `final/type_prior_clicks.csv` again with the same numbers. LightGBM results can differ slightly between library versions, in the third decimal.
@@ -104,7 +106,7 @@ The first command writes `final/type_prior_clicks.csv` again with the same numbe
 | `artemis_eval/` | Check against ArtEmis viewer comments |
 | `survey/` | Google Form generator, survey cards and analysis |
 | `demo/` | The app, the user-study mode and its analysis |
-| `persona_walkthroughs/` | Five scripted characters using the app. These are not real people |
+| `course_methods/` | Lecture methods (kNN, SLIM, matrix factorization, factorization machine) on the survey ratings |
 | `overload_check/`, `level_rule/`, `checks/` | Smaller side checks |
 
 The dataset is `demo/backend/data/phase1_phase2_clean_1200artworks.csv`.
@@ -140,7 +142,7 @@ The study ran on the cards as they were before 26 December, so row numbers in `e
 | 21 Dec | Baselines, click-learned type weights (v2), ArtEmis check, influence cards rebuilt, app online |
 | 22-25 Dec | Real-user study prepared, run and closed |
 | 26 Dec | Missing main subjects restored, all evaluations rerun |
-| 27 Dec | All project code collected in this repository |
+| 27 Dec | Lecture methods tried on the survey ratings, Recall@K added, all project code collected in this repository |
 
 Also done before 16 December, without a recorded date: the first project plan, the 45-card survey text, the idea of simulated user types, the formula for a new reader's starting level, and the move to about 1,200 artworks with three depth layers.
 

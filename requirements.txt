@@ -6,10 +6,10 @@ scikit-learn
 lightgbm
 networkx
 matplotlib
+jupyter          # notebooks
 requests
 certifi
 fastapi>=0.110
 uvicorn>=0.29
-httpx            # persona walkthroughs (FastAPI test client)
 krippendorff     # survey rater agreement
 # ArtEmis labels only: onnxruntime, "tokenizers<1"

@@ -1,0 +1,37 @@
+source,method,ndcg5,ndcg10,recall5,recall10,map5,n
+baselines_eval,Final + type prior learned from tuning-half clicks,0.9182,0.9333,0.929,0.976,0.8667,537
+baselines_eval,Final model,0.8969,0.9133,0.9206,0.979,0.8464,537
+baselines_eval,Final with LambdaMART score as prior (depth + MMR kept),0.9355,0.9467,0.9458,0.9857,0.895,537
+baselines_eval,"Final, S_text rebuilt from own lead (check)",0.8968,0.9139,0.9195,0.9778,0.8471,537
+baselines_eval,"Final, no artwork Wikipedia text (title + Wikidata facts)",0.8621,0.8806,0.9171,0.9767,0.8018,537
+baselines_eval,"Final, no text similarity",0.8106,0.8345,0.9088,0.9852,0.7419,537
+baselines_eval,"Final, own lead with linked words removed",0.8373,0.8565,0.9117,0.9749,0.7767,537
+baselines_eval,"Final, title only",0.8084,0.8275,0.9132,0.975,0.7411,537
+baselines_eval,Graph only: Adamic-Adar,0.2889,0.418,0.462,0.8188,0.2222,537
+baselines_eval,Graph only: PPR,0.3432,0.4684,0.6553,0.9838,0.2184,537
+baselines_eval,LTR: LambdaMART (LightGBM),0.9462,0.9554,0.9606,0.9936,0.9158,537
+baselines_eval,"LTR: LambdaMART, no text features",0.9381,0.9473,0.9593,0.9932,0.9024,537
+baselines_eval,LTR: logistic regression,0.9491,0.957,0.9652,0.9952,0.9186,537
+baselines_eval,Popularity: KG degree,0.1849,0.366,0.3868,0.8704,0.1102,537
+baselines_eval,Popularity: context clicks (tuning half),0.7486,0.7885,0.8627,0.9771,0.6818,537
+baselines_eval,Popularity: context type (tuning half),0.9259,0.9396,0.9373,0.9832,0.8818,537
+baselines_eval,Random,0.3035,0.432,0.4615,0.8161,0.2325,537
+baselines_eval,Reference: article link order,0.9274,0.9399,0.9575,0.9948,0.8996,537
+baselines_eval,Text only: BM25,0.8685,0.8893,0.9023,0.9726,0.8026,537
+baselines_eval,Text only: LSA cosine (S_text),0.8088,0.8368,0.8866,0.9706,0.7331,537
+baselines_eval,Text only: TF-IDF cosine,0.8688,0.8851,0.914,0.9708,0.8108,537
+baselines_eval,Text only: title + Wikidata facts,0.7042,0.7421,0.8536,0.9646,0.609,537
+final_v2_build,Baseline: random,0.3035,0.432,0.4615,0.8161,0.2325,537
+final_v2_build,Final model,0.9195,0.9357,0.9259,0.9783,0.8731,537
+final_v2_build,Final v1 (no type prior),0.8938,0.91,0.9222,0.9784,0.8458,537
+final_v2_build,"Old model (rank, ArtEmis, hub 1, u=2)",0.6909,0.7186,0.8994,0.9776,0.6066,537
+final_v2_build,Reference: article link order,0.9274,0.9399,0.9575,0.9948,0.8996,537
+final_v2_build,"v2 - MMR (no penalty, no cap)",0.9275,0.9427,0.9404,0.9892,0.8875,537
+final_v2_build,v2 - PPR,0.9154,0.9332,0.9207,0.9762,0.8672,537
+final_v2_build,v2 - depth term (prior only),0.9222,0.9382,0.9218,0.9764,0.8811,537
+final_v2_build,v2 - hub dampening,0.9151,0.9339,0.9172,0.9749,0.8622,537
+final_v2_build,v2 - text similarity,0.9088,0.9262,0.9261,0.9854,0.8569,537
+final_v2_build,"v2, rank prior",0.9167,0.9323,0.9255,0.9751,0.8682,537
+final_v2_build,"v2, start level u=2",0.9116,0.9312,0.9166,0.9783,0.8608,537
+final_v2_build,"v2, type prior power 0.5",0.9126,0.9279,0.9271,0.9761,0.8689,537
+final_v2_build,"v2, type prior power 2",0.9198,0.9362,0.9256,0.9783,0.8696,537

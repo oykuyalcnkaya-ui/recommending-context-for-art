@@ -1,0 +1,11 @@
+,RMSE,change from bias model,setting chosen most often
+Global mean,1.11659833884947,0.18807436015426138,{}
+Card mean,1.1022979581558383,0.17377397946062967,{}
+Bias model (person + card),0.9285239786952086,0.0,{'lam': 3}
+"User-user Jaccard, plain average",1.0827875136857406,0.15426353499053191,{'k': 87}
+"User-user Jaccard, adjusted",0.9233817625645125,-0.005142216130696098,"{'k': 87, 'a': 10}"
+"User-user cosine, adjusted",0.902428480103905,-0.026095498591303667,"{'k': 87, 'a': 2}"
+"Item-item cosine, adjusted",0.8936627948396236,-0.03486118385558501,"{'k': 29, 'a': 1}"
+SLIM,0.8939549318610145,-0.03456904683419415,{'strength': 0.2}
+Matrix factorization (SGD),0.9234948377929662,-0.0050291409022424904,{'lam': 0.3}
+Factorization machine,0.9133351619916896,-0.015188816703519015,{'lam': 0.3}
