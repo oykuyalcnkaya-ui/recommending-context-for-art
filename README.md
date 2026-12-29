@@ -1,5 +1,7 @@
 # Recommending Context for Understanding Art
 
+**[Try the live app](https://baglam.onrender.com)**: nothing to install. It runs on a free server that sleeps when nobody uses it, so the first load can take about a minute.
+
 Course project, VBA343E Recommender Systems.
 
 **Authors:** Sudenaz Bayırlı and Öykü Yalçınkaya. Both worked on all stages.
@@ -9,41 +11,6 @@ Museums and Wikipedia surround a painting with hundreds of facts. This project r
 - **Data:** 1,112 artworks and 1,678 contexts, giving 14,015 artwork-card pairs, built from Wikidata and English Wikipedia.
 - **Relevance:** which article Wikipedia readers open next from the artwork's article (public clickstream, Dec 2025 to Nov 2026, 17 languages).
 - **App:** a FastAPI backend and a React frontend, "ArtContext".
-
-## Quick start
-
-Python 3.10 or newer.
-
-```bash
-python -m venv .venv && source .venv/bin/activate     # Windows: .venv\Scripts\activate
-pip install -r requirements.txt
-python recommend.py "The Starry Night"                 # five cards for a new reader
-python recommend.py "The Starry Night" --level 3       # the same painting for an expert
-```
-
-### Run the app
-
-Needs Node 18 or newer. Use two terminals.
-
-```bash
-cd demo/backend && uvicorn app:app --port 8000
-cd demo/frontend && npm install && npm run dev         # open http://localhost:5173
-```
-
-The header should say **Live model · 1112 artworks**. More detail is in [demo/README.md](demo/README.md).
-
-### Reproduce the main results
-
-Run these from the project root. Together they take about three minutes on a laptop.
-
-```bash
-python -m zipfile -e clickstream/prep/wikitext.zip clickstream/prep/
-CARDS=demo/backend/data/phase1_phase2_clean_1200artworks.csv
-python final/final_v2_build.py --big $CARDS --out out/v2                  # final model, ablations
-python final/baselines_eval.py --big $CARDS --out out/baselines --seeds 1 # baselines
-```
-
-The first command writes `final/type_prior_clicks.csv` again with the same numbers. LightGBM results can move by about 0.003 between library versions.
 
 ## How the model works
 
@@ -85,6 +52,43 @@ Full tables: [final model](final/results/v2/clickstream_v2_report.md), [baseline
 - **Collaborative filtering** (SVD, BPR and others in `main_subject/exam_original.ipynb`): common materials such as oil paint and canvas took over the lists, so we moved to a content and graph model.
 - **ArtEmis as a type weight:** it lowered the click scores, so tuning removed it. It is now only an evaluation label.
 - **A new rule for judging the reader's level** (`level_rule/`): it scored lower in the simulation, so it is not in the app.
+
+## Optional: run it yourself
+
+You don't need this to see the app. Use it to run the code or check the results.
+
+Python 3.10 or newer.
+
+```bash
+python -m venv .venv && source .venv/bin/activate     # Windows: .venv\Scripts\activate
+pip install -r requirements.txt
+python recommend.py "The Starry Night"                 # five cards for a new reader
+python recommend.py "The Starry Night" --level 3       # the same painting for an expert
+```
+
+### Run the app
+
+Needs Node 18 or newer. Use two terminals.
+
+```bash
+cd demo/backend && uvicorn app:app --port 8000
+cd demo/frontend && npm install && npm run dev         # open http://localhost:5173
+```
+
+The header should say **Live model · 1112 artworks**. More detail is in [demo/README.md](demo/README.md).
+
+### Reproduce the main results
+
+Run these from the project root. Together they take about three minutes on a laptop.
+
+```bash
+python -m zipfile -e clickstream/prep/wikitext.zip clickstream/prep/
+CARDS=demo/backend/data/phase1_phase2_clean_1200artworks.csv
+python final/final_v2_build.py --big $CARDS --out out/v2                  # final model, ablations
+python final/baselines_eval.py --big $CARDS --out out/baselines --seeds 1 # baselines
+```
+
+The first command writes `final/type_prior_clicks.csv` again with the same numbers. LightGBM results can move by about 0.003 between library versions.
 
 ## Folders
 
